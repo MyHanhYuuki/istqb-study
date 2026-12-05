@@ -17,6 +17,7 @@ Nơi lưu quá trình tự ôn thi ISTQB: kế hoạch, ghi chú bài học, câ
 | `foundation/ke-hoach-on-thi.md` | Lịch 12 ngày (và bản rút gọn 7 ngày) |
 | `foundation/tien-do.md` | Tiến độ từng buổi, điểm thi thử theo chương |
 | `foundation/so-tay-loi-sai.md` | Câu làm sai và lý do |
+| `foundation/ly-thuyet/` | Lý thuyết đủ 64 learning objective, theo chương: lý thuyết, ví dụ, đề hay cho, thực tế, lưu ý khi thi |
 | `foundation/bai-hoc/` | Ghi chú từng buổi, theo learning objective |
 | `foundation/luyen-tap/` | Câu luyện và đáp án từng buổi |
 
