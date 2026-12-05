@@ -1,0 +1,6 @@
+# Không commit tài liệu PDF (bản quyền ISTQB) và cấu hình cá nhân
+*.pdf
+CLAUDE.local.md
+.claude/settings.local.json
+.env*
+node_modules/
