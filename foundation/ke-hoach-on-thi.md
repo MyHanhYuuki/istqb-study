@@ -35,7 +35,7 @@ Lịch ôn 12 ngày, mỗi ngày khoảng 90–120 phút, ưu tiên theo số c�
 ## Mỗi buổi học
 
 1. **10 phút**: đọc lại sổ tay lỗi sai của buổi trước.
-2. **40–60 phút**: học LO trong ngày, ghi chú ngắn bằng lời của mình (`bai-hoc/`).
+2. **40–60 phút**: học LO trong ngày từ [lý thuyết theo chương](ly-thuyet/README.md), ghi chú ngắn bằng lời của mình (`bai-hoc/`).
 3. **20–30 phút**: làm câu luyện, chấm, chữa (`luyen-tap/`).
 4. **5 phút**: cập nhật [tiến độ](tien-do.md).
 
