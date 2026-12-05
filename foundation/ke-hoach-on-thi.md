@@ -13,6 +13,8 @@ Lịch ôn 12 ngày, mỗi ngày khoảng 90–120 phút, ưu tiên theo số c�
 - **Chương 1 có 8 câu**, toàn K1 / K2 (thuộc khái niệm, phân biệt): 2 ngày.
 - **Chương 2, 3, 6 cộng lại 12 câu**: 2 ngày, học gọn theo từ khóa.
 - **3 ngày cuối thi thử bằng đề mẫu chính thức** và chữa lỗi. Đề mẫu do ISTQB soạn, sát kiểu câu thật nhất.
+- **Đề tự soạn** ([de-thi-thu/](de-thi-thu/README.md)): làm de-01 sau ngày 7 và de-02 sau ngày 9 để đo trước khi vào đề chính thức; de-03, de-04 (khó hơn) để dự phòng khi còn thời gian hoặc muốn luyện thêm.
+- **Học theo từng learning objective**: đánh dấu trong [checklist 64 LO](lo-trinh/checklist-64-lo.md); trước ngày thi đọc [ôn tập nhanh](on-tap-nhanh/README.md) và [kinh nghiệm làm bài](kinh-nghiem/README.md).
 - Không có "tủ" theo nghĩa đoán đề: trọng tâm ở đây là **học đúng phần nhiều câu và luyện đúng dạng câu**, theo phân bổ chính thức.
 
 ## Lịch 12 ngày
