@@ -70,11 +70,11 @@ Câu K3 (bài tính, áp dụng): 20, 21, 22, 23, 29, 32, 33, 38. Sai từ 2 câ
 
 **Câu 1: b**
 
-- **Đúng (b)**: giảm mức rủi ro chất lượng phần mềm không đạt là một mục tiêu test điển hình (mục 1.1.1).
-- **a sai**: tìm nguyên nhân và gỡ lỗi khỏi code là debugging, không phải testing (mục 1.1.2).
-- **c sai**: test không chứng minh được không còn defect (nguyên tắc 1, mục 1.3).
-- **d sai**: gán priority cho defect là việc quản lý defect, không phải mục tiêu test.
-- **Mẹo**: lựa chọn nào có chữ "fix / remove / no defects" gần như luôn sai ở câu mục tiêu test.
+- **Đúng (b)**: cố tình nhập tổ hợp bất thường để làm hệ thống chạy sai rồi báo defect là "causing failures and finding defects", một mục tiêu test điển hình (mục 1.1.1).
+- **a sai**: building confidence là mục tiêu có thật, nhưng hoạt động ở đây nhằm làm hệ thống fail, không nhằm tạo niềm tin.
+- **c sai**: tình huống không nhắc tới luật hay quy định.
+- **d sai**: validation kiểm tra test object có đáp ứng mong đợi của stakeholder, thường với người dùng thật; ở đây tester chủ động tìm failure.
+- **Mẹo**: câu mục tiêu test dạng tình huống: tìm động từ chính của hoạt động (làm fail, xác nhận với người dùng, đối chiếu quy định, đo coverage) rồi ghép với mục tiêu tương ứng.
 
 **Câu 2: c**
 
@@ -93,10 +93,11 @@ Câu K3 (bài tính, áp dụng): 20, 21, 22, 23, 29, 32, 33, 38. Sai từ 2 câ
 
 **Câu 4: d**
 
-- **Đúng (d)**: phần lớn failure tập trung ở một module, dồn effort vào đó là áp dụng "defects cluster together" (mục 1.3.1, nguyên tắc 4).
+- **Đúng (d)**: test mọi tổ hợp input là không khả thi (trừ trường hợp rất đơn giản); thay vào đó dùng test technique, test case prioritization và risk-based testing để tập trung nỗ lực (mục 1.3.1, nguyên tắc 2).
 - **a sai**: "tests wear out" nói về việc lặp lại cùng bộ test thì ít tìm được defect mới, cần đổi test.
-- **b sai**: "context dependent" nói về cách test khác nhau theo bối cảnh dự án, không về phân bố defect.
+- **b sai**: "context dependent" nói về cách test khác nhau theo bối cảnh dự án, không về số tổ hợp input.
 - **c sai**: absence-of-defects fallacy nói hệ thống ít defect vẫn có thể không đáp ứng nhu cầu người dùng.
+- **Mẹo**: "test every combination" + "select based on risk / techniques" là dấu hiệu của exhaustive testing is impossible.
 
 **Câu 5: b** (cùng dạng với đề mẫu D câu 4)
 
@@ -138,10 +139,11 @@ Câu K3 (bài tính, áp dụng): 20, 21, 22, 23, 29, 32, 33, 38. Sai từ 2 câ
 
 **Câu 10: c**
 
-- **Đúng (c)**: BDD diễn đạt hành vi bằng ngôn ngữ tự nhiên dạng Given/When/Then, có thể chuyển tự động thành test chạy được (mục 2.1.3).
-- **a sai**: TDD viết test (thường là component test) trước rồi code, không dùng Given/When/Then.
-- **b sai**: ATDD lấy test từ acceptance criteria; có thể dùng Given/When/Then nhưng đặc trưng nêu trong câu là của BDD.
-- **d sai**: exploratory testing không phải cách tiếp cận test-first.
+- **Đúng (c)**: cả ba cách tiếp cận đều định nghĩa test trước khi viết code, nên đều áp dụng nguyên tắc early testing và theo hướng shift left (mục 2.1.3).
+- **a sai**: Given/When/Then là đặc trưng của BDD; TDD viết test ở mức code, không theo định dạng này.
+- **b sai**: lấy test từ acceptance criteria là đặc trưng của ATDD; TDD không làm vậy.
+- **d sai**: ATDD và BDD có sự tham gia của business representative và tester, không chỉ developer ở component test level (đó là TDD).
+- **Mẹo**: điểm chung của TDD, ATDD, BDD là "test trước code" (early testing, shift left), có thể giữ lại làm test tự động cho các lần sửa đổi sau.
 
 **Câu 11: a**
 
@@ -152,17 +154,19 @@ Câu K3 (bài tính, áp dụng): 20, 21, 22, 23, 29, 32, 33, 38. Sai từ 2 câ
 
 **Câu 12: d**
 
-- **Đúng (d)**: system integration testing tập trung vào giao diện giữa hệ thống đang test với hệ thống, dịch vụ bên ngoài (mục 2.2.1); bộ xử lý thẻ của công ty khác là hệ thống ngoài.
-- **a sai**: giao tiếp giữa hai component trong cùng hệ thống là component integration testing.
-- **b sai**: tính phí là component testing hoặc system testing.
+- **Đúng (d)**: component integration testing tập trung vào giao tiếp và tương tác giữa các component trong cùng hệ thống (mục 2.2.1); nhận dạng biển số truyền dữ liệu cho bộ điều khiển barie là hai component nội bộ.
+- **a sai**: tương tác với bộ xử lý thẻ của công ty khác là interface với hệ thống ngoài, thuộc system integration testing.
+- **b sai**: tính phí của một module là component testing (hoặc system testing nếu kiểm qua toàn hệ thống).
 - **c sai**: kiểm tra theo điều khoản hợp đồng là contractual acceptance testing.
+- **Mẹo**: "between components" → component integration; "external systems / services" → system integration.
 
 **Câu 13: b**
 
-- **Đúng (b)**: confirmation testing chạy lại test đã fail trên bản đã sửa; regression testing kiểm tra thay đổi không làm hỏng phần khác (mục 2.2.3).
-- **a sai**: đảo ngược hai khái niệm.
-- **c sai**: confirmation testing luôn cần sau khi sửa defect, không phụ thuộc regression.
-- **d sai**: syllabus khuyên confirmation testing do chính người chạy test ban đầu thực hiện (mục 1.1.2), không phải developer.
+- **Đúng (b)**: syllabus khuyên làm impact analysis trước để biết phạm vi regression testing; impact analysis cho thấy phần nào của phần mềm có thể bị ảnh hưởng, ở đây là vé tháng và giá vé nhóm dùng chung hàm tính giá (mục 2.2.3).
+- **a sai**: confirmation testing luôn cần sau khi sửa defect, không phụ thuộc kết quả regression.
+- **c sai**: syllabus khuyên confirmation testing do chính người chạy test ban đầu thực hiện (mục 1.1.2), không phải developer sửa lỗi.
+- **d sai**: confirmation testing (chạy lại test đã fail vì defect) vẫn bắt buộc; regression tự động không thay thế việc xác nhận bản sửa.
+- **Mẹo**: confirmation = "đã sửa được chưa"; regression = "sửa xong có làm hỏng chỗ khác không", phạm vi xác định bằng impact analysis.
 
 **Câu 14: c**
 
@@ -177,9 +181,9 @@ Câu K3 (bài tính, áp dụng): 20, 21, 22, 23, 29, 32, 33, 38. Sai từ 2 câ
 **Câu 15: a**
 
 - **Đúng (a)**: mọi work product đọc và hiểu được đều có thể static test: requirement, code, test plan, test case, backlog item, test charter, hợp đồng, model… (mục 3.1.1).
-- **b sai**: không giới hạn ở ký hiệu hình thức.
+- **b sai**: không giới hạn ở ký hiệu hình thức; tài liệu ngôn ngữ tự nhiên (requirement, hợp đồng) cũng review được.
 - **c sai**: không cần baseline, review bản nháp càng sớm càng tốt.
-- **d sai**: work product của tester (test plan, test case) cũng review được.
+- **d sai**: testware (test plan, test case, test charter) cũng review được.
 
 **Câu 16: c**
 
@@ -190,10 +194,11 @@ Câu K3 (bài tính, áp dụng): 20, 21, 22, 23, 29, 32, 33, 38. Sai từ 2 câ
 
 **Câu 17: d**
 
-- **Đúng (d)**: static testing đo được đặc tính không phụ thuộc thực thi code như maintainability; dynamic testing đo đặc tính phụ thuộc thực thi như performance efficiency (mục 3.1.3).
-- **a sai**: đảo ngược: static testing tìm defect trực tiếp, dynamic testing gây ra failure rồi mới phân tích tìm defect.
-- **b sai**: static testing mới là cách tốt để tìm defect trên đường chạy hiếm khi được thực thi.
-- **c sai**: static testing áp dụng được cả cho work product không chạy được.
+- **Đúng (d)**: static testing tìm defect trực tiếp trong work product; dynamic testing gây ra failure, rồi defect liên quan mới được xác định qua phân tích sau đó (mục 3.1.3).
+- **a sai**: static testing áp dụng được cả cho work product không chạy được.
+- **b sai**: static testing mới là cách tốt để tìm defect trên đường chạy hiếm khi được thực thi hoặc khó chạm tới bằng dynamic testing.
+- **c sai**: dynamic testing cần chạy phần mềm; work product không chạy được như requirement chỉ static testing áp dụng được.
+- **Mẹo**: static → defect trực tiếp, không cần chạy; dynamic → failure trước, defect sau.
 
 **Câu 18: c**
 
@@ -206,10 +211,10 @@ Câu K3 (bài tính, áp dụng): 20, 21, 22, 23, 29, 32, 33, 38. Sai từ 2 câ
 
 **Câu 19: a**
 
-- **Đúng (a)**: kỹ thuật dựa trên kinh nghiệm có thể tìm defect mà black-box và white-box bỏ sót; hiệu quả phụ thuộc nhiều vào kỹ năng tester (mục 4.1).
-- **b sai**: đó là white-box.
-- **c sai**: đó là black-box.
-- **d sai**: không chỉ dùng khi thiếu spec; chúng bổ trợ cho các kỹ thuật khác.
+- **Đúng (a)**: white-box dựa trên cấu trúc bên trong; vì test case phụ thuộc cách phần mềm được thiết kế, chúng chỉ tạo được sau khi có design hoặc implementation (mục 4.1).
+- **b sai**: dựa trên hành vi đặc tả, vẫn dùng được khi code đổi mà hành vi không đổi là đặc điểm của black-box.
+- **c sai**: dựa vào kiến thức của tester về defect có thể xảy ra là experience-based.
+- **d sai**: white-box testing áp dụng được ở mọi test level (mục 2.2.2), cấu trúc có thể là kiến trúc, work flow, không chỉ source code.
 
 **Câu 20: d** (cùng dạng với đề mẫu D câu 20)
 
@@ -278,25 +283,26 @@ flowchart LR
 
 **Câu 27: c**
 
-- **Đúng (c)**: mục checklist thường viết dạng câu hỏi; checklist cần cập nhật vì developer học cách tránh lỗi cũ, checklist giảm hiệu quả theo thời gian (mục 4.4.3).
-- **a sai**: không nên đưa vào các mục kiểm tra tự động được.
-- **b sai**: checklist ở mức cao, kết quả biến thiên hơn: coverage có thể rộng hơn nhưng repeatability thấp hơn.
-- **d sai**: không nên đưa vào các mục phù hợp hơn với entry / exit criteria.
+- **Đúng (c)**: khi không có test case chi tiết, checklist cho hướng dẫn và một mức nhất quán; checklist mức cao dẫn tới biến thiên khi test, có thể phủ rộng hơn nhưng kém lặp lại (mục 4.4.3).
+- **a sai**: checklist mức cao không quy định bước cụ thể, nên hai tester sẽ test khác nhau; repeatability thấp hơn.
+- **b sai**: checklist hỗ trợ được nhiều test type, cả functional và non-functional (ví dụ usability).
+- **d sai**: ngược lại, checklist có thể kém hiệu quả dần vì developer học cách tránh các lỗi đã liệt kê; cần cập nhật định kỳ.
+- **Mẹo**: high-level checklist → "greater coverage, less repeatability".
 
 **Câu 28: d**
 
-- **Đúng (d)**: rule-oriented là danh sách gạch đầu dòng các quy tắc cần kiểm (hoặc bảng ánh xạ input – output) (mục 4.5.2).
-- **a sai**: Given/When/Then là scenario-oriented.
+- **Đúng (d)**: scenario-oriented acceptance criteria dùng định dạng Given/When/Then như trong BDD (mục 4.5.2).
+- **a sai**: danh sách các quy tắc cần kiểm (bullet point verification list) là rule-oriented.
 - **b sai**: đây là user story, không phải acceptance criterion.
 - **c sai**: đây là test case.
 
 **Câu 29: a**
 
-- **Đúng (a)**: đã gia hạn 1 lần (< 2), khu vực bình thường, giờ kết thúc mới = 14:00 + 60 phút = 15:00; khớp AC1, AC2, AC3 (mục 4.5.3).
-- **b sai**: đã gia hạn 2 lần thì lần thứ ba phải bị từ chối theo AC1.
-- **c sai**: khu vực "Event day" không cho gia hạn (AC2); "đổi trạng thái khu vực" còn vượt ra ngoài story.
-- **d sai**: AC3 cộng 60 phút vào giờ kết thúc hiện tại (14:00), không phải vào thời điểm bấm gia hạn (13:20).
-- **Mẹo**: với câu ATDD, kiểm từng lựa chọn với từng AC; kết quả mong đợi tính ra số thì tính lại cẩn thận.
+- **Đúng (a)**: 60 phút là mức hợp lệ (AC1); tổng 2 + 1 = 3 giờ ≤ 4 giờ (AC2); phí = 2 × 1.50 + 0.30 = 3.30 EUR (AC3) (mục 4.5.3).
+- **b sai**: phí 3 × 1.50 + 0.30 = 4.80 tính đúng, nhưng tổng 3 + 1.5 = 4.5 giờ vượt 4 giờ (AC2), phải bị từ chối.
+- **c sai**: 45 phút không phải mức gia hạn hợp lệ (AC1), phải bị từ chối.
+- **d sai**: quên phí dịch vụ; đúng phải là 1.50 + 0.30 = 1.80 EUR (AC3).
+- **Mẹo**: với câu ATDD, kiểm từng lựa chọn với từng AC; lựa chọn tính tiền đúng vẫn có thể sai vì vi phạm một điều kiện khác.
 
 ## Lời giải chương 5
 
@@ -344,10 +350,15 @@ flowchart LR
 
 **Câu 35: d**
 
-- **Đúng (d)**: chọn kỹ thuật test phù hợp và chọn tester có kinh nghiệm, kỹ năng đúng loại rủi ro là các biện pháp mitigation bằng testing (mục 5.2.4).
-- **a sai**: mua bảo hiểm là risk transfer.
-- **b sai**: risk acceptance.
-- **c sai**: contingency plan.
+- **Đúng (d)**: các phương án phản ứng với product risk gồm risk mitigation by testing, risk acceptance, risk transfer và contingency plan (mục 5.2.4):
+  - 1: áp dụng test technique phù hợp (decision table testing) là mitigation by testing;
+  - 2: mua bảo hiểm chuyển hậu quả tài chính cho bên khác là risk transfer;
+  - 3: chuẩn bị quy trình tính tay phòng khi failure xảy ra là contingency plan;
+  - 4: biết rủi ro mà không làm gì là risk acceptance.
+- **a sai**: đổi chỗ 2 và 3; bảo hiểm không phải kế hoạch dự phòng khi có sự cố mà là chuyển rủi ro.
+- **b sai**: quy trình tính tay không giảm likelihood hay impact qua testing, nó chỉ dùng khi failure đã xảy ra.
+- **c sai**: mua bảo hiểm là hành động, không phải chấp nhận rủi ro; không làm gì là acceptance, không phải transfer.
+- **Mẹo**: "trước khi xảy ra, bằng test" → mitigation; "chuyển cho bên khác" → transfer; "khi đã xảy ra thì làm gì" → contingency; "không làm gì" → acceptance.
 
 **Câu 36: a**
 
@@ -382,7 +393,7 @@ flowchart LR
 
 **Câu 40: a**
 
-- **Đúng (a)**: ngăn lỗi đơn giản của con người nhờ nhất quán và lặp lại được là lợi ích của automation (mục 6.2).
-- **b sai**: dựa vào tool quá mức, bỏ qua tư duy phản biện là một rủi ro.
+- **Đúng (a)**: tiết kiệm thời gian nhờ giảm việc thủ công lặp lại (chạy regression test, nhập lại cùng test data, so sánh kết quả) là lợi ích của automation (mục 6.2).
+- **b sai**: tool chỉ kiểm những gì script kiểm; tin tool quá mức, bỏ qua tư duy phản biện của con người là một rủi ro.
 - **c sai**: phụ thuộc nhà cung cấp tool là rủi ro, không có bảo đảm hỗ trợ lâu dài.
 - **d sai**: ước lượng sai thời gian, chi phí đưa tool vào là rủi ro; thực tế thường tốn hơn dự kiến.

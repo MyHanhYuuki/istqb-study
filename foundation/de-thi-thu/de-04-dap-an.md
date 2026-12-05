@@ -76,10 +76,11 @@ Câu K3 (bài tính, áp dụng): 20, 21, 22, 23, 29, 36, 37, 38. Câu có bẫy
 
 **Câu 2: d**
 
-- **Đúng (d)**: whole team approach cải thiện team dynamics, giao tiếp, hợp tác và tạo synergy nhờ tận dụng nhiều bộ kỹ năng trong nhóm (mục 1.5.2).
-- **a sai**: tester làm việc cùng business representative để tạo acceptance test, không chia tách như vậy.
-- **b sai**: syllabus nói whole team không phải lúc nào cũng phù hợp; hệ thống safety-critical có thể cần mức độc lập cao.
-- **c sai**: mọi người cùng chịu trách nhiệm về chất lượng, không chuyển cho tester.
+- **Đúng (d)**: trong whole team approach, tester làm việc chặt với business representative để đạt mức chất lượng mong muốn, gồm hỗ trợ họ tạo acceptance test phù hợp (mục 1.5.2).
+- **a sai**: bất kỳ thành viên nào có kiến thức, kỹ năng cần thiết đều làm được mọi việc; vai trò không gắn với chức danh.
+- **b sai**: syllabus nói whole team không phải lúc nào cũng phù hợp; ví dụ hệ thống safety-critical có thể cần mức độc lập cao.
+- **c sai**: tester còn làm việc với developer để thống nhất test strategy và cách tiếp cận test automation; mọi người cùng chịu trách nhiệm về chất lượng.
+- **Mẹo**: từ khóa whole team: "everyone is responsible for quality", "any team member with the necessary skills", tester cộng tác với business và developer.
 
 **Câu 3: b**
 
@@ -129,7 +130,7 @@ Câu K3 (bài tính, áp dụng): 20, 21, 22, 23, 29, 36, 37, 38. Câu có bẫy
 
 **Câu 9: a**
 
-- **Đúng (a)**: với mỗi hoạt động phát triển có một hoạt động test tương ứng (mục 2.1.2).
+- **Đúng (a)**: tester tham gia review work product ngay khi có bản nháp, để test sớm và phát hiện defect sớm, hỗ trợ shift left (mục 2.1.2).
 - **b sai**: mỗi test level có mục tiêu và test basis riêng.
 - **c sai**: không có quy định thứ tự này; static testing thường làm sớm hơn.
 - **d sai**: test design nên bắt đầu sớm, trong giai đoạn phát triển tương ứng.
@@ -241,8 +242,8 @@ flowchart LR
   - 23 → 22, 23, 24;
   - 99 → 98, 99.
 - **Gộp, bỏ trùng**: 0, 1, 2, 3, 4, 21, 22, 23, 24, 98, 99 = 11.
-- **a sai**: 6 là chỉ lấy 3-value quanh hai biên của phân vùng hợp lệ (2, 3, 4, 21, 22, 23), quên biên của phân vùng invalid.
-- **b sai**: 8 là quên một phần hàng xóm (ví dụ thiếu 1 và 24 hoặc 98).
+- **a sai**: 6 là số coverage item của 2-value BVA (0, 2, 3, 22, 23, 99), hoặc chỉ lấy 3-value quanh hai biên của phân vùng hợp lệ (2, 3, 4, 21, 22, 23).
+- **b sai**: 8 là 2-value BVA có tính thêm −1 và 100, hoặc 3-value quanh 3 và 22 cộng thêm 0, 99 mà quên hàng xóm 1 và 98.
 - **d sai**: 13 tính cả −1 và 100, nhưng ô nhập không nhận các giá trị này nên chúng không thuộc phân vùng nào.
 - **Bẫy**: phân vùng invalid có biên trên / dưới cụ thể (0, 99) thì các biên đó cũng là coverage item.
 
@@ -281,10 +282,11 @@ stateDiagram-v2
 
 **Câu 24: a**
 
-- **Đúng (a)**: white-box xét toàn bộ phần hiện thực nên tìm được defect kể cả khi spec mơ hồ, lỗi thời; điểm yếu: nếu requirement không được hiện thực thì white-box không phát hiện được thiếu sót (mục 4.3.3).
-- **b sai**: cả bốn test type, gồm white-box testing, áp dụng được ở mọi test level (mục 2.2.2).
-- **c sai**: branch coverage chỉ nói về code đã có, không nói về requirement bị thiếu.
-- **d sai**: white-box dùng được trong static testing (dry run code, pseudocode).
+- **Đúng (a)**: coverage measure cho thước đo khách quan về phần code đã được chạy, và cung cấp thông tin để sinh thêm test nhằm tăng coverage; chỉ làm black-box testing thì không đo được code coverage thực tế (mục 4.3.3).
+- **b sai**: test black-box pass không có nghĩa đã chạy hết code; chính vì vậy cần đo coverage.
+- **c sai**: branch coverage chỉ nói về code đã có; nếu một requirement không được hiện thực, white-box có thể không phát hiện thiếu sót đó.
+- **d sai**: white-box dùng được trong static testing, ví dụ dry run code chưa chạy được, pseudocode, logic mức cao.
+- **Mẹo**: giá trị của white-box: thấy toàn bộ phần hiện thực, đo coverage khách quan, dùng được cả khi spec kém; điểm yếu: không thấy requirement bị bỏ sót.
 
 **Câu 25: a**
 
@@ -297,11 +299,11 @@ stateDiagram-v2
 
 **Câu 26: d**
 
-- **Đúng (d)**: fault attack là cách thực hiện error guessing có phương pháp: lập hoặc thu thập danh sách error, defect, failure có thể xảy ra rồi thiết kế test tìm defect hoặc gây ra failure tương ứng (mục 4.4.1).
-- **a sai**: checklist-based testing dùng danh sách điều kiện cần kiểm (thường dạng câu hỏi), không phải danh sách failure để cố tình gây ra.
-- **b sai**: exploratory testing thiết kế và chạy test đồng thời trong lúc tìm hiểu test object, không bắt đầu từ danh sách failure đã chuẩn bị.
+- **Đúng (d)**: error guessing dự đoán error, defect, failure dựa trên kiến thức của tester, ví dụ loại error developer hay mắc và failure đã gặp ở ứng dụng tương tự (mục 4.4.1); ở đây là lỗi tính giá khi phiên sạc vắt qua hai khung giá.
+- **a sai**: tình huống không dùng danh sách mục cần kiểm (checklist).
+- **b sai**: exploratory testing thiết kế, chạy và đánh giá test đồng thời trong lúc tìm hiểu test object; ở đây tester thiết kế test có chủ đích từ một lỗi dự đoán trước.
 - **c sai**: không dùng mô hình trạng thái nào.
-- **Bẫy**: "danh sách" gợi ý checklist; nhưng danh sách **failure / defect dự đoán** + **test để gây ra chúng** là fault attack.
+- **Bẫy**: "biết từ dự án trước developer hay sai ở chỗ X, nên thiết kế test nhắm vào X" là dấu hiệu chuẩn của error guessing.
 
 **Câu 27: b**
 
@@ -350,10 +352,11 @@ stateDiagram-v2
 
 **Câu 33: d**
 
-- **Đúng (d)**: kết quả phân tích rủi ro sản phẩm quyết định phạm vi, kỹ thuật test, mức coverage, effort và thứ tự ưu tiên để tìm defect nghiêm trọng sớm (mục 5.2.3).
-- **a sai**: rủi ro cao thì test kỹ hơn, không phải ít hơn.
-- **b sai**: dời đến acceptance testing làm tăng chi phí và rủi ro.
-- **c sai**: rủi ro ảnh hưởng cả kỹ thuật test và coverage, không chỉ thứ tự chạy.
+- **Đúng (d)**: kết quả product risk analysis dùng để xác định test scope, chọn test level và đề xuất test type cần làm (mục 5.2.3); rủi ro thời gian phản hồi dưới tải cần performance testing với tải thực tế, ví dụ ở system test level.
+- **a sai**: statement coverage của component test đo phần code đã chạy, không cho biết thời gian phản hồi khi nhiều nhà thuốc dùng cùng lúc.
+- **b sai**: đánh giá câu chữ cảnh báo là usability, không nhắm vào rủi ro hiệu năng.
+- **c sai**: rủi ro non-functional vẫn là product risk và thuộc phạm vi test; loại bỏ nó đi ngược mục đích risk-based testing.
+- **Mẹo**: risk analysis không chỉ quyết định "test bao nhiêu" mà cả "test loại gì, ở level nào".
 
 **Câu 34: c**
 
@@ -403,10 +406,10 @@ stateDiagram-v2
 
 **Câu 39: a, c**
 
-- **Đúng (a, c)**: test design and implementation tools hỗ trợ sinh test case, test data và test procedure (mục 6.1).
+- **Đúng (a, c)**: static testing tools hỗ trợ tester thực hiện review và static analysis (mục 6.1): kiểm code theo coding standard là static analysis; ghi và trao đổi anomaly trên tài liệu requirement là hỗ trợ review.
 - **b sai**: đo coverage khi chạy test là test execution and coverage tools.
 - **d sai**: theo dõi defect là management tools.
-- **e sai**: kiểm tra code theo coding standard là static testing tools.
+- **e sai**: sinh test data là test design and implementation tools.
 
 **Câu 40: d**
 
