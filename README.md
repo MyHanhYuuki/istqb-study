@@ -19,7 +19,7 @@ Nơi lưu quá trình tự ôn thi ISTQB: kế hoạch, ghi chú bài học, câ
 | `foundation/so-tay-loi-sai.md` | Câu làm sai và lý do |
 | `foundation/ly-thuyet/` | Lý thuyết đủ 64 learning objective, theo chương: lý thuyết, ví dụ, đề hay cho, thực tế, lưu ý khi thi |
 | `foundation/lo-trinh/` | Checklist 64 learning objective: ngày học, đã học, mức tự tin |
-| `foundation/de-thi-thu/` | 4 đề tự soạn 40 câu (đề và đáp án + giải thích tách riêng), cách dùng cùng 4 đề mẫu chính thức A–D |
+| `foundation/de-thi-thu/` | 10 đề tự soạn 40 câu đã kiểm định (đề và đáp án + giải thích tách riêng), cách dùng cùng 4 đề mẫu chính thức A–D |
 | `foundation/kinh-nghiem/` | Mẹo làm bài, lỗi hay nhầm, thực tế so với đáp án thi, chuẩn bị trước ngày thi |
 | `foundation/on-tap-nhanh/` | Tóm tắt 1 trang, thẻ ghi nhớ thuật ngữ, công thức |
 | `foundation/bai-hoc/` | Ghi chú từng buổi, theo learning objective |
