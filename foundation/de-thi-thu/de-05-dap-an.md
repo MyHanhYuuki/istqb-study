@@ -1,0 +1,386 @@
+# Đáp án đề thi thử CTFL số 05
+
+Bảng đáp án, bảng chấm theo chương và lời giải từng câu của [đề 05](de-05.md), giải thích dẫn mục syllabus CTFL v4.0.1.
+
+- **Cách chấm**: mỗi câu 1 điểm; câu chọn hai (15, 35) phải đúng cả hai lựa chọn
+- **Điểm đỗ**: 26/40; mục tiêu trước khi đăng ký thi là ≥ 32/40
+- **Chương dưới 70 %**: đưa vào buổi ôn tiếp theo, ghi câu sai vào [sổ tay lỗi sai](../so-tay-loi-sai.md)
+- **Ghi điểm**: bảng "Thi thử" trong [tiến độ](../tien-do.md)
+
+## Bảng đáp án
+
+| Câu | Đáp án | LO | K |
+|---|---|---|---|
+| 1 | b | FL-1.2.1 | K2 |
+| 2 | a | FL-1.2.2 | K1 |
+| 3 | c | FL-1.3.1 | K2 |
+| 4 | d | FL-1.4.1 | K2 |
+| 5 | a | FL-1.4.3 | K2 |
+| 6 | c | FL-1.4.5 | K2 |
+| 7 | b | FL-1.5.1 | K2 |
+| 8 | d | FL-1.5.2 | K1 |
+| 9 | a | FL-2.1.2 | K1 |
+| 10 | c | FL-2.1.3 | K1 |
+| 11 | b | FL-2.1.6 | K2 |
+| 12 | d | FL-2.2.1 | K2 |
+| 13 | a | FL-2.2.2 | K2 |
+| 14 | c | FL-2.3.1 | K2 |
+| 15 | a, d | FL-3.1.2 | K2 |
+| 16 | b | FL-3.2.1 | K1 |
+| 17 | a | FL-3.2.2 | K2 |
+| 18 | c | FL-3.2.3 | K1 |
+| 19 | d | FL-4.1.1 | K2 |
+| 20 | b | FL-4.2.1 | K3 |
+| 21 | a | FL-4.2.2 | K3 |
+| 22 | c | FL-4.2.3 | K3 |
+| 23 | c | FL-4.2.4 | K3 |
+| 24 | d | FL-4.3.1 | K2 |
+| 25 | b | FL-4.3.3 | K2 |
+| 26 | a | FL-4.4.1 | K2 |
+| 27 | d | FL-4.4.3 | K2 |
+| 28 | c | FL-4.5.1 | K2 |
+| 29 | b | FL-4.5.3 | K3 |
+| 30 | b | FL-5.1.1 | K2 |
+| 31 | d | FL-5.1.2 | K1 |
+| 32 | a | FL-5.1.4 | K3 |
+| 33 | a | FL-5.1.5 | K3 |
+| 34 | c | FL-5.1.7 | K2 |
+| 35 | b, e | FL-5.2.3 | K2 |
+| 36 | a | FL-5.3.3 | K2 |
+| 37 | d | FL-5.4.1 | K2 |
+| 38 | b | FL-5.5.1 | K3 |
+| 39 | b | FL-6.1.1 | K2 |
+| 40 | d | FL-6.2.1 | K1 |
+
+## Bảng chấm theo chương
+
+| Chương | Câu | Số câu | K1 / K2 / K3 | Điểm của bạn | Ngưỡng 70 % |
+|---|---|---|---|---|---|
+| 1 Fundamentals of Testing | 1–8 | 8 | 2 / 6 / 0 | | 6 |
+| 2 Testing Throughout the SDLC | 9–14 | 6 | 2 / 4 / 0 | | 5 |
+| 3 Static Testing | 15–18 | 4 | 2 / 2 / 0 | | 3 |
+| 4 Test Analysis and Design | 19–29 | 11 | 0 / 6 / 5 | | 8 |
+| 5 Managing the Test Activities | 30–38 | 9 | 1 / 5 / 3 | | 7 |
+| 6 Test Tools | 39–40 | 2 | 1 / 1 / 0 | | 2 |
+| **Tổng** | 1–40 | **40** | 8 / 24 / 8 | | đỗ: 26 |
+
+Câu K3 (bài tính, áp dụng): 20, 21, 22, 23, 29, 32, 33, 38. Sai từ 2 câu K3 trở lên thì làm lại dạng bài đó trước khi thi đề tiếp.
+
+## Lời giải chương 1
+
+**Câu 1: b**
+
+- **Đúng (b)**: testing là cách phát hiện defect hiệu quả về chi phí; defect được gỡ bỏ bằng debugging (hoạt động không phải testing), nên testing góp phần **gián tiếp** vào chất lượng cao hơn của test object (mục 1.2.1).
+- **a sai**: tester không gỡ defect; gỡ defect là debugging, và đóng góp của testing vào chất lượng là gián tiếp.
+- **c sai**: testing không chứng minh được không còn defect (nguyên tắc 1, mục 1.3).
+- **d sai**: tester đại diện gián tiếp cho người dùng, nhưng điều đó không thay thế acceptance testing.
+- **Mẹo**: "detect" là việc của testing, "remove" là việc của debugging; chữ "indirectly" là dấu hiệu của đáp án đúng.
+
+**Câu 2: a**
+
+- **Đúng (a)**: testing là một dạng chính của quality control; các dạng khác gồm formal methods (model checking, proof of correctness), simulation và prototyping (mục 1.2.2).
+- **b, c, d sai**: định nghĩa quy trình chuẩn, đào tạo theo quy trình, audit việc tuân thủ quy trình đều hướng quy trình, mang tính phòng ngừa, tức là QA chứ không phải quality control.
+- **Mẹo**: QC hướng sản phẩm, khắc phục (kiểm cái đã làm ra); QA hướng quy trình, phòng ngừa (làm đúng cách để ra sản phẩm tốt).
+
+**Câu 3: c**
+
+- **Đúng (c)**: testing cho thấy có defect, nhưng không chứng minh được không còn defect; kể cả khi mọi test pass, testing chỉ giảm xác suất còn defect chưa phát hiện (mục 1.3, nguyên tắc 1).
+- **a sai**: absence-of-defects fallacy nói về việc hệ thống đã được verify kỹ vẫn có thể không đáp ứng nhu cầu người dùng; đây là bẫy hay gặp vì tên nghe giống.
+- **b sai**: exhaustive testing is impossible nói về việc không thể test mọi tổ hợp, nên cần chọn test theo kỹ thuật và rủi ro; 420 test đúng là không vét cạn, nhưng điều bị phủ nhận trực tiếp là "proven no defects", đúng chữ của nguyên tắc 1.
+- **d sai**: tests wear out nói về bộ test lặp lại nhiều lần thì ít tìm được defect mới.
+- **Mẹo**: "proven to contain no defects" → nguyên tắc 1; "no defects but users unhappy" → absence-of-defects fallacy.
+
+**Câu 4: d**
+
+- **Đúng (d)**: gom test procedure thành test suite thuộc test implementation, cùng với tạo testware như test data, viết test script và xếp lịch chạy (mục 1.4.1).
+- **a sai**: xác định coverage item thuộc test design.
+- **b sai**: định nghĩa và ưu tiên test condition thuộc test analysis.
+- **c sai**: so sánh kết quả thực tế với kết quả mong đợi thuộc test execution.
+- **Mẹo**: analysis = "what to test" (test condition); design = "how to test" (test case, coverage item); implementation = chuẩn bị để chạy (procedure, script, data, schedule, môi trường).
+
+**Câu 5: a**
+
+- **Đúng (a)**: work product của test monitoring và test control gồm test progress report, tài liệu control directive và thông tin về rủi ro (mục 1.4.3); sắp xếp lại ưu tiên test là ví dụ control directive (mục 5.3).
+- **b sai**: entry criteria và exit criteria là work product của test planning.
+- **c sai**: test charter là work product của test design.
+- **d sai**: test log là work product của test execution.
+
+**Câu 6: c**
+
+- **Đúng (c)**: trong Agile, một số việc của test management role có thể do nhóm Agile đảm nhận; việc trải qua nhiều nhóm hoặc toàn tổ chức có thể do test manager ở ngoài nhóm phát triển thực hiện (mục 1.4.5).
+- **a sai**: test management role không biến mất, chỉ được phân bổ khác đi.
+- **b sai**: test management role có thể do team leader, development manager… đảm nhận, không chỉ test manager.
+- **d sai**: test planning thuộc test management role; testing role tập trung vào test analysis, design, implementation, execution.
+
+**Câu 7: b**
+
+- **Đúng (b)**: dùng công cụ (API, script) để tạo dữ liệu là technical knowledge, giúp tăng **efficiency** của testing, ví dụ nhờ dùng test tool phù hợp (mục 1.5.1).
+- **a sai**: testing knowledge tăng **effectiveness** nhờ test technique; tình huống không áp dụng kỹ thuật thiết kế test.
+- **c sai**: domain knowledge giúp hiểu và giao tiếp với người dùng cuối, business representative.
+- **d sai**: thoroughness, cẩn thận giúp tìm defect khó phát hiện; tình huống là tiết kiệm thời gian.
+- **Mẹo**: syllabus ghép cặp: testing knowledge → effectiveness; technical knowledge → efficiency.
+
+**Câu 8: d**
+
+- **Đúng (d)**: trong whole team approach, các thành viên dùng chung không gian làm việc (thật hoặc ảo), vì làm việc cùng chỗ giúp giao tiếp và tương tác tốt hơn (mục 1.5.2).
+- **a sai**: mọi người trong nhóm cùng chịu trách nhiệm về chất lượng.
+- **b sai**: tester hợp tác chặt với business representative, ví dụ giúp họ tạo acceptance test phù hợp.
+- **c sai**: ngược lại, với hệ thống safety-critical có thể cần mức độc lập cao, nên whole team approach không phải lúc nào cũng phù hợp.
+
+## Lời giải chương 2
+
+**Câu 9: a**
+
+- **Đúng (a)**: "mỗi hoạt động phát triển có một hoạt động test tương ứng" để mọi hoạt động phát triển đều được quality control (mục 2.1.2).
+- **b sai**: tránh dư thừa là mục đích của thực hành khác: mỗi test level có mục tiêu riêng.
+- **c sai**: review bản nháp sớm là một thực hành khác (hỗ trợ shift left), không phải mục đích của thực hành được hỏi.
+- **d sai**: test execution cần code chạy được; thực hành tốt là bắt đầu test analysis và design sớm, không phải execution.
+- **Mẹo**: thuộc cặp "thực hành → lý do": corresponding activity → quality control; different objectives → không dư thừa; analysis và design sớm → early testing; review bản nháp → shift left.
+
+**Câu 10: c**
+
+- **Đúng (c)**: BDD diễn tả hành vi mong muốn bằng test case ngôn ngữ tự nhiên dễ hiểu (thường Given/When/Then), sau đó test case được tự động chuyển thành test chạy được (mục 2.1.3).
+- **a sai**: viết test trước, code cho test pass rồi refactor cả hai là đặc trưng của TDD.
+- **b sai**: ATDD đi theo chiều ngược lại: test được suy ra từ acceptance criteria.
+- **d sai**: test của các cách tiếp cận test-first có thể giữ lại làm test tự động cho các lần sửa sau, không chỉ chạy tay một lần.
+
+**Câu 11: b**
+
+- **Đúng (b)**: cùng xem lại cách viết và bảo trì test script, bỏ bước trùng và dữ liệu cũ là "increased quality of testware (by jointly reviewing the test processes)" (mục 2.1.6).
+- **a sai**: chất lượng test basis tăng khi thiếu sót trong requirement được xử lý; ở đây nhóm sửa testware, không sửa requirement.
+- **c sai**: tăng mức độc lập không phải lợi ích của retrospective.
+- **d sai**: retrospective không làm giảm nhu cầu confirmation testing.
+
+**Câu 12: d**
+
+- **Đúng (d)**: system testing tập trung vào hành vi tổng thể của cả hệ thống, gồm các tác vụ end-to-end và đặc tính phi chức năng như usability, trong môi trường đại diện; có thể dùng mô phỏng thay cho hệ thống con, và thường do nhóm test độc lập thực hiện (mục 2.2.1).
+- **a sai**: component integration testing kiểm giao tiếp giữa các component, không phải tác vụ end-to-end.
+- **b sai**: system integration testing kiểm interface với hệ thống ngoài; ở đây dịch vụ ngoài đã được thay bằng simulation, nên interface thật không được test.
+- **c sai**: acceptance testing tập trung vào validation và sẵn sàng triển khai, lý tưởng do người dùng dự kiến thực hiện, không phải nhóm test độc lập.
+- **Mẹo**: thấy "external service" chưa chắc là system integration; xem dịch vụ đó được test thật hay bị mô phỏng.
+
+**Câu 13: a**
+
+- **Đúng (a)**: nhiều non-functional test được suy ra từ functional test: dùng cùng test chức năng nhưng kiểm thêm một ràng buộc phi chức năng, ví dụ chức năng chạy trong thời gian quy định (mục 2.2.2).
+- **b sai**: điều được kiểm thêm là "how well" (thời gian), không phải "what".
+- **c sai**: white-box suy test từ cấu trúc bên trong; đo thời gian phản hồi là black-box, non-functional.
+- **d sai**: test đã được bổ sung điều kiện kiểm mới; regression testing là kiểm tác dụng phụ sau thay đổi, không phải loại test này.
+
+**Câu 14: c**
+
+- **Đúng (c)**: test thay đổi trên hệ thống đang vận hành gồm đánh giá việc triển khai thay đổi có thành công không và kiểm regression ở phần không đổi (thường là phần lớn hệ thống) (mục 2.3).
+- **a sai**: bỏ qua regression ở phần không đổi.
+- **b sai**: phạm vi maintenance testing phụ thuộc mức rủi ro của thay đổi, kích thước hệ thống và kích thước thay đổi.
+- **d sai**: thay đổi do luật vẫn là modification, một trigger của maintenance testing.
+
+## Lời giải chương 3
+
+**Câu 15: a, d**
+
+- **Đúng (a)**: static testing sớm tạo được hiểu biết chung giữa các stakeholder, cải thiện giao tiếp (mục 3.1.2).
+- **Đúng (d)**: khi verify requirement đã viết, stakeholder kiểm được requirement có mô tả đúng nhu cầu thực của họ không (mục 3.1.2).
+- **b sai**: thời gian phản hồi phụ thuộc việc chạy code, chỉ dynamic testing đo được (mục 3.1.3).
+- **c sai**: review không chứng minh được không còn defect.
+- **e sai**: static và dynamic testing bổ sung cho nhau; system testing vẫn cần.
+
+**Câu 16: b**
+
+- **Đúng (b)**: phản hồi thường xuyên của stakeholder giúp ngăn hiểu sai requirement, đưa thay đổi vào sớm, và nhờ đó nhóm phát triển hiểu rõ hơn thứ mình đang xây dựng (mục 3.2.1).
+- **a sai**: phản hồi thường xuyên giúp thay đổi requirement được hiểu và thực hiện sớm hơn, không làm requirement ngừng thay đổi.
+- **c sai**: xem increment không thay thế các test level.
+- **d sai**: phản hồi không chuyển trách nhiệm về defect sang stakeholder.
+- **Mẹo**: thiếu phản hồi thì sản phẩm dễ lệch tầm nhìn của stakeholder, gây làm lại tốn kém, trễ hạn, đổ lỗi, thậm chí thất bại dự án.
+
+**Câu 17: a**
+
+- **Đúng (a)**: ở planning, xác định phạm vi review gồm mục đích, work product, đặc tính chất lượng cần đánh giá, vùng tập trung, exit criteria, thông tin hỗ trợ, effort và khung thời gian (mục 3.2.2).
+- **b sai**: review initiation bảo đảm mọi người và mọi thứ sẵn sàng: ai cũng truy cập được work product, hiểu vai trò, nhận đủ tài liệu.
+- **c sai**: individual review là từng reviewer đánh giá và ghi anomaly.
+- **d sai**: communication and analysis là phân tích, thảo luận anomaly, quyết định trạng thái và hành động.
+- **Mẹo**: có "exit criteria, effort, timeframe" → planning; có "access, role, materials" → initiation.
+
+**Câu 18: c**
+
+- **Đúng (c)**: moderator (facilitator) bảo đảm buổi họp review chạy hiệu quả: hòa giải, quản lý thời gian, môi trường an toàn để mọi người nói thẳng (mục 3.2.3).
+- **a sai**: review leader chịu trách nhiệm chung, quyết định ai tham gia, tổ chức khi nào, ở đâu.
+- **b sai**: manager quyết định review cái gì và cấp nguồn lực.
+- **d sai**: scribe tổng hợp anomaly và ghi lại thông tin review.
+
+## Lời giải chương 4
+
+**Câu 19: d**
+
+- **Đúng (d)**: black-box dựa trên hành vi đặc tả, dùng được ngay khi có requirement; experience-based dựa trên kiến thức, kinh nghiệm của tester. White-box phụ thuộc cách phần mềm được thiết kế, nên chỉ tạo được sau khi có design hoặc implementation (mục 4.1).
+- **a, b, c sai**: đều có white-box, trong khi feature chưa có design và code.
+- **Mẹo**: "before design and implementation" là tín hiệu loại white-box.
+
+**Câu 20: b**
+
+- **Phân vùng** (mục 4.2.1): P1 ≤ 0, P2 1–1,000, P3 1,001–10,000, P4 10,001–50,000, P5 > 50,000. Tổng 5 phân vùng.
+- **Giá trị**: 500 → P2; 1,000 → P2; 5,000 → P3; 10,000 → P3; 60,000 → P5.
+- **Đúng (b)**: phủ P2, P3, P5 = 3/5 = 60 %.
+- **a sai**: 40 % là 2/5, bỏ sót một phân vùng đã phủ.
+- **c sai**: 80 % nếu xếp nhầm 10,000 vào P4 (10,000 vẫn thuộc 1,001–10,000).
+- **d sai**: không có giá trị nào cho P1 và P4.
+- **Bẫy**: giá trị nằm đúng ở biên trên của phân vùng (1,000; 10,000) vẫn thuộc phân vùng đó.
+
+**Câu 21: a**
+
+```mermaid
+flowchart LR
+    A["Free: 0 ... 3"] --- B["2.00 EUR: 4 ... 10"] --- C["4.00 EUR: 11 ... 20"] --- D["Not available: 21 ..."]
+```
+
+- **Coverage item 2-value BVA** (mục 4.2.2): các giá trị biên 0, 3, 4, 10, 11, 20, 21. Khoảng cách không âm nên 0 là mép miền, không có hàng xóm −1; phân vùng cuối không có biên trên (quy ước theo đề mẫu B câu 21).
+- **Đã test**: 0, 4, 10, 21. Còn thiếu 3, 11, 20.
+- **Đúng (a)**: 3, 11, 20 là bộ tối thiểu.
+- **b sai**: thiếu 11; 22 không phải giá trị biên.
+- **c sai**: đủ nhưng thừa 2 (hàng xóm của 3-value), không tối thiểu.
+- **d sai**: đủ nhưng thừa 5 và 9, không tối thiểu.
+
+**Câu 22: c**
+
+- **Đối chiếu** (mục 4.2.3):
+  - a: đã đăng ký, không nợ phí, hẹn sau 3 ngày → R4, mong đợi "Booking confirmed", không phải xác nhận qua điện thoại.
+  - b: chưa đăng ký → R1 (C2, C3 là "–"), mong đợi "Booking rejected".
+  - c: đã đăng ký, còn nợ phí → R2 (C3 là "–"), "Booking rejected": **đúng**.
+  - d: đã đăng ký, không nợ phí, hẹn trong 6 giờ → R3, mong đợi "Confirmation by phone required".
+- **Mẹo**: với mỗi lựa chọn, đi từ C1 xuống, dừng ngay khi chỉ còn một cột khớp; ô "–" bỏ qua.
+
+**Câu 23: c**
+
+- **Valid transition** (mục 4.2.4): T1 Placed → Accepted (restaurantAccepts), T2 Placed → Cancelled (customerCancels), T3 Accepted → PickedUp (courierPicksUp), T4 Accepted → Cancelled (restaurantCancels), T5 PickedUp → Accepted (courierDropsOut), T6 PickedUp → Delivered (courierDelivers). Tổng 6.
+- **TC1**: T1, T3, T6. **TC2**: T1, T3, T5, T4. **TC3**: T1, rồi thử customerCancels ở Accepted, là invalid transition, không phủ valid transition nào mới.
+- **Đúng (c)**: phủ T1, T3, T4, T5, T6 = 5/6 ≈ 83 %. Thiếu T2.
+- **a sai**: 50 % = 3/6, chỉ tính TC1.
+- **b sai**: 67 % = 4/6, bỏ sót một transition của TC2.
+- **d sai**: 100 % nếu nhầm customerCancels trong TC3 là T2; T2 chỉ xuất phát từ Placed.
+- **Bẫy**: cùng tên event nhưng ở trạng thái khác là transition khác; event không có trong trạng thái hiện tại là invalid transition.
+
+**Câu 24: d**
+
+- **Phân tích**: với 400 / 10 = 40 > 30, test chạy mọi dòng 1–7, đạt 100 % statement coverage; nhánh false của dòng 4 chưa chạy, nên chưa đạt 100 % branch coverage.
+- **Đúng (d)**: chạy một statement không bảo đảm phát hiện mọi defect, ví dụ defect phụ thuộc dữ liệu như chia cho 0 chỉ lộ khi mẫu số bằng 0 (mục 4.3.1).
+- **a sai**: dòng 3 đã được chạy.
+- **b sai**: test chưa chạy nhánh false, nên chưa đạt 100 % branch coverage; nguyên nhân failure nằm trong code, không phải môi trường.
+- **c sai**: 100 % statement coverage không bảo đảm đã test hết logic quyết định.
+
+**Câu 25: b**
+
+- **Đúng (b)**: điểm yếu của white-box: nếu phần mềm không cài đặt một requirement, white-box có thể không phát hiện defect do thiếu sót đó, vì không có code để phủ (mục 4.3.3).
+- **a sai**: white-box dùng được trong static testing, ví dụ dry run code.
+- **c sai**: ngược lại, đây là điểm mạnh: white-box tìm được defect cả khi spec mơ hồ, lỗi thời, thiếu.
+- **d sai**: ngược lại, white-box cung cấp thước đo coverage khách quan.
+
+**Câu 26: a**
+
+- **Đúng (a)**: dự đoán lỗi dựa trên failure đã xảy ra ở ứng dụng tương tự (input sai định dạng, số âm) là error guessing (mục 4.4.1).
+- **b sai**: một test cho mỗi khoảng giá trị là equivalence partitioning (black-box).
+- **c sai**: mỗi quyết định chạy cả hai kết quả là branch testing (white-box).
+- **d sai**: phiên có time box và charter là session-based exploratory testing.
+
+**Câu 27: d**
+
+- **Đúng (d)**: checklist không nên chứa mục phù hợp làm entry criteria hay exit criteria, mục kiểm tự động được, hoặc mục quá chung (mục 4.4.3). "All planned tests executed and passed" là exit criterion.
+- **a, b, c sai**: đều là câu hỏi cụ thể, kiểm riêng và trực tiếp được, phù hợp với checklist.
+
+**Câu 28: c**
+
+- **Đúng (c)**: story gom nhiều tính năng, không hoàn thành được trong một iteration, vi phạm Small trong INVEST (mục 4.5.1).
+- **a sai**: tình huống không nói story phụ thuộc story khác.
+- **b sai**: Negotiable nói story có thể thương lượng chi tiết, không liên quan kích thước.
+- **d sai**: story có nêu rõ giá trị cho bệnh nhân ("manage all my visits in one place").
+
+**Câu 29: b**
+
+- **Đúng (b)**: hạ từ 3,000 xuống 2,500 EUR: là bội số của 100, trong 100–5,000 (AC1); hạ hạn mức nên có hiệu lực ngay (AC2); AC3 chỉ áp dụng khi nâng hạn mức, nên không hỏi mã SMS (mục 4.5.3).
+- **a sai**: nâng từ 1,000 lên 1,500 phải có hiệu lực sau 24 giờ (AC2).
+- **c sai**: 2,050 không phải bước 100 EUR (AC1), phải bị từ chối.
+- **d sai**: nâng lên 2,500 (trên 2,000) cần mã SMS (AC3); không nhập mã thì không được chấp nhận.
+- **Mẹo**: soát mỗi lựa chọn với đủ 3 AC; lựa chọn đúng một AC vẫn có thể sai ở AC khác.
+
+## Lời giải chương 5
+
+**Câu 30: b**
+
+- **Đúng (b)**: phạm vi test (in scope, out of scope) và test basis thuộc "context of testing" (test scope, test objectives, test basis) (mục 5.1.1).
+- **a sai**: test approach gồm test level, test type, test technique, entry / exit criteria, mức độc lập…
+- **c sai**: communication gồm hình thức, tần suất giao tiếp và mẫu tài liệu.
+- **d sai**: risk register là danh sách product risk và project risk.
+
+**Câu 31: d**
+
+- **Đúng (d)**: trong release planning, tester tham gia viết user story và acceptance criteria testable, tham gia phân tích project risk và quality risk, ước lượng effort test, xác định test approach và lập kế hoạch test cho release (mục 5.1.2).
+- **a sai**: quyết định giá trị kinh doanh và thứ tự backlog là việc của product owner.
+- **b sai**: test script chi tiết được viết ở test implementation, không phải ở release planning.
+- **c sai**: phê duyệt release thay khách hàng không phải đóng góp của tester vào planning.
+
+**Câu 32: a**
+
+- **Công thức** (mục 5.1.4, extrapolation): trung bình effort thực tế của 3 iteration gần nhất.
+- **Tính**: (22 + 25 + 28) / 3 = 75 / 3 = 25.0 person-hours.
+- **Đúng (a)**: 25.0.
+- **b sai**: 26.0 là trung bình của 3 iteration đầu (30 + 26 + 22) / 3.
+- **c sai**: 26.2 là trung bình cả 5 iteration (131 / 5).
+- **d sai**: 28.0 chỉ là effort của iteration gần nhất.
+
+**Câu 33: a**
+
+- **Quy tắc** (mục 5.1.5, đề nêu rõ): luôn chạy test priority cao nhất chưa chạy; nếu nó phụ thuộc test khác thì các test đó chạy ngay trước nó, dù priority thấp hơn.
+- **Lập luận**: TC2 (priority 1) cần TC4, TC4 lại cần TC1, nên TC1, TC4 chạy trước TC2. Sau đó TC5 (2), rồi TC3 (3).
+- **Thứ tự**: TC1, TC4, TC2, TC5, TC3. Test thứ ba là **TC2**.
+- **b sai**: TC3 chạy cuối.
+- **c sai**: TC4 chạy thứ hai.
+- **d sai**: TC5 chạy thứ tư; xếp TC5 lên trước là bỏ qua việc TC2 có priority cao nhất.
+
+**Câu 34: c**
+
+- **Đúng (c)**: Q1 (technology facing, support the team) gồm component test và component integration test, nên tự động hóa và đưa vào CI (mục 5.1.7).
+- **a sai**: exploratory testing thuộc Q3.
+- **b sai**: test kiểm acceptance criteria của user story thuộc Q2.
+- **d sai**: smoke test thuộc Q4 (technology facing, critique the product).
+
+**Câu 35: b, e**
+
+- **Đúng (b)**: kết quả phân tích product risk dùng để xác định test technique cần dùng và coverage cần đạt (mục 5.2.3).
+- **Đúng (e)**: kết quả cũng dùng để xác định có cần hoạt động khác ngoài testing để giảm rủi ro không.
+- **a sai**: tìm root cause của failure đã xảy ra là root cause analysis (mục 1.2.3).
+- **c sai**: test policy cấp tổ chức không được định nghĩa từ phân tích rủi ro của một sản phẩm.
+- **d sai**: rủi ro thấp không có nghĩa không có defect; testing cũng không chứng minh được điều đó.
+
+**Câu 36: a**
+
+- **Đúng (a)**: các stakeholder khác nhau quan tâm thông tin khác nhau, nên cần điều chỉnh cách truyền đạt; nhóm cùng văn phòng hợp với dashboard và trao đổi trực tiếp, ban lãnh đạo hợp với báo cáo chính thức ngắn gọn (mục 5.3.3).
+- **b sai**: gửi cùng một danh sách defect chi tiết cho mọi người không phù hợp với từng đối tượng.
+- **c sai**: báo cáo chính thức vẫn là một lựa chọn, kể cả trong dự án lặp.
+- **d sai**: chờ đến test completion report thì không hỗ trợ test control trong lúc thực hiện.
+
+**Câu 37: d**
+
+- **Đúng (d)**: configuration item được phê duyệt cho testing trở thành baseline và chỉ được thay đổi qua quy trình change control chính thức; với item phức tạp như test environment, CM ghi lại các thành phần, quan hệ và phiên bản (mục 5.4).
+- **a sai**: test environment là configuration item.
+- **b sai**: CM lưu lại baseline cũ, nhờ đó có thể quay về để tái hiện kết quả test trước.
+- **c sai**: nâng cấp môi trường không làm toàn bộ test case phải thiết kế lại; CM giúp biết kết quả nào gắn với phiên bản nào.
+
+**Câu 38: b**
+
+- **Đúng (b)**: actual result phải mô tả khách quan điều quan sát được (ví dụ "Order total shown: 12.00 EUR"), đủ để tái hiện và xử lý; câu hiện tại là suy đoán và đổ lỗi cho người khác (mục 5.5, mục 1.5.1 về giao tiếp mang tính xây dựng).
+- **a sai**: không có căn cứ hạ severity; voucher không được trừ là sai tính tiền.
+- **c sai**: báo cáo nói về failure, không nêu tên người gây ra defect.
+- **d sai**: tham chiếu test plan không giúp hiểu hay tái hiện failure.
+
+## Lời giải chương 6
+
+**Câu 39: b**
+
+- **Đúng (b)**: mô phỏng 5,000 người dùng đồng thời là load test, việc khó hoặc không thể làm bằng tay; đó là vai trò của non-functional testing tools (mục 6.1).
+- **a sai**: test design and implementation tools sinh test case, test data, test procedure.
+- **c sai**: DevOps tools hỗ trợ delivery pipeline, build tự động, CI/CD.
+- **d sai**: test execution and coverage tools chạy test tự động và đo coverage, không chuyên tạo tải lớn.
+
+**Câu 40: d**
+
+- **Đúng (d)**: tiếp cận dễ hơn thông tin về testing (thống kê, biểu đồ, số liệu tổng hợp về tiến độ, tỉ lệ failure) là lợi ích của automation (mục 6.2).
+- **a sai**: dựa vào tool quá mức, bỏ qua tư duy phản biện là rủi ro.
+- **b sai**: ước lượng sai effort đưa tool vào (đào tạo, bảo trì) là rủi ro; tool luôn cần effort để đưa vào.
+- **c sai**: phụ thuộc nhà cung cấp tool (có thể ngừng hỗ trợ, bán tool) là rủi ro.

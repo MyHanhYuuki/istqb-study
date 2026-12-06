@@ -1,0 +1,1200 @@
+# Chương 2. Testing Throughout the SDLC (Kiểm thử trong vòng đời phát triển)
+
+Lý thuyết chương 2 theo syllabus CTFL v4.0.1: testing trong các mô hình SDLC, test-first, DevOps, shift left, retrospective, test level, test type và maintenance testing.
+
+- **Số câu trong đề**: 6 (K1 2 · K2 4 · K3 0) theo Exam Structure Tables v1.21
+- **Thời lượng học theo syllabus**: 130 phút
+- **Learning objective**: FL-2.1.1 → FL-2.3.1 (10 LO)
+- **Câu luyện**: 20 câu tự soạn kiểu đề thật (2 câu mỗi LO), đáp án trong khối thu gọn
+- **Nguồn**: syllabus v4.0.1 chương 2; đề mẫu A–D (bản 40 câu và câu bổ sung A7–A10 của bộ A)
+
+## Thuật ngữ cần thuộc
+
+Nghĩa ngắn là diễn giải theo syllabus mục 2.1–2.3, không phải định nghĩa nguyên văn của glossary.
+
+| Thuật ngữ | Nghĩa ngắn | Ghi chú phân biệt |
+|---|---|---|
+| SDLC model | Mô tả trừu tượng cách các giai đoạn, hoạt động phát triển liên hệ với nhau | Sequential, iterative, incremental (2.1) |
+| sequential model | Các giai đoạn nối tiếp, vd waterfall, V-model | Dynamic testing thường đến muộn |
+| iterative model | Lặp nhiều vòng, vd spiral, prototyping | Mỗi vòng có thể test đủ mọi level |
+| incremental model | Giao từng phần tăng dần, vd Unified Process | Cần regression nhiều |
+| TDD | Viết test (mức code) trước, code sau, rồi refactor | Test-first (2.1.3) |
+| ATDD | Viết test từ acceptance criteria trong lúc thiết kế hệ thống | Test-first (2.1.3) |
+| BDD | Mô tả hành vi mong muốn bằng ngôn ngữ tự nhiên, thường Given/When/Then | Test-first (2.1.3) |
+| DevOps | Cách tổ chức để dev (gồm test) và operations cùng làm việc vì mục tiêu chung | Đi kèm CI/CD (2.1.4) |
+| shift left | Làm testing sớm hơn trong SDLC | Không có nghĩa bỏ test muộn (2.1.5) |
+| retrospective | Buổi họp nhìn lại để cải tiến quy trình | Kết quả thường nằm trong test completion report (2.1.6) |
+| test level | Nhóm hoạt động test được tổ chức, quản lý cùng nhau, gắn với một giai đoạn phát triển | 5 level (2.2.1) |
+| test type | Nhóm hoạt động test gắn với đặc tính chất lượng cụ thể | 4 type, áp dụng ở mọi level (2.2.2) |
+| component testing | Test component riêng lẻ (unit testing) | Thường do developer |
+| component integration testing | Test giao tiếp, tương tác giữa các component (unit integration testing) | Phụ thuộc chiến lược tích hợp |
+| system testing | Test hành vi, năng lực của toàn hệ thống | Thường có đội test độc lập |
+| system integration testing | Test giao tiếp giữa hệ thống với hệ thống khác, dịch vụ ngoài | Cần môi trường giống vận hành |
+| acceptance testing | Validate, chứng minh sẵn sàng triển khai | Lý tưởng do người dùng dự kiến làm |
+| functional testing | Test "cái gì" hệ thống phải làm | Completeness, correctness, appropriateness |
+| non-functional testing | Test "hệ thống chạy tốt đến đâu" | Theo ISO/IEC 25010 |
+| black-box testing | Test dựa trên đặc tả, không dựa vào cấu trúc bên trong | Specification-based |
+| white-box testing | Test dựa trên cấu trúc bên trong (code, kiến trúc, luồng) | Structure-based |
+| confirmation testing | Xác nhận defect gốc đã được sửa | Chạy lại test từng fail |
+| regression testing | Xác nhận thay đổi không gây hậu quả xấu | Ứng viên số một cho automation |
+| impact analysis | Phân tích phần nào của phần mềm có thể bị ảnh hưởng bởi thay đổi | Dùng để chọn phạm vi regression |
+| maintenance testing | Test thay đổi trên hệ thống đang vận hành | 3 nhóm trigger (2.3) |
+
+### FL-2.1.1 (K2) Explain the impact of the chosen software development lifecycle on testing — SDLC ảnh hưởng tới testing
+
+**Tóm tắt 30 giây**
+
+- SDLC đã chọn quyết định: scope và thời điểm test, độ chi tiết tài liệu, technique và approach, mức automation, vai trò tester.
+- Sequential: đầu dự án làm static testing, analysis, design; dynamic testing đến muộn.
+- Iterative / incremental: mỗi vòng có cả static và dynamic ở mọi level, cần phản hồi nhanh và regression nhiều; Agile: tài liệu nhẹ, automation nhiều, test thủ công chủ yếu experience-based.
+
+| | Sequential (waterfall, V-model) | Iterative / incremental (spiral, prototyping, Unified Process) | Agile |
+|---|---|---|---|
+| Dynamic testing bắt đầu | Muộn, khi có code chạy được | Mỗi vòng, vì mỗi vòng có prototype / increment chạy được | Mỗi iteration |
+| Đầu dự án tester làm gì | Review requirement, test analysis, test design | Static và dynamic ở mọi test level trong vòng | Như iterative, cộng tác liên tục |
+| Tài liệu test | Thường chi tiết (diễn giải) | Tùy dự án | Nhẹ (lightweight) |
+| Regression, automation | Tùy dự án | Regression nhiều vì giao thường xuyên | Automation nhiều để regression dễ |
+
+**Lý thuyết** (theo syllabus mục 2.1 và 2.1.1)
+
+- SDLC model mô tả quan hệ logic và thời gian giữa các giai đoạn, hoạt động phát triển:
+  - sequential: waterfall, V-model;
+  - iterative: spiral, prototyping;
+  - incremental: Unified Process.
+- Một số hoạt động được mô tả chi tiết hơn bằng phương pháp và Agile practice: ATDD, BDD, DDD, XP, FDD, Kanban, Lean IT, Scrum, TDD.
+- Testing phải thích nghi với SDLC; lựa chọn SDLC ảnh hưởng tới:
+  - scope và thời điểm của hoạt động test (test level, test type);
+  - mức chi tiết của tài liệu test;
+  - lựa chọn test technique và test approach;
+  - mức độ test automation;
+  - vai trò và trách nhiệm của tester.
+- Sequential: giai đoạn đầu tester tham gia review requirement, test analysis, test design; code chạy được có muộn nên dynamic testing thường không làm sớm được.
+- Iterative, incremental: mỗi vòng giao prototype hoặc increment chạy được, nên mỗi vòng có thể làm cả static và dynamic testing ở mọi test level; giao thường xuyên đòi hỏi phản hồi nhanh và regression testing nhiều.
+- Agile: chấp nhận thay đổi suốt dự án, nên ưu tiên tài liệu nhẹ và automation nhiều để dễ regression; test thủ công chủ yếu dùng experience-based technique (ít cần analysis, design trước).
+
+**Giải thích và ví dụ**
+
+- Dự án V-model làm phần mềm cho nhà máy: tháng 1–3 tester review spec, viết test case; tháng 6 mới có build để chạy test.
+- Đội Scrum sprint 2 tuần: tuần nào cũng có build mới, tester vừa review story mới vừa chạy test và regression tự động trên CI.
+
+**Thực tế làm thế nào** (kinh nghiệm, không phải đáp án thi)
+
+- Dự án outsource theo hợp đồng cố định thường gần waterfall: test plan, test case chi tiết, có giai đoạn SIT, UAT rõ ràng.
+- Dự án sản phẩm theo Scrum: test case ngắn gọn, checklist, exploratory, automation chạy mỗi lần merge.
+
+**Thực tế hay gặp**
+
+- Dự án gọi là Agile nhưng tester chỉ nhận build vào cuối sprint, thực chất là "waterfall thu nhỏ", dồn hết test vào 2 ngày cuối.
+
+**Lưu ý khi thi**
+
+- Sequential: đầu dự án làm static testing và chuẩn bị (planning, analysis, design); dynamic testing muộn (mục 2.1.1, giải thích đề mẫu A câu bổ sung A7).
+- Iterative / incremental: mỗi increment có cả static và dynamic ở mọi level; phương án tách "static trước, dynamic sau" theo increment là sai (giải thích đề mẫu B câu 9).
+- Automation không thay thế regression testing; automation là cách làm regression (giải thích đề mẫu B câu 9).
+- Acceptance test execution và maintenance testing không làm được ở giai đoạn đầu vì chưa có sản phẩm chạy được (giải thích đề mẫu A câu bổ sung A7).
+
+#### Câu hỏi luyện kiểu đề thật
+
+- **Đề mẫu chính thức**: B câu 9, A câu bổ sung A7; dạng hay gặp: chọn phát biểu đúng về testing trong một mô hình SDLC, hoặc chọn hoạt động làm được ở giai đoạn đầu của mô hình tuần tự.
+
+**Câu 1** (FL-2.1.1, K2)
+
+An organization develops a control system using the V-model.
+
+Which of the following statements is MOST likely TRUE?
+
+a) Static testing and dynamic testing are performed at all test levels in each phase
+
+b) In the early phases, testers participate in requirement reviews, test analysis and test design, while dynamic testing is performed later
+
+c) Test documentation is kept lightweight, because change is expected throughout the project
+
+d) Most of the manual testing uses experience-based test techniques that require little prior test analysis
+
+<details>
+<summary>Đáp án và giải thích</summary>
+
+**Đáp án: b**
+
+- Vì sao đúng: V-model là mô hình sequential; giai đoạn đầu tester tham gia review requirement, test analysis, test design; code chạy được có ở giai đoạn sau nên dynamic testing thường không làm sớm được (syllabus 2.1.1).
+- a) sai: "cả static và dynamic ở mọi level trong mỗi vòng" là đặc điểm của iterative / incremental.
+- c) sai: tài liệu nhẹ vì thay đổi liên tục là đặc điểm của Agile.
+- d) sai: test thủ công chủ yếu experience-based cũng là đặc điểm syllabus gắn với Agile.
+- Mẹo: ba phương án nhiễu thường là đặc điểm đúng của mô hình **khác**; xác định mô hình trong đề trước rồi đối chiếu.
+
+</details>
+
+**Câu 2** (FL-2.1.1, K2)
+
+A team switches from a sequential model to an Agile approach with two-week iterations, each delivering a working product increment.
+
+Which change to testing is MOST likely?
+
+a) More detailed test documentation, so that the frequent changes are well documented
+
+b) Less regression testing, because each increment is small
+
+c) Dynamic testing is postponed until the final increment has been delivered
+
+d) More extensive test automation, to make the frequent regression testing easier
+
+<details>
+<summary>Đáp án và giải thích</summary>
+
+**Đáp án: d**
+
+- Vì sao đúng: Agile ưu tiên automation nhiều để regression dễ hơn; giao increment thường xuyên đòi hỏi phản hồi nhanh và regression nhiều (syllabus 2.1.1).
+- a) sai: Agile ưu tiên tài liệu nhẹ.
+- b) sai: giao thường xuyên đòi hỏi regression **nhiều hơn** (extensive regression testing).
+- c) sai: mỗi increment chạy được nên dynamic testing làm ngay trong từng vòng.
+- Mẹo: Agile ↔ "lightweight documentation", "extensive automation", "fast feedback".
+
+</details>
+
+### FL-2.1.2 (K1) Recall good testing practices that apply to all software development lifecycles — Thực hành tốt cho mọi SDLC
+
+**Tóm tắt 30 giây**
+
+- Mỗi hoạt động phát triển có một hoạt động test tương ứng (không đảo chiều).
+- Mỗi test level có test objective riêng, để test đủ rộng mà không trùng.
+- Test analysis, design cho một level bắt đầu trong giai đoạn phát triển tương ứng; tester review work product ngay khi có bản nháp.
+
+Minh họa V-model (diễn giải; syllabus chỉ nêu tên V-model): mỗi hoạt động phát triển bên trái có hoạt động test tương ứng bên phải, và analysis, design cho level đó bắt đầu ngay khi hoạt động phát triển tương ứng diễn ra.
+
+```mermaid
+flowchart LR
+    REQ["Yêu cầu nghiệp vụ"] -.->|"tương ứng"| AT["Acceptance testing"]
+    SPEC["Đặc tả hệ thống"] -.->|"tương ứng"| ST["System testing"]
+    ARCH["Thiết kế kiến trúc"] -.->|"tương ứng"| CIT["Component integration testing"]
+    DD["Thiết kế chi tiết component"] -.->|"tương ứng"| CT["Component testing"]
+    REQ --> SPEC --> ARCH --> DD --> CODE["Code"]
+    CODE --> CT --> CIT --> ST --> AT
+```
+
+**Lý thuyết** (theo syllabus mục 2.1.2)
+
+- 4 thực hành tốt, đúng với mọi SDLC (diễn giải):
+  - mỗi hoạt động phát triển có một hoạt động test tương ứng, để mọi hoạt động phát triển đều được quality control;
+  - mỗi test level có test objective riêng, khác nhau, để test đủ rộng mà không trùng lặp;
+  - test analysis và test design cho một test level bắt đầu ngay trong giai đoạn phát triển tương ứng (theo nguyên tắc early testing);
+  - tester tham gia review work product ngay khi có bản nháp (hỗ trợ shift left).
+
+**Giải thích và ví dụ**
+
+- Khi BA viết requirement: tester review (test activity tương ứng) và bắt đầu analysis cho acceptance test.
+- Khi architect thiết kế giao tiếp giữa các service: bắt đầu analysis, design cho integration test.
+- Unit test nhắm logic từng hàm, system test nhắm luồng end-to-end: mục tiêu khác nhau, tránh test trùng.
+
+**Thực tế làm thế nào** (kinh nghiệm, không phải đáp án thi)
+
+- Đưa tester vào review PRD, design doc ngay bản nháp đầu bằng cách gắn tester làm reviewer bắt buộc trên Confluence / pull request tài liệu.
+
+**Thực tế hay gặp**
+
+- Tester chỉ được xem tài liệu khi đã "chốt", lúc đó sửa requirement rất tốn công vì dev đã code.
+
+**Lưu ý khi thi**
+
+- Thuộc nguyên văn ý của 4 thực hành và để ý chiều câu: "for every development activity → a test activity" (không đảo chiều) (mục 2.1.2).
+- Bẫy đổi đối tượng: "mỗi test level có development level tương ứng", "mỗi hoạt động test có hoạt động người dùng tương ứng" (đề mẫu C câu 9).
+- Bắt đầu sớm là test analysis và test design, không phải implementation hay execution (giải thích đề mẫu D câu 9).
+- Review khi có bản nháp (drafts), không đợi bản chính thức (giải thích đề mẫu B câu 10).
+- Quy tắc "mỗi hoạt động SDLC có hoạt động test tương ứng" đúng cho mọi mô hình: sequential, incremental, iterative (đề mẫu A câu 9).
+
+#### Câu hỏi luyện kiểu đề thật
+
+- **Đề mẫu chính thức**: A câu 9, B câu 10, C câu 9, D câu 9 (có ở cả 4 đề); dạng gần như cố định: "Which is a good testing practice that applies to all SDLCs?", nhiễu là câu đảo chiều, đổi đối tượng hoặc đổi hoạt động bắt đầu sớm.
+
+**Câu 3** (FL-2.1.2, K1)
+
+Which of the following is a good testing practice that applies regardless of the chosen SDLC?
+
+a) Test execution for each test level starts during the corresponding development phase
+
+b) For every test activity, there is a corresponding development activity
+
+c) Testers take part in reviewing work products once draft versions of them exist
+
+d) All test levels share the same test objectives, so that their results are comparable
+
+<details>
+<summary>Đáp án và giải thích</summary>
+
+**Đáp án: c**
+
+- Vì sao đúng: syllabus 2.1.2 nêu tester tham gia review work product ngay khi có bản nháp, để test và phát hiện defect sớm, hỗ trợ shift left.
+- a) sai: bắt đầu trong giai đoạn phát triển tương ứng là test **analysis và design**, không phải execution.
+- b) sai: đảo chiều; đúng là "mỗi hoạt động phát triển có một hoạt động test tương ứng".
+- d) sai: mỗi test level có test objective riêng, khác nhau, để tránh trùng lặp.
+- Mẹo: đọc kỹ chủ ngữ và hoạt động; đề thật hay giữ nguyên câu nhưng đổi "analysis and design" thành "implementation / execution" hoặc đảo hai vế.
+
+</details>
+
+**Câu 4** (FL-2.1.2, K1)
+
+According to the good testing practices that apply to all SDLCs, why should each test level have specific and different test objectives?
+
+a) To make testing appropriately comprehensive while avoiding redundancy
+
+b) To allow the exit criteria of all test levels to be identical
+
+c) To ensure that each test level is performed by a different team
+
+d) To allow test execution to start before test analysis
+
+<details>
+<summary>Đáp án và giải thích</summary>
+
+**Đáp án: a**
+
+- Vì sao đúng: syllabus 2.1.2 nêu mục đích của test objective riêng cho từng level là để testing đủ toàn diện mà vẫn tránh trùng lặp.
+- b) sai: objective khác nhau thì tiêu chí cũng khác nhau; syllabus không nói exit criteria các level giống nhau.
+- c) sai: thực hành này không nói về việc ai thực hiện; phân công phụ thuộc context và mức độc lập (mục 1.5.3).
+- d) sai: không liên quan, và trái thứ tự logic analysis → design → implementation → execution.
+- Mẹo: mỗi thực hành tốt đều có một "để làm gì" đi kèm; học theo cặp thực hành ↔ mục đích.
+
+</details>
+
+### FL-2.1.3 (K1) Recall the examples of test-first approaches to development — Ví dụ về test-first
+
+**Tóm tắt 30 giây**
+
+- Ba cách test-first trong syllabus: TDD, ATDD, BDD; test được định nghĩa trước để dẫn dắt phát triển.
+- Cả ba áp dụng early testing, theo shift left, hỗ trợ mô hình iterative; test có thể giữ lại thành automated test.
+- Given/When/Then → BDD; acceptance criteria → ATDD; viết test, code, refactor → TDD.
+
+```mermaid
+flowchart LR
+    T["Viết test trước - test fail vì chưa có code"] --> C["Viết code vừa đủ để test pass"]
+    C --> R["Refactor cả test và code"]
+    R --> T
+```
+
+Vòng TDD theo syllabus 2.1.3 (diễn giải thành sơ đồ).
+
+**Lý thuyết** (theo syllabus mục 2.1.3)
+
+- TDD, ATDD, BDD là các cách phát triển trong đó test được định nghĩa để dẫn dắt phát triển; đều áp dụng early testing, theo shift left (test có trước code), hỗ trợ mô hình iterative.
+
+| Cách tiếp cận | Đặc điểm (diễn giải) | Từ khóa nhận diện |
+|---|---|---|
+| TDD | Dẫn dắt việc code bằng test case thay vì thiết kế phần mềm dày; viết test trước, viết code cho test pass, rồi refactor cả test và code | "code", "refactor", mức component |
+| ATDD | Lấy test từ acceptance criteria trong quá trình thiết kế hệ thống; test viết trước khi phần ứng dụng tương ứng được phát triển | "acceptance criteria" |
+| BDD | Mô tả hành vi mong muốn bằng test case viết bằng ngôn ngữ tự nhiên đơn giản, stakeholder dễ hiểu, thường theo Given/When/Then; sau đó chuyển tự động thành test chạy được | "behavior", "Given/When/Then", "natural language" |
+
+- Với cả 3 cách, test có thể giữ lại thành automated test để bảo vệ chất lượng code khi thay đổi, refactor sau này.
+
+**Giải thích và ví dụ**
+
+- TDD: dev viết test "tính phí ship = 0 khi đơn ≥ 300.000 đ", chạy fail, viết code cho pass, rồi refactor.
+- ATDD: PO, tester, dev cùng viết acceptance test cho story "miễn phí ship" trước khi làm story.
+- BDD: viết kịch bản "Given giỏ hàng 350.000 đ, When thanh toán, Then phí ship bằng 0" bằng Gherkin, rồi nối với code Cucumber / Playwright.
+
+**Thực tế làm thế nào** (kinh nghiệm, không phải đáp án thi)
+
+- BDD với Cucumber, SpecFlow, playwright-bdd khá phổ biến; nhưng nhiều đội chỉ dùng Gherkin làm cú pháp mà không cộng tác với nghiệp vụ.
+- TDD chủ yếu do developer làm ở mức unit.
+
+**Thực tế hay gặp**
+
+- Viết Gherkin sau khi code xong để "cho đẹp": không còn là test-first.
+
+**Lưu ý khi thi**
+
+- Chỉ 3 cái tên là test-first trong syllabus: TDD, ATDD, BDD (mục 2.1.3); FDD, DDD có trong syllabus mục 2.1 nhưng không phải test-first.
+- Tên tự chế ("coverage-driven", "system test-driven", "performance-driven") là nhiễu (đề mẫu B câu 11, C câu 10, D câu 10).
+- Given/When/Then → BDD; acceptance criteria → ATDD; viết test, code, refactor → TDD.
+- Đề mẫu A câu 10 gán đặc điểm của BDD (Given/When/Then, hành vi dễ hiểu) và TDD (mức component, hướng code) cho ATDD làm nhiễu.
+
+#### Câu hỏi luyện kiểu đề thật
+
+- **Đề mẫu chính thức**: A câu 10, B câu 11, C câu 10, D câu 10 (có ở cả 4 đề); dạng hay gặp: chọn ví dụ test-first trong danh sách tên, hoặc chọn mô tả đúng nhất về một cách tiếp cận.
+
+**Câu 5** (FL-2.1.3, K1)
+
+Before a new feature is implemented, the product owner, a developer and a tester describe its desired behavior in simple natural language that all stakeholders can understand, for example: "Given a cart worth 350,000 VND, When the customer checks out, Then the shipping fee is zero". These descriptions are later translated into executable tests.
+
+Which approach is the team MOST likely following?
+
+a) Acceptance test-driven development (ATDD)
+
+b) Behavior-driven development (BDD)
+
+c) Test-driven development (TDD)
+
+d) Feature-driven development (FDD)
+
+<details>
+<summary>Đáp án và giải thích</summary>
+
+**Đáp án: b**
+
+- Vì sao đúng: syllabus 2.1.3 mô tả BDD là diễn đạt hành vi mong muốn bằng test case viết bằng ngôn ngữ tự nhiên đơn giản, stakeholder dễ hiểu, thường theo Given/When/Then, rồi chuyển tự động thành test chạy được.
+- a) sai: ATDD là test-first, cũng có cộng tác, nhưng đặc điểm syllabus gắn với ATDD là lấy test từ acceptance criteria; tình huống nhấn vào "desired behavior", "natural language", Given/When/Then.
+- c) sai: TDD dẫn dắt việc code bằng test case mức code, viết test, code, refactor; không nhấn vào ngôn ngữ cho stakeholder.
+- d) sai: FDD có tên trong syllabus mục 2.1 nhưng không phải test-first.
+- Mẹo: thấy "Given/When/Then" hoặc "behavior" → BDD; thấy "acceptance criteria" → ATDD.
+
+</details>
+
+**Câu 6** (FL-2.1.3, K1)
+
+Which of the following statements about test-first approaches is TRUE?
+
+a) In TDD, the code is written first, and the tests are then written to cover it
+
+b) Test-first approaches are suitable only for sequential development models
+
+c) Tests created in test-first approaches are discarded once the code passes them
+
+d) In ATDD, tests are derived from acceptance criteria as part of the system design process
+
+<details>
+<summary>Đáp án và giải thích</summary>
+
+**Đáp án: d**
+
+- Vì sao đúng: syllabus 2.1.3 nêu ATDD lấy test từ acceptance criteria như một phần của quá trình thiết kế hệ thống, test viết trước khi phần ứng dụng tương ứng được phát triển.
+- a) sai: TDD viết test trước, code sau.
+- b) sai: các cách test-first hỗ trợ mô hình iterative.
+- c) sai: test có thể giữ lại thành automated test để bảo vệ chất lượng code khi thay đổi, refactor về sau.
+- Mẹo: mọi cách test-first đều "test trước code"; phương án nào nói code trước là loại.
+
+</details>
+
+### FL-2.1.4 (K2) Summarize how DevOps might have an impact on testing — DevOps tác động tới testing
+
+**Tóm tắt 30 giây**
+
+- DevOps: dev (gồm test) và operations cùng làm việc vì mục tiêu chung; cần thay đổi văn hóa; dựa vào CI/CD và delivery pipeline.
+- Lợi ích cho testing: phản hồi nhanh, shift left, môi trường test ổn định, thấy rõ non-functional, giảm test thủ công lặp lại, giảm rủi ro regression.
+- Thách thức: dựng pipeline, đưa vào và bảo trì công cụ CI/CD, automation tốn nguồn lực; vẫn cần test thủ công.
+
+```mermaid
+flowchart LR
+    DEV["Dev nộp code kèm component test"] --> CI["CI: build, static analysis, component test tự động"]
+    CI --> REG["Automated regression test ở nhiều level"]
+    REG --> CD["CD: triển khai lên môi trường test ổn định"]
+    CD --> MAN["Test thủ công từ góc nhìn người dùng"]
+    MAN --> REL["Release"]
+    REL --> OPS["Operations: theo dõi, phản hồi"]
+    OPS -->|"phản hồi nhanh"| DEV
+```
+
+**Lý thuyết** (theo syllabus mục 2.1.4)
+
+- DevOps là cách tiếp cận tổ chức để dev (gồm test) và operations làm việc cùng nhau vì mục tiêu chung; cần thay đổi văn hóa, coi trọng ngang nhau các chức năng.
+- DevOps thúc đẩy: tự chủ của đội, phản hồi nhanh, toolchain tích hợp, CI và CD; giúp build, test, release code chất lượng nhanh hơn qua DevOps delivery pipeline.
+
+| Lợi ích cho testing | Rủi ro và thách thức |
+|---|---|
+| Phản hồi nhanh về chất lượng code và việc thay đổi có ảnh hưởng xấu tới code cũ không | Phải định nghĩa và dựng delivery pipeline |
+| CI thúc đẩy shift left: dev nộp code kèm component test và static analysis | Phải đưa vào và bảo trì công cụ CI/CD |
+| Quy trình tự động như CI/CD giúp có test environment ổn định | Test automation cần thêm nguồn lực, khó dựng và khó bảo trì |
+| Tăng khả năng nhìn thấy đặc tính non-functional (performance efficiency, reliability) | |
+| Automation qua pipeline giảm nhu cầu test thủ công lặp lại | |
+| Rủi ro regression giảm nhờ bộ automated regression test lớn | |
+
+- Dù automation nhiều, vẫn cần test thủ công, nhất là từ góc nhìn người dùng.
+
+**Giải thích và ví dụ**
+
+- Mỗi pull request: pipeline chạy lint, static analysis, unit test, API test; merge vào main thì deploy staging và chạy smoke test E2E.
+- Tester vẫn làm exploratory test trên staging cho tính năng mới trước khi bật cho người dùng.
+
+**Thực tế làm thế nào** (kinh nghiệm, không phải đáp án thi)
+
+- Tester trong đội DevOps thường viết và bảo trì test tự động trong pipeline, theo dõi test flaky, xem dashboard monitoring sau release.
+
+**Thực tế hay gặp**
+
+- Pipeline đầy test flaky, đội quen bấm "re-run" đến khi xanh: automation mất giá trị.
+- Bộ E2E quá chậm làm pipeline mất 1 giờ, dev né chạy.
+
+**Lưu ý khi thi**
+
+- Lợi ích ↔ fast feedback, shift left, môi trường ổn định, nhìn thấy non-functional, giảm test thủ công lặp lại, giảm rủi ro regression (mục 2.1.4).
+- Thách thức ↔ dựng pipeline, công cụ CI/CD, chi phí automation (mục 2.1.4).
+- Phương án "không cần test thủ công nữa", "dựng automation rẻ", "CI cho phép bỏ component test" là sai (đề mẫu B câu 12, A câu bổ sung A8).
+- DevOps cần nhiều regression test hơn, không ít hơn (giải thích đề mẫu A câu bổ sung A8).
+- Đề mẫu D câu 11 viết lợi ích thành "thách thức" để gây nhiễu; phân loại từng phương án vào hai cột trên trước khi chọn.
+
+#### Câu hỏi luyện kiểu đề thật
+
+- **Đề mẫu chính thức**: B câu 12, D câu 11, A câu bổ sung A8; dạng hay gặp: chọn phát biểu đúng về DevOps, chọn lợi ích, hoặc chọn thách thức khi triển khai DevOps.
+
+**Câu 7** (FL-2.1.4, K2)
+
+Which of the following is a benefit of DevOps from the testing perspective?
+
+a) Fast feedback on the quality of the code and on whether changes adversely affect existing code
+
+b) Manual testing is no longer needed, because all tests run in the delivery pipeline
+
+c) Test automation becomes cheap to set up and requires no maintenance
+
+d) Fewer regression tests are needed, because each release contains only small changes
+
+<details>
+<summary>Đáp án và giải thích</summary>
+
+**Đáp án: a**
+
+- Vì sao đúng: syllabus 2.1.4 liệt kê phản hồi nhanh về chất lượng code và về ảnh hưởng xấu của thay đổi lên code cũ là lợi ích của DevOps cho testing.
+- b) sai: syllabus nói vẫn cần test thủ công, nhất là từ góc nhìn người dùng.
+- c) sai: test automation cần thêm nguồn lực, khó dựng và khó bảo trì; đây là thách thức.
+- d) sai: release thường xuyên cần bộ automated regression test lớn; DevOps giảm **rủi ro** regression nhờ regression nhiều, không giảm số regression test.
+- Mẹo: phương án "no longer needed", "cheap", "fewer regression tests" ở chủ đề DevOps gần như luôn sai.
+
+</details>
+
+**Câu 8** (FL-2.1.4, K2)
+
+Which of the following is a challenge of DevOps from the testing perspective?
+
+a) Increased visibility of non-functional quality characteristics
+
+b) Stable test environments provided by automated processes
+
+c) The DevOps delivery pipeline must be defined and established, and CI/CD tools must be introduced and maintained
+
+d) Reduced need for repetitive manual testing
+
+<details>
+<summary>Đáp án và giải thích</summary>
+
+**Đáp án: c**
+
+- Vì sao đúng: syllabus 2.1.4 liệt kê rủi ro, thách thức của DevOps gồm phải định nghĩa và dựng delivery pipeline, đưa vào và bảo trì công cụ CI/CD, và chi phí test automation.
+- a) sai: tăng khả năng nhìn thấy non-functional là lợi ích.
+- b) sai: môi trường test ổn định nhờ quy trình tự động là lợi ích.
+- d) sai: giảm test thủ công lặp lại là lợi ích.
+- Mẹo: câu "challenge" thường có ba lợi ích làm nhiễu; nhớ ba thách thức: pipeline, công cụ CI/CD, automation tốn nguồn lực.
+
+</details>
+
+### FL-2.1.5 (K2) Explain shift left — Shift left
+
+**Tóm tắt 30 giây**
+
+- Shift left = tên khác của early testing: test sớm hơn, nhưng không bỏ test ở giai đoạn sau.
+- Thực hành: review đặc tả từ góc nhìn tester, viết test trước code, CI / CD, static analysis trước dynamic testing, non-functional từ component level.
+- Tốn thêm đào tạo, công sức, chi phí ở đầu nhưng kỳ vọng tiết kiệm về sau; cần stakeholder ủng hộ.
+
+**Lý thuyết** (theo syllabus mục 2.1.5)
+
+- Shift left là tên khác của nguyên tắc early testing: làm testing sớm hơn trong SDLC (không đợi có code hay tích hợp xong), nhưng không bỏ qua testing ở giai đoạn sau.
+- Thực hành tốt để shift left:
+
+| Thực hành | Vì sao là shift left (diễn giải) |
+|---|---|
+| Review đặc tả từ góc nhìn tester | Hay tìm ra chỗ mơ hồ, thiếu, mâu thuẫn trước khi code |
+| Viết test case trước khi viết code, chạy code trong test harness khi đang code | Test có trước code |
+| Dùng CI, tốt hơn là CD | Phản hồi nhanh, component test tự động đi cùng code khi nộp lên repository |
+| Hoàn thành static analysis source code trước dynamic testing hoặc trong quy trình tự động | Tìm defect trước khi chạy |
+| Làm non-functional testing từ component test level khi có thể | Non-functional thường làm muộn khi có hệ thống đầy đủ; kéo sớm lên là shift left |
+
+- Shift left có thể tốn thêm đào tạo, công sức, chi phí giai đoạn đầu nhưng kỳ vọng tiết kiệm về sau.
+- Cần stakeholder tin và ủng hộ khái niệm này.
+
+**Giải thích và ví dụ**
+
+- Đo thời gian phản hồi của một API ngay khi dev viết xong service đó (non-functional ở component level) thay vì đợi load test cả hệ thống trước go-live.
+- Bật SonarQube trên mỗi pull request để static analysis chạy trước khi tester test.
+
+**Thực tế làm thế nào** (kinh nghiệm, không phải đáp án thi)
+
+- Tester tham gia refinement, viết test case cùng lúc dev code, kết hợp unit test, API test trong pipeline.
+- Thuyết phục quản lý bằng số liệu: bug tìm khi review rẻ hơn bug tìm ở UAT.
+
+**Thực tế hay gặp**
+
+- Hiểu sai shift left là "chuyển hết test sang dev" và bỏ đội test, kết quả lỗi end-to-end lọt ra nhiều.
+
+**Lưu ý khi thi**
+
+- Shift left = early testing; không có nghĩa bỏ test muộn (mục 2.1.5).
+- Non-functional testing ở component level là ví dụ shift left (mục 2.1.5).
+- Shift left tốn thêm ở đầu, tiết kiệm về sau; phương án nói "không tốn thêm chi phí" là sai.
+- Câu dạng "NOT an example": tìm phương án không làm việc test sớm hơn (giải thích đề mẫu A câu 11).
+- Nhiễu hay gặp: "tự động hóa phía bên trái của test process", "tester rảnh thì viết automation" (đề mẫu C câu 11).
+
+#### Câu hỏi luyện kiểu đề thật
+
+- **Đề mẫu chính thức**: A câu 11, C câu 11; dạng hay gặp: chọn phương án KHÔNG phải shift left, hoặc chọn mô tả đúng nhất về shift left.
+
+**Câu 9** (FL-2.1.5, K2)
+
+Which of the following is an example of the shift-left approach?
+
+a) Postponing usability testing until the complete system is available in a representative test environment
+
+b) Running static analysis on the source code in the CI pipeline before dynamic testing starts
+
+c) Reducing the scope of system testing because all component tests have passed
+
+d) Starting test analysis only after the requirements have been formally approved
+
+<details>
+<summary>Đáp án và giải thích</summary>
+
+**Đáp án: b**
+
+- Vì sao đúng: hoàn thành static analysis trước dynamic testing hoặc trong quy trình tự động là một thực hành shift left trong syllabus 2.1.5.
+- a) sai: hoãn đến khi có hệ thống đầy đủ là làm muộn; syllabus có nói usability nên test trên hệ thống đầy đủ (mục 2.2.1), nhưng đó không phải ví dụ shift left.
+- c) sai: shift left không có nghĩa bỏ qua hoặc cắt giảm testing ở giai đoạn sau.
+- d) sai: đợi bản chính thức mới phân tích là ngược với review sớm từ bản nháp (mục 2.1.2, 2.1.5).
+- Mẹo: shift left luôn trả lời "có làm việc test sớm hơn không?" chứ không phải "có làm ít test hơn không?".
+
+</details>
+
+**Câu 10** (FL-2.1.5, K2)
+
+Which of the following statements about shift left is TRUE?
+
+a) Shift left means that testing later in the SDLC can be neglected
+
+b) Shift left means moving all testing tasks from testers to developers
+
+c) Shift left does not need the support of stakeholders, because it is a purely technical practice
+
+d) Shift left might result in extra training, effort or costs early in the process, but is expected to save effort or costs later
+
+<details>
+<summary>Đáp án và giải thích</summary>
+
+**Đáp án: d**
+
+- Vì sao đúng: syllabus 2.1.5 nói shift left có thể tốn thêm đào tạo, công sức, chi phí ở đầu nhưng được kỳ vọng tiết kiệm về sau.
+- a) sai: syllabus nói rõ shift left không có nghĩa bỏ qua testing ở giai đoạn sau.
+- b) sai: shift left là test sớm hơn, không phải đổi người làm test.
+- c) sai: syllabus nhấn mạnh stakeholder cần được thuyết phục và ủng hộ khái niệm này.
+- Mẹo: "neglected", "all", "does not need" là từ tuyệt đối, thường sai ở chủ đề shift left.
+
+</details>
+
+### FL-2.1.6 (K2) Explain how retrospectives can be used as a mechanism for process improvement — Retrospective để cải tiến quy trình
+
+**Tóm tắt 30 giây**
+
+- Retrospective: cuối dự án, iteration, mốc release hoặc khi cần; người tham gia là thành viên dự án (tester, dev, architect, PO, BA).
+- Ba câu hỏi: điều gì tốt cần giữ, điều gì chưa tốt cần cải thiện, áp dụng cải tiến và giữ thành công thế nào.
+- Kết quả ghi lại, thường trong test completion report; phải theo dõi việc thực hiện cải tiến.
+
+```mermaid
+flowchart LR
+    R["Retrospective: thành viên dự án"] --> Q1["Điều gì thành công, cần giữ"]
+    R --> Q2["Điều gì chưa tốt, cần cải thiện"]
+    R --> Q3["Áp dụng cải tiến, giữ thành công thế nào"]
+    Q1 --> REC["Ghi kết quả, thường trong test completion report"]
+    Q2 --> REC
+    Q3 --> REC
+    REC --> ACT["Thực hiện cải tiến"]
+    ACT --> FU["Theo dõi việc thực hiện ở vòng sau"]
+    FU --> R
+```
+
+**Lý thuyết** (theo syllabus mục 2.1.6)
+
+- Retrospective thường tổ chức cuối dự án, cuối iteration, ở mốc release, hoặc khi cần; thời điểm và cách làm tùy SDLC.
+- Người tham gia: không chỉ tester mà cả developer, architect, product owner, business analyst.
+- Ba câu hỏi chính:
+  - điều gì thành công, cần giữ lại;
+  - điều gì chưa thành công, có thể cải thiện;
+  - làm sao áp dụng cải tiến và giữ thành công trong tương lai.
+- Kết quả cần ghi lại, thường là một phần của test completion report (mục 5.3.2).
+- Retrospective rất quan trọng cho cải tiến liên tục; phải theo dõi việc thực hiện các cải tiến đề xuất.
+- Lợi ích cho testing:
+  - tăng test effectiveness, efficiency;
+  - tăng chất lượng testware;
+  - gắn kết đội và học hỏi;
+  - cải thiện chất lượng test basis;
+  - cộng tác dev và test tốt hơn.
+
+**Giải thích và ví dụ**
+
+- Retro sprint 5: nhận ra môi trường test hay chết làm mất 1 ngày; hành động: tự động hóa dựng môi trường bằng script; sprint 6 kiểm tra lại đã làm chưa.
+- Retro cũng ghi điều tốt: buổi three amigos giúp story rõ ràng, giữ lại.
+
+**Thực tế làm thế nào** (kinh nghiệm, không phải đáp án thi)
+
+- Dùng format Start / Stop / Continue hoặc Went well / To improve / Action items; mỗi action có người phụ trách và hạn.
+- Đầu retro sau xem lại action items của retro trước.
+
+**Thực tế hay gặp**
+
+- Retro thành buổi kể khổ, không có action, hoặc có action nhưng không ai theo dõi, sprint sau lặp lại vấn đề cũ.
+- Retro biến thành buổi đổ lỗi cá nhân, mọi người ngừng nói thật.
+
+**Lưu ý khi thi**
+
+- Retro về quy trình (process), không phải thu phản hồi sản phẩm từ người dùng cuối (giải thích đề mẫu A câu 12, C câu 12).
+- Không nhằm đổ lỗi cá nhân; không phải buổi lập kế hoạch iteration (giải thích đề mẫu D câu 12).
+- Người tham gia là thành viên dự án (tester, dev, architect, PO, BA); end user thường không có mặt.
+- Kết quả retro nằm trong test completion report (mục 2.1.6).
+- Lập luận đúng để thuyết phục tổ chức retro: điểm yếu quy trình tìm được thành danh sách việc cho cải tiến liên tục; "retro đang thịnh hành" không phải lập luận (đề mẫu A câu 12).
+
+#### Câu hỏi luyện kiểu đề thật
+
+- **Đề mẫu chính thức**: A câu 12, C câu 12, D câu 12; dạng hay gặp: chọn mô tả / lập luận đúng nhất về retrospective, hoặc chọn kết quả ÍT có khả năng xảy ra nhất (LEAST likely).
+
+**Câu 11** (FL-2.1.6, K2)
+
+Which of the following is a typical benefit of retrospectives for testing?
+
+a) Direct feedback from end users on the usability of the product
+
+b) Identification of the team members who are responsible for escaped defects
+
+c) Improved quality of the test basis, because deficiencies such as unclear requirements can be addressed
+
+d) Detailed planning of the user stories for the next iteration
+
+<details>
+<summary>Đáp án và giải thích</summary>
+
+**Đáp án: c**
+
+- Vì sao đúng: syllabus 2.1.6 liệt kê cải thiện chất lượng test basis (vd thiếu sót trong requirement được nêu ra và giải quyết) là lợi ích điển hình của retrospective cho testing.
+- a) sai: retro là buổi của thành viên dự án về quy trình; end user thường không tham gia, phản hồi sản phẩm không phải mục đích.
+- b) sai: retro không nhằm quy lỗi cá nhân.
+- d) sai: lập kế hoạch story cho iteration sau là iteration planning, không phải retrospective.
+- Mẹo: lợi ích retro luôn về **quy trình và đội**: effectiveness, efficiency, testware, gắn kết, test basis, cộng tác dev–test.
+
+</details>
+
+**Câu 12** (FL-2.1.6, K2)
+
+A team holds a retrospective at the end of each iteration. The same test environment problems are raised every time, and improvement actions are agreed, but the problems keep recurring.
+
+Based on the syllabus, what is the MOST likely cause?
+
+a) The recommended improvements are not being followed up
+
+b) The retrospectives are held too often
+
+c) Developers and business analysts participate, not only testers
+
+d) The results are recorded in the test completion report
+
+<details>
+<summary>Đáp án và giải thích</summary>
+
+**Đáp án: a**
+
+- Vì sao đúng: syllabus 2.1.6 nhấn mạnh retrospective rất quan trọng cho cải tiến liên tục và các cải tiến đề xuất phải được theo dõi thực hiện; cải tiến đã thống nhất mà vấn đề vẫn lặp lại cho thấy khâu theo dõi bị bỏ.
+- b) sai: syllabus không nói tổ chức thường xuyên là nguyên nhân thất bại; retro cuối mỗi iteration là bình thường.
+- c) sai: syllabus nói người tham gia không chỉ tester mà cả developer, architect, PO, BA; đây là cách làm đúng.
+- d) sai: ghi kết quả vào test completion report là cách làm đúng theo syllabus.
+- Mẹo: phương án mô tả đúng một điều syllabus khuyến nghị không thể là "nguyên nhân thất bại".
+
+</details>
+
+### FL-2.2.1 (K2) Distinguish the different test levels — Phân biệt các test level
+
+**Tóm tắt 30 giây**
+
+- 5 level: component → component integration → system → system integration → acceptance.
+- Phân biệt bằng: test object, test objectives, test basis, defects và failures, approach và responsibilities.
+- "Integration" có hai nghĩa: giữa component trong hệ thống, hoặc giữa hệ thống với hệ thống / dịch vụ ngoài.
+
+```mermaid
+flowchart LR
+    CT["Component testing: component riêng lẻ, developer"] --> CIT["Component integration testing: giao tiếp giữa component"]
+    CIT --> ST["System testing: toàn hệ thống, functional end-to-end và non-functional"]
+    ST --> SIT["System integration testing: giao tiếp với hệ thống, dịch vụ ngoài"]
+    SIT --> AT["Acceptance testing: validation, sẵn sàng triển khai, người dùng dự kiến"]
+```
+
+Thứ tự trong sơ đồ là phạm vi tăng dần; thực tế các level có thể chồng lấn thời gian (mục 2.2).
+
+**Lý thuyết** (theo syllabus mục 2.2 và 2.2.1)
+
+- Test level là nhóm hoạt động test được tổ chức, quản lý cùng nhau; mỗi level là một instance của test process, gắn với một giai đoạn phát triển, từ component tới toàn hệ thống hoặc system of systems.
+- Mô hình sequential: exit criteria của level này thường là một phần entry criteria của level sau; ở mô hình iterative có thể không như vậy; các level có thể chồng lấn thời gian.
+- 5 test level:
+
+| Test level | Tập trung vào | Ghi chú theo syllabus |
+|---|---|---|
+| Component testing (unit testing) | Component riêng lẻ | Cần test harness hoặc unit test framework; thường do developer làm trong môi trường dev |
+| Component integration testing (unit integration testing) | Giao tiếp, tương tác giữa các component | Phụ thuộc chiến lược tích hợp: bottom-up, top-down, big-bang |
+| System testing | Hành vi, năng lực của toàn hệ thống | Functional end-to-end và non-functional; một số đặc tính (vd usability) nên test trên hệ thống đầy đủ, môi trường đại diện; có thể dùng simulation cho sub-system; có thể do đội test độc lập làm; dựa trên đặc tả hệ thống |
+| System integration testing | Giao tiếp giữa hệ thống đang test với hệ thống khác, dịch vụ ngoài | Cần môi trường test giống môi trường vận hành |
+| Acceptance testing | Validation, chứng minh sẵn sàng triển khai (đáp ứng nhu cầu nghiệp vụ người dùng) | Lý tưởng do người dùng dự kiến làm; dạng chính: UAT, operational, contractual, regulatory, alpha, beta |
+
+- Thuộc tính phân biệt các level (danh sách không đầy đủ): test object, test objectives, test basis, defects và failures, approach và responsibilities.
+
+**Giải thích và ví dụ**
+
+- Hệ thống bán hàng online tự đặt:
+  - component: hàm tính giảm giá trả đúng 10 % (dev viết unit test);
+  - component integration: module giỏ hàng gọi module giảm giá truyền đúng tham số;
+  - system: luồng đặt hàng end-to-end, thời gian tải trang, bảo mật đăng nhập;
+  - system integration: hệ thống gọi cổng thanh toán và API đơn vị vận chuyển;
+  - acceptance: chủ shop dùng thử và xác nhận đủ dùng để bán hàng thật.
+
+**Thực tế làm thế nào** (kinh nghiệm, không phải đáp án thi)
+
+- Dự án Việt Nam hay dùng chữ SIT cho cả component integration lẫn system integration, và UAT cho acceptance; cần hỏi rõ phạm vi khi đọc kế hoạch.
+- Đội Agile thường gộp system test vào trong sprint, còn system integration với đối tác làm ở giai đoạn riêng.
+
+**Thực tế hay gặp**
+
+- Bỏ component integration testing, đẩy hết sang system test, lỗi giao tiếp giữa service rất khó tìm nguyên nhân.
+
+**Lưu ý khi thi**
+
+- Từ khóa → level (mục 2.2.1):
+  - "in isolation", "unit", "logic in code" → component;
+  - "interfaces between components" → component integration;
+  - "end-to-end", "whole system", "independent test team", "system specification" → system;
+  - "external systems / services", "other systems" → system integration;
+  - "validation", "business needs", "users", "readiness for deployment" → acceptance.
+- Cẩn thận "integration" có hai level: giữa component trong một hệ thống, hay giữa hệ thống với hệ thống khác.
+- Đi thi chọn theo tên của syllabus, không theo cách gọi SIT / UAT của dự án.
+- Beta test là một dạng acceptance testing; tương tác UI ↔ database là component integration (đề mẫu B câu 13).
+
+#### Câu hỏi luyện kiểu đề thật
+
+- **Đề mẫu chính thức**: A câu 13, B câu 13, C câu 13; dạng hay gặp: ghép loại failure / mô tả với test level, chọn việc có khả năng thuộc một level nhất, hoặc mô tả đặc điểm rồi hỏi level.
+
+**Câu 13** (FL-2.2.1, K2)
+
+A tester checks that an online shop correctly sends order data to, and receives tracking numbers from, the web service of an external delivery company.
+
+Which test level is this MOST likely?
+
+a) System testing
+
+b) Acceptance testing
+
+c) Component integration testing
+
+d) System integration testing
+
+<details>
+<summary>Đáp án và giải thích</summary>
+
+**Đáp án: d**
+
+- Vì sao đúng: system integration testing tập trung vào giao tiếp giữa hệ thống đang test với hệ thống khác và dịch vụ bên ngoài (syllabus 2.2.1).
+- a) sai: system testing tập trung vào hành vi, năng lực của chính hệ thống; giao tiếp với dịch vụ ngoài thuộc level riêng.
+- b) sai: không có dấu hiệu validation với người dùng hay sẵn sàng triển khai.
+- c) sai: component integration là giao tiếp giữa các component **bên trong** một hệ thống.
+- Mẹo: "external service / other system" → system integration; "between components / modules" → component integration.
+
+</details>
+
+**Câu 14** (FL-2.2.1, K2)
+
+Which descriptions (1-4) fit which test levels (A-D) BEST?
+
+1. Testing performed in isolation, usually with a unit test framework, in the development environment
+2. Testing of interactions between modules, heavily dependent on whether a bottom-up or top-down strategy is used
+3. Testing of end-to-end tasks and non-functional characteristics of the complete system, often by an independent test team
+4. Testing performed ideally by the intended users, to show that the system is ready for deployment
+
+A. Acceptance testing
+B. Component testing
+C. System testing
+D. Component integration testing
+
+a) 1B, 2C, 3D, 4A
+
+b) 1B, 2D, 3C, 4A
+
+c) 1D, 2B, 3C, 4A
+
+d) 1B, 2D, 3A, 4C
+
+<details>
+<summary>Đáp án và giải thích</summary>
+
+**Đáp án: b**
+
+- Vì sao đúng (syllabus 2.2.1):
+  - 1 → component testing: test riêng lẻ, cần unit test framework, thường do developer làm trong môi trường dev.
+  - 2 → component integration testing: tương tác giữa component, phụ thuộc chiến lược tích hợp bottom-up, top-down, big-bang.
+  - 3 → system testing: end-to-end và non-functional trên toàn hệ thống, có thể do đội test độc lập.
+  - 4 → acceptance testing: lý tưởng do người dùng dự kiến làm, chứng minh sẵn sàng triển khai.
+- a) sai: gán 2 cho system, 3 cho component integration.
+- c) sai: đảo 1 và 2.
+- d) sai: đảo 3 và 4.
+- Mẹo: chốt cặp chắc nhất trước (4A: "intended users"), rồi tới 1B ("isolation"); còn lại chỉ một phương án.
+
+</details>
+
+### FL-2.2.2 (K2) Distinguish the different test types — Phân biệt các test type
+
+**Tóm tắt 30 giây**
+
+- 4 test type: functional ("what"), non-functional ("how well"), black-box (từ đặc tả), white-box (từ cấu trúc).
+- Non-functional theo ISO/IEC 25010: performance efficiency, compatibility, usability, reliability, security, maintainability, portability, safety.
+- Cả 4 type áp dụng được ở mọi test level, trọng tâm khác nhau.
+
+**Lý thuyết** (theo syllabus mục 2.2.2)
+
+- Test type là nhóm hoạt động test gắn với đặc tính chất lượng cụ thể; phần lớn làm được ở mọi test level.
+- 4 test type:
+
+| Test type | Ý chính | Mục tiêu chính |
+|---|---|---|
+| Functional testing | Đánh giá các chức năng component / hệ thống phải làm ("what") | Functional completeness, functional correctness, functional appropriateness |
+| Non-functional testing | Đánh giá thuộc tính ngoài chức năng ("how well") | Kiểm các đặc tính chất lượng non-functional |
+| Black-box testing | Specification-based, lấy test từ tài liệu không liên quan cấu trúc bên trong | Kiểm hành vi so với đặc tả |
+| White-box testing | Structure-based, lấy test từ cấu trúc bên trong (code, kiến trúc, work flow, data flow) | Bao phủ cấu trúc tới mức chấp nhận được |
+
+- Đặc tính non-functional theo ISO/IEC 25010:
+  - performance efficiency;
+  - compatibility;
+  - usability (còn gọi interaction capability);
+  - reliability;
+  - security;
+  - maintainability;
+  - portability (còn gọi flexibility);
+  - safety.
+- Non-functional testing đôi khi nên làm sớm (trong review, component testing); nhiều non-functional test dựng từ functional test nhưng kiểm thêm ràng buộc non-functional (vd chạy trong thời gian quy định, chạy được trên nền tảng mới).
+- Phát hiện defect non-functional muộn có thể đe dọa nghiêm trọng dự án; đôi khi cần môi trường rất riêng (vd usability lab).
+- Cả 4 test type áp dụng được ở mọi test level, trọng tâm khác nhau theo level.
+
+**Test level × test type** (ví dụ tự đặt cho hệ thống bán hàng online; mỗi ô là một ví dụ, không phải quy định của syllabus)
+
+| Test level | Functional | Non-functional | Black-box | White-box |
+|---|---|---|---|---|
+| Component | Hàm giảm giá trả đúng 10 % | Hàm giảm giá chạy dưới 5 ms | Test hàm giảm giá theo đặc tả quy tắc giảm giá | Đạt 100 % branch coverage của hàm giảm giá |
+| Component integration | Giỏ hàng gửi đúng tham số cho module giảm giá | Thời gian phản hồi giữa hai service | Test theo đặc tả interface | Bao phủ mọi lời gọi giữa hai module |
+| System | Luồng đặt hàng end-to-end | Tải trang chủ dưới 2 giây với 1.000 người dùng | Test theo đặc tả hệ thống | Bao phủ các bước của work flow đặt hàng |
+| System integration | Gửi đơn sang API vận chuyển, nhận mã vận đơn | Hệ thống vẫn chạy khi API vận chuyển chậm | Test theo đặc tả API của đối tác | Bao phủ các luồng dữ liệu giữa hai hệ thống |
+| Acceptance | Chủ shop xác nhận đủ chức năng bán hàng | Usability với người dùng thật | Test theo acceptance criteria | Bao phủ các quy trình nghiệp vụ (work flow) |
+
+**Giải thích và ví dụ**
+
+- Hàm sắp xếp danh sách sản phẩm:
+  - sắp đúng thứ tự giá tăng dần → functional (correctness);
+  - sắp 10.000 sản phẩm trong dưới 1 giây → non-functional (performance efficiency);
+  - dễ đổi từ tăng dần sang giảm dần → non-functional (maintainability);
+  - chạy đúng khi chuyển từ 32-bit sang 64-bit → non-functional (portability);
+  - thiết kế test để chạy qua mọi nhánh if trong hàm → white-box.
+
+**Thực tế làm thế nào** (kinh nghiệm, không phải đáp án thi)
+
+- Performance test dùng k6, JMeter; security dùng OWASP ZAP; accessibility (một phần usability) dùng axe.
+- Thường viết functional test trước, rồi tái dùng kịch bản đó cho load test.
+
+**Thực tế hay gặp**
+
+- Non-functional bị bỏ tới tuần trước go-live, phát hiện hệ thống chịu tải kém, phải lùi ngày release.
+
+**Lưu ý khi thi**
+
+- Yêu cầu do khách hàng đưa ra không tự động là functional; xét nội dung: đo "tốt đến đâu" (thời gian, tải, dễ dùng…) là non-functional (giải thích đề mẫu A câu bổ sung A9).
+- Black-box ↔ specification; white-box ↔ structure (mục 2.2.2).
+- Test type không gắn với level cố định: non-functional có thể làm ở component level, white-box có thể làm ở system level (mục 2.2.2).
+- Thuộc 8 đặc tính non-functional và hai tên gọi khác (interaction capability, flexibility).
+- "White-box vì cần biết cấu trúc để đo thời gian" là nhiễu: đo thời gian là non-functional (đề mẫu A câu bổ sung A9).
+
+#### Câu hỏi luyện kiểu đề thật
+
+- **Đề mẫu chính thức**: D câu 13, A câu bổ sung A9; dạng hay gặp: cho vài test của cùng một chức năng, chọn test thuộc functional (hoặc non-functional), hoặc cho một yêu cầu đo lường rồi hỏi test type.
+
+**Câu 15** (FL-2.2.2, K2)
+
+A mobile banking application is being tested.
+
+Which of the following is an example of non-functional testing?
+
+a) Checking that a transfer debits the correct amount from the source account
+
+b) Checking that the transfer screen rejects amounts above the daily limit
+
+c) Checking that the application still works correctly after being installed on a new version of the mobile operating system
+
+d) Designing tests so that every branch in the fee calculation function is executed
+
+<details>
+<summary>Đáp án và giải thích</summary>
+
+**Đáp án: c**
+
+- Vì sao đúng: chạy được trên nền tảng mới là đặc tính portability (flexibility) theo ISO/IEC 25010, tức non-functional; syllabus 2.2.2 lấy chính "function can be ported to a new platform" làm ví dụ non-functional dựng từ functional test.
+- a) sai: trừ đúng số tiền là functional correctness.
+- b) sai: từ chối số tiền vượt hạn mức là quy tắc nghiệp vụ, functional.
+- d) sai: thiết kế test theo nhánh trong code là white-box testing, không phải non-functional.
+- Mẹo: hỏi "test này kiểm hệ thống làm **gì** hay làm **tốt đến đâu / trong điều kiện nào**?"; vế sau là non-functional.
+
+</details>
+
+**Câu 16** (FL-2.2.2, K2)
+
+Which of the following statements about test types is TRUE?
+
+a) White-box testing can only be performed at the component test level
+
+b) All four test types can be applied at all test levels, although the focus is different at each level
+
+c) Black-box testing derives tests from the internal structure of the test object
+
+d) Non-functional testing should always be postponed until system testing
+
+<details>
+<summary>Đáp án và giải thích</summary>
+
+**Đáp án: b**
+
+- Vì sao đúng: syllabus 2.2.2 nói cả bốn test type đều áp dụng được ở mọi test level, trọng tâm mỗi level khác nhau.
+- a) sai: white-box dựa trên cấu trúc như code, kiến trúc, work flow, data flow; dùng được ở mọi level.
+- c) sai: đó là white-box; black-box là specification-based.
+- d) sai: syllabus nói non-functional đôi khi nên bắt đầu sớm (review, component testing), và phát hiện defect non-functional muộn có thể đe dọa dự án.
+- Mẹo: "only at level X" cho test type gần như luôn sai.
+
+</details>
+
+### FL-2.2.3 (K2) Distinguish confirmation testing from regression testing — Confirmation testing và regression testing
+
+**Tóm tắt 30 giây**
+
+- Confirmation: xác nhận defect gốc đã được sửa; regression: xác nhận thay đổi (kể cả bản sửa) không gây hậu quả xấu.
+- Thứ tự hợp lý: confirmation trước, regression sau; impact analysis giúp chọn phạm vi regression.
+- Bài bảng lịch sử chạy: lần trước test đó fail → lần này là confirmation; lần trước pass → regression.
+
+```mermaid
+flowchart TD
+    CH["Có thay đổi: sửa defect hoặc thêm tính năng"] --> Q["Lần chạy trước của chính test này?"]
+    Q -->|"Fail"| CF["Confirmation testing: kiểm bản sửa"]
+    Q -->|"Pass"| RG["Regression testing: kiểm không bị hỏng"]
+    CF --> IA["Impact analysis chọn phạm vi regression"]
+    IA --> RG
+```
+
+**Lý thuyết** (theo syllabus mục 2.2.3)
+
+- Thay đổi (thêm tính năng hoặc sửa defect) thì cần cả confirmation testing và regression testing.
+- Confirmation testing: xác nhận defect gốc đã được sửa thành công; tùy rủi ro có thể:
+  - chạy lại mọi test đã fail do defect đó;
+  - thêm test mới cho phần code thay đổi để sửa defect;
+  - khi thiếu thời gian, tiền: chỉ chạy lại các bước tái hiện failure và kiểm failure không còn.
+- Regression testing: xác nhận thay đổi (kể cả bản sửa đã qua confirmation testing) không gây hậu quả xấu; hậu quả có thể ở cùng component, component khác cùng hệ thống, hoặc hệ thống kết nối; có thể liên quan cả môi trường.
+- Nên làm impact analysis trước để xác định phạm vi regression.
+- Regression suite chạy nhiều lần và tăng dần theo iteration, release, nên rất hợp để automation; automation nên bắt đầu sớm; với CI (vd trong DevOps) nên có automated regression test, có thể ở nhiều level.
+- Confirmation và/hoặc regression testing cần ở mọi test level có sửa defect hoặc thay đổi.
+
+| | Confirmation testing | Regression testing |
+|---|---|---|
+| Câu hỏi trả lời | Defect gốc đã được sửa chưa? | Thay đổi có làm hỏng chỗ khác không? |
+| Kích hoạt bởi | Bản sửa defect | Mọi thay đổi: sửa defect, thêm tính năng, đổi môi trường |
+| Phạm vi | Test từng fail do defect đó, test mới cho phần sửa | Phần không đổi: cùng component, component khác, hệ thống kết nối, môi trường |
+| Automation | Gắn với một defect cụ thể | Ứng viên mạnh cho automation |
+
+**Giải thích và ví dụ**
+
+- Bài mẫu tự đặt (cách đọc bảng lịch sử chạy test):
+
+| Test case | Lần chạy 1 (bản v1) | Lần chạy 2 (bản v2) | Lần chạy 3 (bản v3) |
+|---|---|---|---|
+| TC-A | (1) Pass | (4) Fail | (7) Pass |
+| TC-B | (2) Fail | (5) Pass | (8) Pass |
+| TC-C | (3) Pass | (6) Pass | (9) Pass |
+
+- Quy tắc: một lần chạy là confirmation test nếu test đó fail ở lần trước (đang kiểm bản sửa); là regression test nếu test đó pass ở lần trước (đang kiểm không bị hỏng).
+- Bước 1: lần chạy 1 là lần đầu, chưa phải confirmation hay regression.
+- Bước 2: ở lần 2, TC-B fail ở lần 1 → (5) là confirmation; TC-A, TC-C pass ở lần 1 → (4), (6) là regression.
+- Bước 3: ở lần 3, TC-A fail ở lần 2 → (7) là confirmation; TC-B, TC-C pass ở lần 2 → (8), (9) là regression.
+- Kết quả: confirmation = 5, 7; regression = 4, 6, 8, 9.
+
+**Thực tế làm thế nào** (kinh nghiệm, không phải đáp án thi)
+
+- Bug "Ready for retest": tester chạy lại các bước trong bug report (confirmation), sau đó chạy bộ regression tự động liên quan module đó.
+- Gắn test tự động mới cho mỗi bug đã sửa để nó trở thành một phần regression suite.
+
+**Thực tế hay gặp**
+
+- Chỉ retest đúng bug rồi release, không regression, bản sửa làm hỏng chức năng bên cạnh.
+- Regression suite phình to, chạy hàng giờ, không ai dọn.
+
+**Lưu ý khi thi**
+
+- Thứ tự hợp lý: confirmation trước, regression sau (giải thích đề mẫu C câu 14; mục 2.2.3 nói regression cả với bản sửa đã qua confirmation).
+- Regression cần cả khi thêm tính năng, không chỉ khi sửa defect (mục 2.2.3).
+- Regression là ứng viên mạnh cho automation; confirmation thì gắn với một defect cụ thể.
+- Bài bảng lịch sử: xem kết quả lần chạy trước của chính test đó (fail → confirmation, pass → regression); test fail hai lần liên tiếp thì lần chạy sau vẫn là confirmation (giải thích đề mẫu A câu 14).
+- Nhiễu hay gặp: "số confirmation test giảm dần", "regression kiểm môi trường không đổi" (đề mẫu B câu 14).
+
+#### Câu hỏi luyện kiểu đề thật
+
+- **Đề mẫu chính thức**: A câu 14, B câu 14, C câu 14; dạng hay gặp: bảng lịch sử chạy nhiều phiên bản, hỏi lần nào là regression / confirmation; chọn phát biểu đúng; hoặc tình huống sửa lỗi hỏi cần test gì, theo thứ tự nào.
+
+**Câu 17** (FL-2.2.3, K2)
+
+A tester runs four test cases on three consecutive versions of a system. After each test run, the developers fix all defects that caused failures and deliver a new version. The results are:
+
+| Test case | Run 1 (v1) | Run 2 (v2) | Run 3 (v3) |
+|---|---|---|---|
+| TC1 | (1) Passed | (5) Passed | (9) Failed |
+| TC2 | (2) Failed | (6) Failed | (10) Passed |
+| TC3 | (3) Failed | (7) Passed | (11) Passed |
+| TC4 | (4) Passed | (8) Failed | (12) Passed |
+
+Which of the executions are confirmation tests?
+
+a) 7, 10, 12
+
+b) 6, 8, 9
+
+c) 5, 8, 9, 11
+
+d) 6, 7, 10, 12
+
+<details>
+<summary>Đáp án và giải thích</summary>
+
+**Đáp án: d**
+
+- Cách giải từng bước (syllabus 2.2.3; cùng cách đọc với giải thích đề mẫu A câu 14):
+  - Run 1 là lần đầu: (1)–(4) chưa phải confirmation hay regression.
+  - Run 2: TC2, TC3 fail ở run 1 → (6), (7) là confirmation; TC1, TC4 pass ở run 1 → (5), (8) là regression.
+  - Run 3: TC2 (6) và TC4 (8) fail ở run 2 → (10), (12) là confirmation; TC1 (5) và TC3 (7) pass ở run 2 → (9), (11) là regression.
+  - Confirmation = 6, 7, 10, 12; regression = 5, 8, 9, 11.
+- a) sai: bỏ sót (6); TC2 fail ở run 1 nên (6) là confirmation dù nó lại fail (bản sửa chưa thành công).
+- b) sai: đây là các lần chạy **bị fail** ở run 2 và 3, tức lấy theo kết quả của chính lần chạy thay vì kết quả lần trước; (8) và (9) là regression test phát hiện được lỗi hồi quy.
+- c) sai: đây là tập regression.
+- Mẹo: loại test được quyết định bởi **kết quả lần trước**, không phải kết quả lần này; kiểm tra lại tổng: 4 confirmation + 4 regression = 8 lần chạy ở run 2 và 3.
+
+</details>
+
+**Câu 18** (FL-2.2.3, K2)
+
+A defect in the discount calculation of an online shop has been fixed, and a new version has been delivered.
+
+Which of the following is the BEST testing approach for this version?
+
+a) First perform confirmation testing of the fix, then perform regression testing in the areas identified by impact analysis
+
+b) Perform only regression testing, because the fix has already been reviewed by another developer
+
+c) Perform regression testing first, and perform confirmation testing only if all regression tests pass
+
+d) Perform only confirmation testing, because regression testing is needed only when new features are added
+
+<details>
+<summary>Đáp án và giải thích</summary>
+
+**Đáp án: a**
+
+- Vì sao đúng: syllabus 2.2.3: confirmation testing xác nhận defect gốc đã sửa; regression testing xác nhận thay đổi, **kể cả bản sửa đã qua confirmation testing**, không gây hậu quả xấu; nên làm impact analysis trước để xác định phạm vi regression.
+- b) sai: review code không thay thế confirmation testing; cần xác nhận failure không còn.
+- c) sai: thứ tự ngược; chưa xác nhận bản sửa đúng thì chạy regression trên bản sửa sai là lãng phí.
+- d) sai: regression cần với mọi thay đổi, cả sửa defect lẫn thêm tính năng.
+- Mẹo: "confirmation → impact analysis → regression" là chuỗi chuẩn sau mỗi bản sửa.
+
+</details>
+
+### FL-2.3.1 (K2) Summarize maintenance testing and its triggers — Maintenance testing và trigger
+
+**Tóm tắt 30 giây**
+
+- Maintenance testing = test thay đổi trên hệ thống **đang vận hành**: kiểm thay đổi thành công + regression phần không đổi.
+- Ba nhóm trigger: modification (cải tiến, sửa lỗi, hot fix), upgrade / migration môi trường vận hành, retirement.
+- Phạm vi phụ thuộc: mức rủi ro của thay đổi, kích thước hệ thống, kích thước thay đổi.
+
+```mermaid
+flowchart TB
+    OPS["Hệ thống đang vận hành"] --> M["Modification: cải tiến theo release, sửa lỗi, hot fix"]
+    OPS --> U["Upgrade / migration môi trường vận hành"]
+    OPS --> R["Retirement: hết vòng đời"]
+    M --> T1["Test thay đổi + regression phần không đổi"]
+    U --> T2["Test môi trường mới, phần mềm thay đổi, data conversion"]
+    R --> T3["Test data archiving, restore và retrieval"]
+```
+
+**Lý thuyết** (theo syllabus mục 2.3)
+
+- Maintenance có nhiều loại: corrective, adaptive (theo thay đổi môi trường), cải thiện performance hoặc maintainability (xem ISO/IEC 14764); gồm release có kế hoạch và không có kế hoạch (hot fix).
+- Impact analysis có thể làm trước khi thay đổi, để quyết định có nên thay đổi dựa trên hệ quả với phần khác.
+- Test thay đổi trên hệ thống đang vận hành gồm: đánh giá thay đổi đã triển khai thành công, và kiểm regression ở phần không đổi (thường là phần lớn hệ thống).
+- Phạm vi maintenance testing phụ thuộc:
+  - mức rủi ro của thay đổi;
+  - kích thước hệ thống hiện có;
+  - kích thước thay đổi.
+- Trigger của maintenance và maintenance testing:
+  - modifications: cải tiến có kế hoạch (theo release), sửa lỗi, hot fix;
+  - upgrades hoặc migrations của môi trường vận hành: chuyển nền tảng (test môi trường mới và phần mềm thay đổi), chuyển dữ liệu từ ứng dụng khác (test data conversion);
+  - retirement: ứng dụng hết vòng đời; test data archiving nếu cần lưu lâu, test thủ tục restore và retrieval sau archiving.
+
+**Giải thích và ví dụ**
+
+- Modification: app ngân hàng đang chạy, hot fix lỗi tính phí chuyển khoản.
+- Upgrade / migration: chuyển database từ Oracle sang PostgreSQL, hoặc từ server riêng lên cloud; cần test chuyển đổi dữ liệu.
+- Retirement: tắt hệ thống CRM cũ, phải lưu trữ dữ liệu khách 10 năm theo quy định, test việc truy xuất lại dữ liệu đã lưu.
+
+**Thực tế làm thế nào** (kinh nghiệm, không phải đáp án thi)
+
+- Hot fix production thường có checklist rút gọn: retest bug, smoke test luồng chính, theo dõi log sau deploy.
+- Nâng cấp hệ điều hành, framework, thư viện cũng hay kéo theo một đợt regression lớn.
+
+**Thực tế hay gặp**
+
+- Migration dữ liệu chỉ test số lượng bản ghi, không test nội dung (dấu tiếng Việt, định dạng ngày), lỗi phát hiện sau khi tắt hệ thống cũ.
+
+**Lưu ý khi thi**
+
+- Maintenance testing ≠ maintainability testing: một bên là test khi bảo trì hệ thống đang vận hành, một bên là đặc tính chất lượng non-functional (giải thích đề mẫu D câu 14).
+- Ba nhóm trigger: modification, upgrade / migration môi trường vận hành, retirement (mục 2.3).
+- Phát triển tính năng mới cho hệ thống chưa vận hành không phải maintenance (giải thích đề mẫu D câu 14).
+- Chỉ dùng tùy chọn cấu hình có sẵn (vd đổi ngôn ngữ) không phải trigger maintenance (đề mẫu D câu 14).
+- Phạm vi phụ thuộc rủi ro, kích thước hệ thống, kích thước thay đổi (mục 2.3).
+
+#### Câu hỏi luyện kiểu đề thật
+
+- **Đề mẫu chính thức**: D câu 14, A câu bổ sung A10; dạng hay gặp: chọn trigger có khả năng dẫn tới maintenance testing nhất, hoặc cho tình huống (gỡ tính năng, ngừng hệ thống, chuyển dữ liệu) hỏi loại test.
+
+**Câu 19** (FL-2.3.1, K2)
+
+Which of the following is MOST likely a trigger for maintenance testing?
+
+a) The development of the first release of a new system that is not yet in operation
+
+b) A review of the requirements for a system that is still under development
+
+c) The migration of the database of a live system to a new cloud platform
+
+d) Testing how easily the code of a newly developed component can be modified
+
+<details>
+<summary>Đáp án và giải thích</summary>
+
+**Đáp án: c**
+
+- Vì sao đúng: upgrade hoặc migration của môi trường vận hành (chuyển nền tảng) là một nhóm trigger của maintenance testing; hệ thống đã vận hành ("live") nên đây là maintenance (syllabus 2.3).
+- a) sai: hệ thống chưa vận hành; phát triển release đầu không phải maintenance.
+- b) sai: review requirement của hệ thống đang phát triển là static testing, không liên quan bảo trì hệ thống vận hành.
+- d) sai: đó là maintainability testing (đặc tính non-functional), bẫy chữ giống "maintenance".
+- Mẹo: chữ khóa "live / in operation / production" + "change / migrate / retire" → maintenance testing.
+
+</details>
+
+**Câu 20** (FL-2.3.1, K2)
+
+A city plans to retire its old parking permit system, which is currently in operation. The permit records must be kept for seven years after retirement and may occasionally need to be retrieved.
+
+Which testing is MOST likely needed?
+
+a) Usability testing of the old system's user interface
+
+b) Testing of data archiving, and of the restore and retrieval procedures
+
+c) Component testing of the old system's source code
+
+d) No testing, because a retired system is no longer in operation
+
+<details>
+<summary>Đáp án và giải thích</summary>
+
+**Đáp án: b**
+
+- Vì sao đúng: retirement là một trigger của maintenance testing; khi cần lưu dữ liệu lâu phải test data archiving, và có thể cần test thủ tục restore, retrieval sau archiving (syllabus 2.3).
+- a) sai: hệ thống sắp ngừng, giao diện cũ không còn là trọng tâm.
+- c) sai: code của hệ thống cũ không thay đổi; rủi ro nằm ở dữ liệu lưu trữ.
+- d) sai: retirement vẫn là trigger của maintenance testing.
+- Mẹo: retirement ↔ "archiving, restore, retrieval"; migration ↔ "data conversion".
+
+</details>
