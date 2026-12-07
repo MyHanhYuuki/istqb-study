@@ -81,6 +81,188 @@ flowchart LR
 | Lợi ích automation | Bớt việc thủ công lặp lại · tránh lỗi người nhờ nhất quán · đánh giá khách quan, đo được thứ người khó tính (coverage) · dễ có thông tin cho quản lý, báo cáo · chạy nhanh hơn, phát hiện sớm, ra thị trường nhanh · tester có thêm thời gian thiết kế test sâu hơn | FL-6.2.1 |
 | Risk automation | Kỳ vọng phi thực tế · ước lượng sai thời gian, chi phí, công sức · dùng tool khi test thủ công hợp hơn · dựa vào tool quá mức, bỏ tư duy phản biện · phụ thuộc vendor · open-source bị bỏ rơi · tool không tương thích nền tảng phát triển · tool không đạt yêu cầu quy định, tiêu chuẩn an toàn | FL-6.2.1 |
 
+## Giải thích chi tiết
+
+Mỗi chủ đề dưới đây là một khái niệm hoặc cặp khái niệm hay ra đề của buổi hôm nay, đọc sau bảng "Điểm phải nhớ" và trước khi làm kiểm tra cuối buổi.
+
+### Static testing và dynamic testing khác nhau thế nào (FL-3.1.2, FL-3.1.3)
+
+Theo syllabus CTFL v4.0.1 mục 3.1.3, hai cách test bổ sung cho nhau, có mục tiêu tương tự (hỗ trợ tìm defect), nhưng trả lời hai câu hỏi khác nhau:
+- **Static testing** nói về việc **xem xét work product mà không chạy phần mềm**: review (thủ công) hoặc static analysis (tool).
+- **Dynamic testing** nói về việc **chạy phần mềm** để gây ra failure, rồi phân tích tìm defect.
+
+| | **Static testing** | **Dynamic testing** |
+|---|---|---|
+| Ý chính | Tìm defect trực tiếp trong work product | Gây failure, sau đó phân tích mới xác định được defect |
+| Vấn đề nằm ở | Work product chạy được hoặc không chạy được (requirement, design, code, test plan, hợp đồng…) | Chỉ work product chạy được |
+| Cách xử lý / dùng khi nào theo syllabus | Đo đặc tính không phụ thuộc việc chạy code, vd maintainability; dễ tìm defect trên đường code hiếm khi chạy hoặc khó tới | Đo đặc tính phụ thuộc việc chạy code, vd performance efficiency |
+| Ngoại lệ / lưu ý syllabus nêu | Có loại defect chỉ static tìm được: unreachable code, design pattern không được hiện thực như mong muốn, defect trong work product không chạy được (3.1.2) | Có loại defect chỉ dynamic tìm được; syllabus không liệt kê, giải thích đề mẫu D câu 16 lấy ví dụ vấn đề performance, memory chỉ lộ khi chạy |
+| Nguồn gốc / ví dụ syllabus dẫn | Defect dễ hoặc rẻ hơn khi tìm bằng static: requirement (mơ hồ, mâu thuẫn, thiếu), design (cấu trúc database kém hiệu quả), một số defect code (biến chưa có giá trị, biến chưa khai báo, code trùng hoặc không tới được), lệch coding standard, sai interface spec, buffer overflow, thiếu test cho một acceptance criterion | Syllabus không liệt kê danh sách tương ứng |
+
+**Ví dụ để phân biệt:**
+- Reviewer thấy hai mục trong đặc tả app đặt lịch spa ghi giờ mở cửa khác nhau → **static testing** tìm thẳng defect.
+- Tool static analysis báo một biến được khai báo nhưng không bao giờ dùng → **static testing**.
+- Chạy app với 1.000 người đặt lịch cùng lúc thấy phản hồi mất 9 giây → **dynamic testing** (failure, phân tích sau mới ra defect).
+- Lỗi tính sai giá combo: reviewer có thể thấy khi đọc code, tester cũng thấy khi chạy → loại defect **cả hai** đều tìm được.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "unreachable code", "declared but never used", "specification inconsistent", "coding standard", "parameter mismatch", "missing test for an acceptance criterion" → **static testing**.
+- Đề nói "response time", "memory needed at runtime", "users lose patience", "load" → **dynamic testing**.
+- **Bẫy:** đề mẫu C câu 15 trộn 5 defect; đặc tả design mâu thuẫn, đường code không tới được, biến khai báo mà không dùng là static; thời gian phản hồi và bộ nhớ khi tạo báo cáo là dynamic.
+- **Bẫy:** đề mẫu B câu 15 hỏi defect chỉ static tìm được; đáp án là code không có đường nào tới; thời gian phản hồi kém chỉ dynamic thấy được, còn usability và tính năng thiếu thì cả hai cách đều có thể phát hiện (theo giải thích đề).
+- **Bẫy:** đề mẫu D câu 16: không cách nào "bao trọn" cách kia; đáp án là dynamic testing tìm được một phần, không phải tất cả, loại defect static tìm được.
+- **Bẫy:** đề mẫu A câu 15 hỏi NOT là lợi ích; "quản lý defect rẻ hơn vì dễ phát hiện defect muộn" là sai, giá trị của static testing là phát hiện **sớm**.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 3.1.2, 3.1.3; đề mẫu A câu 15, B câu 15, C câu 15, D câu 16.
+
+### Individual review và communication and analysis khác nhau thế nào (FL-3.2.2)
+
+Theo syllabus CTFL v4.0.1 mục 3.2.2, đây là hai hoạt động liền nhau ở giữa quy trình review, hay bị tráo vì cùng nói về anomaly:
+- **Individual review** nói về việc **từng reviewer tự tìm** anomaly, đề xuất, câu hỏi.
+- **Communication and analysis** nói về việc **cả nhóm phân tích, thảo luận** từng anomaly và ra quyết định.
+
+| | **Individual review** | **Communication and analysis** |
+|---|---|---|
+| Ý chính | Mỗi reviewer đánh giá chất lượng work product, ghi lại mọi anomaly, đề xuất, câu hỏi | Phân tích và thảo luận mọi anomaly; quyết định trạng thái, người phụ trách, hành động cần làm cho từng anomaly |
+| Vấn đề nằm ở | Phát hiện | Đánh giá: anomaly chưa chắc là defect |
+| Cách xử lý / dùng khi nào theo syllabus | Áp dụng một hoặc nhiều review technique, vd checklist-based reviewing, scenario-based reviewing | Thường diễn ra trong review meeting; nhóm cũng quyết định mức chất lượng của work product và hành động tiếp theo |
+| Ngoại lệ / lưu ý syllabus nêu | Review càng formal thì càng nhiều task trong mỗi hoạt động | Có thể cần một follow-up review để hoàn tất các hành động |
+| Nguồn gốc / ví dụ syllabus dẫn | Quy trình chung theo ISO/IEC 20246 | Như cột trái |
+
+Vị trí trong chuỗi: planning (phạm vi, mục đích, đặc tính chất lượng, exit criteria, effort, thời gian) → review initiation (mọi người có quyền truy cập work product, hiểu vai trò) → **individual review** → **communication and analysis** → fixing and reporting (defect report cho từng defect, đạt exit criteria thì chấp nhận work product, báo cáo kết quả).
+
+**Ví dụ để phân biệt:**
+- Ba reviewer, mỗi người tự đọc đặc tả màn hình đăng ký thẻ thư viện theo checklist và ghi 15 mục nghi vấn → đó là **individual review**.
+- Cả nhóm họp, xác định 9 mục là defect, 4 mục là câu hỏi đã có lời đáp, 2 mục giao BA làm rõ → đó là **communication and analysis**.
+- Author sửa 9 defect, mở defect report để theo dõi, work product đạt exit criteria → đó là **fixing and reporting** (bước sau).
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "each reviewer", "identify anomalies", "checklist", "suggestions and questions" → **individual review**.
+- Đề nói "anomalies are discussed", "status, ownership, actions", "review meeting decides" → **communication and analysis**.
+- **Bẫy:** đề mẫu B câu 17: chọn đặc tính chất lượng và exit criteria thuộc **planning**, không phải bước cuối; cho mọi người quyền truy cập work product thuộc **review initiation**.
+- **Bẫy:** đề mẫu D câu 17 viết mô tả bằng từ đồng nghĩa ("deliberated upon", "determinations are reached") thay cho tên hoạt động; dịch từng mô tả về 5 hoạt động rồi mới xếp thứ tự.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 3.2.2; đề mẫu B câu 17, D câu 17.
+
+### Moderator và review leader khác nhau thế nào (FL-3.2.3)
+
+Theo syllabus CTFL v4.0.1 mục 3.2.3, hai vai trò đều "lo cho buổi review" nhưng trả lời hai câu hỏi khác nhau:
+- **Moderator (facilitator)** nói về việc **buổi họp review diễn ra hiệu quả**.
+- **Review leader** nói về **trách nhiệm chung cho cả cuộc review**: ai tham gia, khi nào, ở đâu.
+
+| | **Moderator (facilitator)** | **Review leader** |
+|---|---|---|
+| Ý chính | Bảo đảm review meeting chạy hiệu quả | Chịu trách nhiệm tổng thể cho review |
+| Vấn đề nằm ở | Bên trong buổi họp: hòa giải, quản lý thời gian, môi trường an toàn để mọi người nói thoải mái | Tổ chức: quyết định ai tham gia, tổ chức khi nào và ở đâu |
+| Cách xử lý / dùng khi nào theo syllabus | Dẫn technical review (3.2.4) | Trong inspection, author không được làm review leader (3.2.4) |
+| Ngoại lệ / lưu ý syllabus nêu | Syllabus không nêu ngoại lệ | Khác **manager**: manager quyết định review cái gì và cấp nguồn lực (người, thời gian) |
+| Nguồn gốc / ví dụ syllabus dẫn | Các vai trò chi tiết hơn có trong ISO/IEC 20246 | Như cột trái |
+
+**Ví dụ để phân biệt:**
+- Trong buổi họp, hai developer tranh cãi, một người nhắc giữ đúng 60 phút và mời người ít nói phát biểu → đó là **moderator**.
+- Người chọn 4 reviewer, đặt phòng họp thứ Năm và gửi lịch → đó là **review leader**.
+- Trưởng phòng quyết định đặc tả module thanh toán phải được review và cho mỗi reviewer 4 giờ → đó là **manager**.
+- Người ghi lại quyết định và anomaly mới phát hiện trong buổi họp → đó là **scribe**.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "effective running of meetings", "mediation", "time management", "safe environment", "speak freely" → **moderator**.
+- Đề nói "overall responsibility", "decides who will be involved", "when and where" → **review leader**.
+- **Bẫy:** đề mẫu D câu 18 đưa vai trò "chairperson" nghe rất hợp với việc điều hành họp, nhưng syllabus không có vai trò này; đáp án là moderator.
+- **Bẫy:** đề mẫu B câu 18 dùng tên "facilitator" thay cho moderator và ghép 4 vai trò với 4 trách nhiệm; "tổ chức khi nào, ở đâu" là review leader, "quyết định review cái gì, cấp người và thời gian" là manager.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 3.2.3, 3.2.4; đề mẫu B câu 18, D câu 18.
+
+### Walkthrough, technical review và inspection khác nhau thế nào (FL-3.2.4)
+
+Theo syllabus CTFL v4.0.1 mục 3.2.4, ba loại review formal hơn informal review và mỗi loại có một thuộc tính riêng dùng để nhận ra:
+- **Walkthrough** nói về review **do author dẫn**, phục vụ nhiều mục tiêu, kể cả đào tạo reviewer.
+- **Technical review** nói về review **do moderator dẫn**, reviewer có chuyên môn kỹ thuật, nhắm tới đồng thuận và quyết định về vấn đề kỹ thuật.
+- **Inspection** nói về review **formal nhất**, theo đủ quy trình, nhắm tới tìm tối đa anomaly.
+
+| | **Walkthrough** | **Technical review** | **Inspection** |
+|---|---|---|---|
+| Ý chính | Do author dẫn; nhiều mục tiêu: đánh giá chất lượng, tạo niềm tin, đào tạo reviewer, đồng thuận, ý tưởng mới, giúp author tiến bộ, phát hiện anomaly | Reviewer có chuyên môn kỹ thuật, moderator dẫn; mục tiêu: đồng thuận và ra quyết định về vấn đề kỹ thuật, cùng các mục tiêu khác | Theo đầy đủ quy trình review chung; mục tiêu chính: tìm số anomaly tối đa |
+| Vấn đề nằm ở | Truyền đạt, hiểu chung về work product | Vấn đề kỹ thuật cần quyết định | Tìm hết anomaly và cải tiến quy trình |
+| Cách xử lý / dùng khi nào theo syllabus | Individual review trước buổi walkthrough có thể có, không bắt buộc | Khi cần quyết định kỹ thuật có đồng thuận | Thu metrics để cải tiến SDLC, kể cả quy trình inspection |
+| Ngoại lệ / lưu ý syllabus nêu | Mục tiêu "đào tạo reviewer" chỉ walkthrough có | Syllabus không nêu ngoại lệ | Author không được làm review leader hay scribe |
+| Nguồn gốc / ví dụ syllabus dẫn | Mức formal chọn theo SDLC, độ trưởng thành quy trình, mức trọng yếu và độ phức tạp work product, yêu cầu pháp lý, nhu cầu audit trail | Cùng một work product có thể review bằng nhiều loại, vd informal trước rồi formal sau | Informal review (để so): không theo quy trình định nghĩa, không cần output tài liệu chính thức |
+
+**Ví dụ để phân biệt:**
+- BA dẫn cả nhóm đi qua user story mới, giải thích cho tester mới vào dự án → đó là **walkthrough**.
+- Kiến trúc sư và hai senior dev họp, có moderator, để chốt chọn cơ chế cache cho API → đó là **technical review**.
+- Đặc tả hệ thống điều khiển thiết bị y tế được review theo quy trình đầy đủ, có thu số anomaly mỗi trang, author không làm review leader hay scribe → đó là **inspection**.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "led by the author", "educating reviewers" → **walkthrough**.
+- Đề nói "technically qualified reviewers", "led by a moderator", "consensus on a technical problem" → **technical review**.
+- Đề nói "most formal", "maximum number of anomalies", "metrics", "author cannot be scribe / review leader" → **inspection**.
+- Đề nói "no defined process", "no formal documented output" → **informal review**.
+- **Bẫy:** đề mẫu A câu 17 liệt kê 5 thuộc tính; theo giải thích đề, chuẩn bị cá nhân và review report có thể có ở mọi loại nên không giúp phân biệt; "author dẫn buổi họp" và "mục đích đánh giá chất lượng" chỉ ra walkthrough.
+- **Bẫy:** đề mẫu C câu 17 có hai mô tả cùng chứa "đồng thuận, ý tưởng mới"; mô tả có thêm "đào tạo reviewer" là walkthrough, còn lại là technical review; mô tả có "thu metrics" là inspection, "không có output chính thức" là informal review.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 3.2.4; đề mẫu A câu 17, C câu 17.
+
+### Lợi ích và risk của test automation khác nhau thế nào (FL-6.2.1)
+
+Theo syllabus CTFL v4.0.1 mục 6.2, mua tool không bảo đảm thành công: mỗi tool mới cần effort để đưa vào, bảo trì, đào tạo, và có risk cần phân tích, giảm thiểu. Hai danh sách trả lời hai câu hỏi khác nhau:
+- **Lợi ích** nói về **cái được** khi automation chạy đúng.
+- **Risk** nói về **cái có thể hỏng** khi chọn, đưa vào, dùng tool.
+
+| | **Lợi ích** | **Risk** |
+|---|---|---|
+| Ý chính | Tiết kiệm thời gian, nhất quán, khách quan, nhanh hơn | Kỳ vọng và ước lượng sai, dùng sai chỗ, phụ thuộc bên ngoài |
+| Vấn đề nằm ở | Việc lặp lại, việc người dễ sai hoặc khó tính | Con người kỳ vọng, nhà cung cấp, tính tương thích, quy định |
+| Cách xử lý / dùng khi nào theo syllabus | Bớt việc thủ công lặp lại (chạy regression, nhập lại test data, so expected và actual, kiểm coding standard) · tránh lỗi người nhờ nhất quán, lặp lại được · đánh giá khách quan hơn (vd coverage), cho số đo quá phức tạp với người · dễ có thông tin cho quản lý, báo cáo · chạy nhanh hơn, phát hiện defect sớm, phản hồi nhanh, ra thị trường nhanh · tester có thêm thời gian thiết kế test mới, sâu hơn | Kỳ vọng phi thực tế về tool · ước lượng sai thời gian, chi phí, effort đưa tool vào, bảo trì test script, đổi quy trình thủ công · dùng tool khi test thủ công hợp hơn · dựa vào tool quá mức, bỏ tư duy phản biện · phụ thuộc vendor (phá sản, ngừng tool, bán tool, hỗ trợ kém) · open-source bị bỏ rơi hoặc phải cập nhật liên tục · tool không tương thích nền tảng phát triển · tool không đạt yêu cầu quy định, tiêu chuẩn an toàn |
+| Ngoại lệ / lưu ý syllabus nêu | Lợi ích chỉ đến khi bỏ effort để đạt được lợi ích thật và lâu dài | Risk cần được phân tích và giảm thiểu |
+| Nguồn gốc / ví dụ syllabus dẫn | Thông tin như thống kê, biểu đồ về tiến độ, tỉ lệ failure, thời gian chạy | Syllabus không nêu ví dụ cụ thể ngoài danh sách |
+
+**Ví dụ để phân biệt:**
+- Bộ 800 regression test của app bảo hiểm chạy mỗi đêm thay cho 3 người chạy tay → đó là **lợi ích** (bớt việc lặp lại, phản hồi nhanh).
+- Tool đo branch coverage mà người khó tự tính → đó là **lợi ích** (số đo quá phức tạp với người).
+- Quản lý tin rằng tool sẽ tự tìm hết defect nên cắt hết test thủ công → đó là **risk** (kỳ vọng phi thực tế, dựa vào tool quá mức).
+- Không có ai được giao sửa script khi giao diện đổi → đó là **risk** (ước lượng sai effort bảo trì).
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "repetitive", "consistency", "repeatability", "objective assessment", "measures too complicated for humans", "faster feedback" → **lợi ích**.
+- Đề nói "unrealistic expectations", "underestimate maintenance", "rely too much", "vendor", "abandoned", "not compatible", "not compliant" → **risk**.
+- **Bẫy:** đề mẫu C câu 40: "tăng coverage nhờ đánh giá khách quan hơn" là sai vì tool chỉ **đánh giá** coverage khách quan hơn, không tự làm coverage tăng; đáp án là tránh lỗi người nhờ nhất quán, lặp lại được.
+- **Bẫy:** đề mẫu B câu 40: "chia trách nhiệm test với vendor" và "không cần tư duy phản biện khi phân tích kết quả" đều sai; cái thứ hai thực chất là một risk.
+- **Bẫy:** đề mẫu A câu 40 và D câu 40 đặt lợi ích vào câu hỏi về risk: "giảm thời gian cho test thủ công", "số đo quá phức tạp với người", "giảm mạnh thời gian chạy" là lợi ích; risk là không bố trí đủ effort bảo trì testware (A) và tool không tương thích nền tảng phát triển (D).
+
+Nguồn: Syllabus CTFL v4.0.1, mục 6.2; đề mẫu A câu 40, B câu 40, C câu 40, D câu 40.
+
+### Các loại test tool hiểu thế nào (FL-6.1.1)
+
+Theo syllabus CTFL v4.0.1 mục 6.1, test tool hỗ trợ nhiều hoạt động test; danh sách trong syllabus là ví dụ, không đóng.
+
+| Loại tool | Hỗ trợ gì theo syllabus | Từ khóa nhận ra trong đề |
+|---|---|---|
+| Test management tools | Tăng hiệu suất test process nhờ quản lý SDLC, requirement, test, defect, configuration | "organize test cases, defects, configuration" |
+| Static testing tools | Hỗ trợ review và static analysis | "support reviews", "static analysis" |
+| Test design và test implementation tools | Hỗ trợ tạo test case, test data, test procedure | "generate test data", "data preparation" |
+| Test execution và test coverage tools | Hỗ trợ chạy test tự động và đo coverage | "automated execution", "measure coverage" |
+| Non-functional testing tools | Làm non-functional testing khó hoặc không thể làm thủ công | "load", "performance" |
+| DevOps tools | Hỗ trợ delivery pipeline, theo dõi workflow, build tự động, CI/CD | "pipeline", "workflow tracking", "CI/CD" |
+| Collaboration tools | Hỗ trợ giao tiếp | "communication" |
+| Tool hỗ trợ scalability và chuẩn hóa triển khai | Vd virtual machine, containerization tool | "virtual machines", "containers" |
+| Tool khác hỗ trợ testing | Vd spreadsheet cũng là test tool trong bối cảnh testing | "spreadsheet" |
+
+**Ví dụ từng bước (dự án app đặt vé xem phim):**
+- Nhóm dùng một tool để lưu test case, gắn defect và requirement → test management tool.
+- Mỗi commit, pipeline tự build, chạy static analysis rồi chạy component test → DevOps tool (pipeline), static testing tool (static analysis), test execution tool (chạy test).
+- Trước đợt bán vé phim bom tấn, giả lập 20.000 người mua cùng lúc → non-functional testing tool.
+- Dựng môi trường test giống nhau cho cả đội bằng container → tool hỗ trợ scalability và chuẩn hóa triển khai.
+- Sinh 5.000 tài khoản khách hàng giả để test → test design và test implementation tool.
+
+**Mẹo nhận ra trong đề thi:**
+- Ghép theo động từ trong mô tả: "manage / organize" → management; "review / analyze code" → static testing; "generate / prepare data" → design và implementation; "execute / measure coverage" → execution và coverage; "communicate" → collaboration; "pipeline / workflow" → DevOps; "VM / container" → scalability và chuẩn hóa triển khai.
+- **Bẫy:** đề mẫu A câu 39: data preparation tool thuộc test design và test implementation, không phải test analysis.
+- **Bẫy:** đề mẫu B câu 39: "theo dõi workflow" là DevOps tool, không phải collaboration; "virtual machine" thuộc nhóm scalability và chuẩn hóa triển khai; "hỗ trợ review" là static testing tool.
+- **Bẫy:** đề mẫu C câu 39 có lựa chọn "defect management tools" nghe rất đúng nhưng không phải nhóm syllabus nêu; quản lý test case, defect và configuration là test management tools.
+- **Bẫy:** đề mẫu D câu 39 hỏi nhóm nào hỗ trợ **chạy** test; theo giải thích đề, DevOps tool (CI/CD có chạy test) và non-functional testing tool; collaboration, management, test design và implementation tool không chạy test.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 6.1; đề mẫu A câu 39, B câu 39, C câu 39, D câu 39.
+
 ## Kiểm tra cuối buổi
 
 10 câu (K1 5 · K2 5), bấm 12 phút.

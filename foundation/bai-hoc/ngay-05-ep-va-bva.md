@@ -64,6 +64,155 @@ flowchart TD
     H --> I
 ```
 
+## Giải thích chi tiết
+
+Mỗi chủ đề dưới đây là một cặp khái niệm hay ra đề của buổi hôm nay, đọc sau bảng "Điểm phải nhớ" và trước phần làm mẫu.
+
+### Black-box, white-box và experience-based khác nhau thế nào (FL-4.1.1)
+
+Theo syllabus CTFL v4.0.1 mục 4.1, ba nhóm kỹ thuật trả lời ba cách khác nhau cho câu hỏi "test case lấy từ đâu":
+- **Black-box** (specification-based) nói về hành vi **đã đặc tả** của test object, không nhìn cấu trúc bên trong.
+- **White-box** (structure-based) nói về **cấu trúc và cách xử lý bên trong** của test object.
+- **Experience-based** nói về **kiến thức và kinh nghiệm của tester**.
+
+| | **Black-box** | **White-box** | **Experience-based** |
+|---|---|---|---|
+| Ý chính | Phân tích hành vi đặc tả để tạo test | Phân tích cấu trúc, cách xử lý bên trong để tạo test | Dùng kiến thức, kinh nghiệm của tester để thiết kế và cài test |
+| Vấn đề nằm ở (test basis) | Đặc tả: requirement, user story, business rule | Thiết kế, code | Kinh nghiệm, kiến thức của tester |
+| Cách xử lý / dùng khi nào theo syllabus | EP, BVA, decision table, state transition (4.2) | Statement testing, branch testing (4.3) | Error guessing, exploratory testing, checklist-based testing (4.4) |
+| Ngoại lệ / lưu ý syllabus nêu | Test case độc lập với cách cài đặt: code đổi mà hành vi yêu cầu giữ nguyên thì test vẫn dùng được | Test case phụ thuộc thiết kế, nên chỉ tạo được **sau** khi có design hoặc implementation | Hiệu quả phụ thuộc nặng vào kỹ năng tester; là nhóm **bổ sung** (complementary), tìm được defect hai nhóm kia bỏ sót |
+| Nguồn gốc / ví dụ syllabus dẫn | Tên khác: specification-based | Tên khác: structure-based | syllabus không nêu tên khác |
+
+**Ví dụ để phân biệt:**
+- Tester đọc quy định "đơn trên 100 USD được giảm 5 %" rồi chia partition theo tổng tiền → đó là **black-box**.
+- Tester đọc code hàm tính giảm giá, thấy một nhánh `if` riêng cho khách nội bộ, thêm test để chạy nhánh đó → đó là **white-box**.
+- Tester nhớ ở dự án trước trường tiền hay lỗi làm tròn, nên thử 99,995 USD → đó là **experience-based** (error guessing).
+- Cách nhớ (diễn giải): hỏi "test case này sinh ra từ **tài liệu gì**?"; đặc tả là black-box, code hoặc thiết kế là white-box, đầu óc tester là experience-based.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "specification", "requirement", "independent of implementation", "still useful if the code changes" → **black-box**.
+- Đề nói "internal structure", "control flow", "detailed design", "only after the code is written" → **white-box**.
+- Đề nói "tester's knowledge", "skills", "complementary", "defects missed by other techniques" → **experience-based**.
+- **Bẫy:** đề mẫu C câu 19 hỏi khác biệt CHÍNH giữa black-box và experience-based; test object, test level, SDLC đều là nhiễu, đáp án là test basis.
+- **Bẫy:** đề mẫu B câu 19 so decision table testing với branch testing; phương án đúng dùng đúng hai đặc điểm "độc lập với cách cài" và "chỉ tạo được sau design hoặc code"; phương án nói branch testing dựa vào "đoán trước defect" là gán nhầm đặc điểm của experience-based.
+- **Bẫy:** đề mẫu A câu 19 đặt "dựa trên thông tin thiết kế chi tiết" (white-box) và "tìm chỗ lệch so với requirement" (nghe như black-box) cạnh đáp án đúng là dựa nặng vào kiến thức của tester về phần mềm và nghiệp vụ.
+- **Bẫy:** đề mẫu D câu 19 có phương án "risk-based test techniques"; syllabus chỉ có ba nhóm, và requirement có quy tắc giảm giá rõ ràng nên chọn black-box.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 4.1; đề mẫu A câu 19, B câu 19, C câu 19, D câu 19.
+
+### Valid partition và invalid partition khác nhau thế nào (FL-4.2.1)
+
+Theo syllabus CTFL v4.0.1 mục 4.2.1, hai loại partition trả lời câu hỏi "giá trị này có được xử lý bình thường không":
+- **Valid partition** nói về partition chứa **giá trị hợp lệ**.
+- **Invalid partition** nói về partition chứa **giá trị không hợp lệ**.
+
+| | **Valid partition** | **Invalid partition** |
+|---|---|---|
+| Ý chính | Partition gồm các giá trị hợp lệ | Partition gồm các giá trị không hợp lệ |
+| Vấn đề nằm ở | Cách hiểu "hợp lệ": giá trị test object phải xử lý, hoặc giá trị mà đặc tả có định nghĩa cách xử lý | Cách hiểu "không hợp lệ": giá trị test object phải bỏ qua hoặc từ chối, hoặc giá trị mà đặc tả không định nghĩa cách xử lý |
+| Cách xử lý / dùng khi nào theo syllabus | Là coverage item của EP; một test cho mỗi partition là đủ | Cũng là coverage item: 100 % EP coverage phải phủ cả invalid partition |
+| Ngoại lệ / lưu ý syllabus nêu | Định nghĩa valid / invalid có thể khác nhau giữa các team và tổ chức | Như cột bên trái; mọi partition phải không chồng lấn và không rỗng |
+| Nguồn gốc / ví dụ syllabus dẫn | syllabus không nêu ví dụ số | syllabus không nêu ví dụ số |
+
+**Ví dụ để phân biệt:**
+- Ô "số vé" của app xem phim nhận 1–8; giá trị 3 được đặt vé bình thường → thuộc **valid partition** 1–8.
+- Giá trị 0 và giá trị 9 bị báo lỗi → thuộc hai **invalid partition** (≤ 0 và ≥ 9).
+- Tổng cộng 3 partition: EP coverage 100 % cần 3 test; nếu đề chỉ hỏi valid partition thì 1 test là đủ.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "valid partitions", "valid equivalence partitioning coverage" → mẫu số **chỉ gồm valid partition**.
+- Đề nói "EP coverage", "all partitions", không thêm chữ "valid" → mẫu số **gồm cả invalid partition**.
+- **Bẫy:** đề mẫu D câu 20 (chọn hai) đã có sẵn test ra thông báo lỗi; test đó thuộc invalid partition nên không góp gì cho "full valid EP coverage" của loại giảm giá, cần thêm test cho hai partition hợp lệ còn thiếu.
+- **Bẫy:** đề mẫu A câu 20 hỏi "100 % EP coverage for valid partitions"; đọc mẫu số trước khi đếm.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 4.2.1; đề mẫu A câu 20, D câu 20.
+
+### EP coverage và Each Choice coverage khác nhau thế nào (FL-4.2.1)
+
+Theo syllabus CTFL v4.0.1 mục 4.2.1, hai tiêu chí trả lời hai câu hỏi khác nhau:
+- **EP coverage** nói về **một tập partition**: bao nhiêu partition đã được ít nhất một test chạm.
+- **Each Choice coverage** nói về **nhiều tập partition** (vd nhiều tham số input): mỗi partition của từng tập có được test ít nhất một lần không.
+
+| | **EP coverage** | **Each Choice coverage** |
+|---|---|---|
+| Ý chính | Số partition được ít nhất 1 test chạm / tổng partition đã xác định | Mỗi partition của mỗi tập partition được test ít nhất 1 lần |
+| Vấn đề nằm ở | Một data element: input, output, cấu hình, giá trị nội bộ, giá trị thời gian, tham số interface | Test item có nhiều tập partition; một test case chạm nhiều partition thuộc các tập khác nhau |
+| Cách xử lý / dùng khi nào theo syllabus | Đếm partition khác nhau mà bộ test đã chạm | Tiêu chí đơn giản nhất khi có nhiều tập partition |
+| Ngoại lệ / lưu ý syllabus nêu | Tính cả invalid partition | **Không** xét tổ hợp giữa các partition |
+| Nguồn gốc / ví dụ syllabus dẫn | syllabus không nêu ví dụ | Ammann 2016 |
+
+**Ví dụ để phân biệt:**
+- App đặt sân có ô "giờ chơi" chia 3 partition; 4 test chạm 2 partition khác nhau → **EP coverage** = 2/3 ≈ 67 %.
+- App đặt sân có hai tham số: loại sân (Bóng đá, Tennis, Cầu lông) và khung giờ (Sáng, Chiều, Tối); không ràng buộc thì 3 test như (Bóng đá, Sáng), (Tennis, Chiều), (Cầu lông, Tối) đạt 100 % **Each Choice**.
+- Thêm ràng buộc "Tennis và Cầu lông chỉ mở buổi Sáng": Chiều và Tối chỉ đi được với Bóng đá, nên cần (Tennis, Sáng), (Cầu lông, Sáng), (Bóng đá, Chiều), (Bóng đá, Tối) = 4 test cho **Each Choice**.
+- Muốn mọi tổ hợp thì cần 3 × 3 = 9 test; đó là vượt yêu cầu Each Choice.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "each partition from each set", "each value of each parameter at least once" → **Each Choice**.
+- Đề nói "combinations of partitions" → không phải Each Choice.
+- **Bẫy:** đề mẫu A câu 20 có ràng buộc "tầng trệt mới có vườn"; số test tối thiểu lớn hơn số partition của tập lớn nhất nhưng nhỏ hơn số mọi tổ hợp.
+- **Bẫy (kinh nghiệm):** khi có ràng buộc, xếp trước giá trị chỉ đi được với một giá trị của tham số kia, rồi mới ghép các giá trị còn lại.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 4.2.1; đề mẫu A câu 20.
+
+### EP và BVA khác nhau thế nào (FL-4.2.1, FL-4.2.2)
+
+Theo syllabus CTFL v4.0.1 mục 4.2.1 và 4.2.2, hai kỹ thuật trả lời hai câu hỏi khác nhau:
+- **EP** nói về việc **nhóm** giá trị: các phần tử của một partition được test object xử lý như nhau.
+- **BVA** nói về **mép** của các nhóm đó: min và max của từng partition, nơi dev hay sai.
+
+| | **EP** | **BVA** |
+|---|---|---|
+| Ý chính | Chia dữ liệu thành partition; một test cho mỗi partition là đủ | Test boundary value (min, max) của partition |
+| Vấn đề nằm ở | Một defect bắt được bởi một giá trị thì cũng bắt được bởi giá trị khác cùng partition | Biên bị cài lệch lên trên, lệch xuống dưới, hoặc bị bỏ sót |
+| Cách xử lý / dùng khi nào theo syllabus | Mọi data element; partition liên tục hoặc rời rạc, có thứ tự hoặc không, hữu hạn hoặc vô hạn | **Chỉ** dùng cho partition có thứ tự: hai phần tử cùng partition thì mọi phần tử nằm giữa cũng thuộc partition đó |
+| Ngoại lệ / lưu ý syllabus nêu | Với test item thực tế, hiểu test object xử lý giá trị ra sao thường phức tạp, nên chia partition phải cẩn thận | Coverage item là boundary value (2-value) hoặc biên và hàng xóm (3-value), không phải partition |
+| Nguồn gốc / ví dụ syllabus dẫn | Each Choice: Ammann 2016 | 2-value: Craig 2002, Myers 2011; 3-value: Koomen 2006, O'Regan 2019 |
+
+**Ví dụ để phân biệt:**
+- Ô "màu xe" có Đỏ, Xanh, Trắng: không có thứ tự → chỉ dùng **EP**, mỗi màu một test.
+- Ô "số lượng" nhận 1–99, mọi số nguyên đều nhập được: 3 partition (≤ 0, 1–99, ≥ 100) cho **EP**; boundary value 0, 1, 99, 100 cho **BVA**.
+- Giá trị 50 làm tăng EP coverage (chạm partition 1–99) nhưng **không** làm tăng BVA coverage.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "partition", "representative value", "valid / invalid", "each partition" → **EP**.
+- Đề nói "boundary", "minimum and maximum", "closest neighbor", "2-value", "3-value" → **BVA**.
+- **Bẫy:** đề mẫu B câu 20 chia partition theo "mỗi lần rửa xe thứ 10" và "thứ 20"; partition không phải khoảng liền nên xếp giá trị theo cách hệ thống xử lý, và theo định nghĩa ở 4.2.2 thì không áp BVA lên các partition này được (diễn giải).
+- **Bẫy:** đề mẫu C câu 21 có 4 boundary value 100, 101, 199, 200; phương án đúng chứa 150, một giá trị giữa partition không phải coverage item, nên chỉ đạt 75 % nhưng vẫn là cao nhất trong bốn phương án.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 4.2.1, 4.2.2; đề mẫu B câu 20, C câu 21.
+
+### 2-value BVA và 3-value BVA khác nhau thế nào (FL-4.2.2)
+
+Theo syllabus CTFL v4.0.1 mục 4.2.2, hai phiên bản BVA khác nhau ở số coverage item cho **mỗi** boundary value:
+- **2-value BVA** nói về boundary value và **một** hàng xóm gần nhất thuộc partition kề.
+- **3-value BVA** nói về boundary value và **cả hai** hàng xóm của nó.
+
+| | **2-value BVA** | **3-value BVA** |
+|---|---|---|
+| Ý chính | Mỗi biên có 2 coverage item: chính nó và hàng xóm gần nhất ở partition kề | Mỗi biên có 3 coverage item: chính nó và hai hàng xóm |
+| Vấn đề nằm ở (mẫu số) | Tổng boundary value đã xác định | Tổng boundary value và hàng xóm của chúng (đã bỏ trùng) |
+| Cách xử lý / dùng khi nào theo syllabus | 100 % khi mọi boundary value đã được test | Chặt hơn 2-value, có thể bắt defect mà 2-value bỏ sót |
+| Ngoại lệ / lưu ý syllabus nêu | Hàng xóm ở partition kề cũng là boundary value, nên mọi coverage item đều là biên | Một số coverage item **không** phải boundary value (nằm bên trong partition) |
+| Nguồn gốc / ví dụ syllabus dẫn | Craig 2002, Myers 2011 | Koomen 2006, O'Regan 2019; ví dụ `x ≤ 10` bị cài thành `x = 10` |
+
+**Ví dụ để phân biệt (từng bước, số liệu tự đặt):**
+- Đặc tả: chuông báo động bật khi nhiệt độ (số nguyên, mọi giá trị đều đọc được) từ 40 trở lên.
+- Partition: ≤ 39 (tắt) và ≥ 40 (bật); boundary value: 39 và 40.
+- **2-value**: {39, 40}, 2 coverage item.
+- **3-value**: biên 39 cho {38, 39, 40}, biên 40 cho {39, 40, 41}; bỏ trùng còn {38, 39, 40, 41}, 4 coverage item.
+- Dev cài nhầm `nhiệt độ = 40` thay cho `nhiệt độ ≥ 40`: 39 cho tắt, 40 cho bật, cả hai đúng nên **2-value** không lộ lỗi.
+- Giá trị 41 của **3-value** mong đợi bật nhưng code cho tắt, nên lỗi lộ ra.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "2-value", "boundary value and its closest neighbor in the adjacent partition" → **2-value**.
+- Đề nói "3-value", "both neighbors", "more rigorous", "values to add to reach 3-value" → **3-value**.
+- **Bẫy:** đề mẫu B câu 21 nâng từ 2-value lên 3-value cho độ dài mật khẩu bắt đầu từ 0; giá trị cần thêm là các hàng xóm nằm bên trong partition (1, 4, 7, 11, 14), không có −1 vì độ dài không âm.
+- **Bẫy:** đề mẫu A câu 21 có 12 boundary value (6 partition liền nhau, mỗi partition 2 biên, kể cả 0 và 100 ở mép miền giá trị); mẫu số là 12, không phải số partition.
+- **Bẫy:** đề mẫu D câu 21 hỏi 2-value; phương án có −2 và 4 lấy hàng xóm xa hơn một bước, không phải coverage item.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 4.2.2; đề mẫu A câu 21, B câu 21, D câu 21.
+
 ## Làm mẫu
 
 Hai bài dùng chung một đặc tả tự đặt, khác ví dụ trong file lý thuyết.

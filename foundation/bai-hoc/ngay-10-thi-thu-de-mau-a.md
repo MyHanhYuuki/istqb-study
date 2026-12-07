@@ -115,6 +115,148 @@ Quy tắc chọn việc cho ngày 11 (kinh nghiệm):
 
 Bài học các ngày khác: xem [mục lục bài học](README.md).
 
+## Giải thích chi tiết
+
+Năm cặp hay nhầm của chương 1–3, khác các cặp đã có trong [lỗi hay sai](../kinh-nghiem/loi-hay-sai.md#mục-lục) và phần giải thích chi tiết của ngày 1–4; mỗi cặp gắn với câu của đề mẫu A–D (chỉ diễn giải), ví dụ tự đặt.
+
+### Whole team approach và independence of testing khác nhau thế nào (FL-1.5.2, FL-1.5.3)
+
+Theo syllabus CTFL v4.0.1 mục 1.5.2 và 1.5.3, hai ý này nghe như ngược nhau (một bên gắn kết, một bên tách ra) nhưng trả lời hai câu hỏi khác nhau:
+- **Whole team approach** nói về cách tổ chức đội: ai đủ kiến thức, kỹ năng thì làm được mọi task, và mọi người cùng chịu trách nhiệm chất lượng.
+- **Independence of testing** nói về mức tách biệt giữa người test và tác giả của work product, để thấy được loại defect mà tác giả dễ bỏ qua.
+
+| | **Whole team approach** | **Independence of testing** |
+|---|---|---|
+| Ý chính | Cả đội cùng chịu trách nhiệm chất lượng, làm chung một không gian (thật hoặc ảo) để dễ giao tiếp | Người test khác tác giả về nền tảng, góc nhìn kỹ thuật, bias nên dễ nhận ra loại failure và defect khác |
+| Vấn đề nằm ở | Giao tiếp, hợp tác, tận dụng các kỹ năng khác nhau trong đội | Cognitive bias của tác giả với chính sản phẩm mình làm |
+| Cách xử lý / dùng khi nào theo syllabus | Tester giúp business representative tạo acceptance test phù hợp; cùng developer thống nhất test strategy và cách tiếp cận automation; truyền kiến thức test cho cả đội | Bốn mức: tác giả tự test, đồng nghiệp cùng đội, tester ngoài đội trong tổ chức, tester ngoài tổ chức; đa số dự án nên kết hợp nhiều mức (dev làm component và component integration testing, đội test làm system và system integration testing, business representative làm acceptance testing) |
+| Ngoại lệ / lưu ý syllabus nêu | Không phải lúc nào cũng phù hợp; ví dụ hệ thống safety-critical có thể cần mức độc lập cao | Độc lập không thay được sự am hiểu: developer tìm được nhiều defect trong code của chính mình; bất lợi gồm tester bị cô lập, quan hệ đối đầu, developer giảm ý thức trách nhiệm chất lượng, tester bị coi là nút thắt hay bị đổ lỗi khi trễ |
+| Nguồn gốc / ví dụ syllabus dẫn | Thực hành từ Extreme Programming; lợi ích: team dynamics tốt hơn, giao tiếp và hợp tác tốt hơn, tạo synergy | Salman 1995 về khác biệt cognitive bias giữa tác giả và tester |
+
+**Ví dụ để phân biệt:**
+- Trong sprint, tester ngồi cùng PO viết acceptance test cho story "hoàn tiền", rồi cùng dev chọn test nào automate ở tầng API → đó là **whole team approach**.
+- Phần mềm điều khiển máy truyền dịch: ngoài đội phát triển, một đơn vị test bên ngoài tổ chức kiểm tra trước khi xin chứng nhận → đó là **independence of testing** mức rất cao, đúng kiểu ngữ cảnh syllabus nói whole team approach có thể không đủ.
+- Hai ý không loại trừ nhau (kinh nghiệm): trong đội Agile làm whole team, tester test code của dev cùng đội vẫn là mức độc lập "đồng nghiệp cùng đội".
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "everyone is responsible for quality", "shared workspace", "synergy", "team dynamics", "collaborate with business representatives" → **whole team approach**.
+- Đề nói "different biases", "challenge assumptions", "isolated", "bottleneck", "levels of independence" → **independence of testing**.
+- **Bẫy:** đề mẫu A câu 8: trong whole team, tester giúp business representative tạo acceptance test phù hợp; chọn cách tiếp cận automation là việc tester làm cùng developer, không phải việc của business.
+- **Bẫy:** đề mẫu B câu 8, C câu 7, D câu 7 hỏi lợi ích; đáp án là synergy, team dynamics tốt hơn, giao tiếp tốt hơn; "ai cũng nhận mọi vai trò bất cứ lúc nào" sai vì cần đủ kiến thức và kỹ năng; "giảm trách nhiệm cá nhân về chất lượng" và "đội không có tester" đều sai.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 1.5.2, 1.5.3; đề mẫu A câu 8, B câu 8, C câu 7, D câu 7.
+
+### Retrospective và review khác nhau thế nào (FL-2.1.6, FL-3.2.2)
+
+Theo syllabus CTFL v4.0.1 mục 2.1.6 và 3.2, cả hai đều là "ngồi lại cùng xem xét", nhưng trả lời hai câu hỏi khác nhau:
+- **Retrospective** nói về quy trình làm việc: điều gì đã tốt cần giữ, điều gì cần cải thiện, làm sao áp dụng về sau.
+- **Review** nói về một work product cụ thể: tài liệu, code, test case có anomaly nào.
+
+| | **Retrospective** | **Review** |
+|---|---|---|
+| Ý chính | Cơ chế cải tiến quy trình liên tục | Một hình thức static testing, đánh giá chất lượng work product |
+| Vấn đề nằm ở | Cách team làm việc, hợp tác, quy trình dev và test | Anomaly trong work product (requirement, user story, code, test plan…) |
+| Cách xử lý / dùng khi nào theo syllabus | Cuối dự án, cuối iteration, ở mốc release hoặc khi cần; mọi vai trò tham gia (dev, architect, PO, BA, tester); kết quả được ghi lại, thường nằm trong test completion report; cải tiến phải được theo dõi thực hiện | Theo quy trình chung ISO/IEC 20246: planning, review initiation, individual review, communication and analysis, fixing and reporting; mức formal tùy loại review (3.2.4) |
+| Ngoại lệ / lưu ý syllabus nêu | Thời điểm và cách tổ chức tùy mô hình SDLC đang theo | Work product lớn có thể review qua nhiều lần chạy quy trình; review càng formal càng cần nhiều task |
+| Nguồn gốc / ví dụ syllabus dẫn | Lợi ích cho test: effectiveness và efficiency tăng, testware tốt hơn, gắn kết và học hỏi, test basis tốt hơn, dev và test hợp tác tốt hơn | Vai trò manager, author, moderator, scribe, reviewer, review leader (3.2.3); bốn loại informal review, walkthrough, technical review, inspection (3.2.4) |
+
+**Ví dụ để phân biệt:**
+- Cuối sprint 6, cả team bàn: bug lọt vì story không có acceptance criteria rõ, từ sprint sau tester dự buổi refinement → đó là **retrospective**.
+- Ba người đọc trước đặc tả API, ghi 14 anomaly, buổi họp quyết định xử lý từng anomaly → đó là **review**.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "what was successful", "what could be improved", "process improvement", "end of iteration / release" → **retrospective**.
+- Đề nói "work product", "anomalies", "reviewers", "individual review" → **review**.
+- **Bẫy:** đề mẫu A câu 12: retrospective xét quy trình, không phải chỗ thu phản hồi của end user về sản phẩm; lý do đúng là điểm yếu quy trình tìm ra trở thành danh sách việc cho cải tiến liên tục.
+- **Bẫy:** đề mẫu C câu 12 (LEAST): end user hiểu thêm về quy trình dev và test không phải kết quả điển hình của retrospective.
+- **Bẫy:** đề mẫu D câu 12: retrospective không dùng để chỉ ra ai góp ít, không phải chỗ than phiền về quản lý và khách hàng, cũng không phải buổi lập kế hoạch iteration tới; ý đúng là nhận ra việc đã thành công để giữ lại khi cải tiến.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 2.1.6, 3.2.2; đề mẫu A câu 12, C câu 12, D câu 12.
+
+### Review và static analysis khác nhau thế nào (FL-3.1.1)
+
+Theo syllabus CTFL v4.0.1 mục 3.1 và 3.1.1, cả hai đều là static testing (không chạy phần mềm), nhưng trả lời hai câu hỏi khác nhau:
+- **Review** nói về việc con người đọc, hiểu và đánh giá work product.
+- **Static analysis** nói về việc dùng tool kiểm work product theo một cấu trúc hình thức.
+
+| | **Review** | **Static analysis** |
+|---|---|---|
+| Ý chính | Kiểm tra thủ công | Kiểm tra có tool hỗ trợ |
+| Vấn đề nằm ở | Mọi work product đọc và hiểu được | Work product có cấu trúc để kiểm: model, code, văn bản có cú pháp hình thức |
+| Cách xử lý / dùng khi nào theo syllabus | Theo quy trình review (3.2.2) và loại review phù hợp (3.2.4); hợp với requirement, user story, test plan, hợp đồng | Phát hiện vấn đề trước dynamic testing, thường ít effort vì không cần test case; hay được gắn vào CI; ngoài defect code còn đánh giá maintainability và security |
+| Ngoại lệ / lưu ý syllabus nêu | Review có thể tốn kém, nhưng tổng chi phí dự án thường thấp hơn so với không review (3.1.2) | Một số defect code tìm bằng static analysis hiệu quả hơn dynamic testing (3.1.2) |
+| Nguồn gốc / ví dụ syllabus dẫn | Review technique như checklist-based reviewing, scenario-based reviewing (3.2.2) | Spelling checker, readability tool cũng là static analysis tool |
+
+Điểm chung cần nhớ: thứ con người khó hiểu và không nên phân tích bằng tool (ví dụ mã thực thi của bên thứ ba vì lý do pháp lý) thì không hợp với static testing.
+
+**Ví dụ để phân biệt:**
+- BA, tester, dev cùng đọc hợp đồng dịch vụ với đối tác để tìm điều khoản mâu thuẫn → đó là **review** (hợp đồng không có cú pháp hình thức cho tool kiểm).
+- Pipeline CI chạy tool báo biến chưa khởi tạo và hàm có độ phức tạp vượt ngưỡng → đó là **static analysis**.
+- Tool kiểm chính tả chạy trên tài liệu hướng dẫn sử dụng → đó là **static analysis** (syllabus xếp spelling checker vào nhóm này).
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "manual examination", "reviewers", "meeting", "read and understood" → **review**.
+- Đề nói "tool", "formal syntax", "CI", "coding standard", "complexity", "unreachable code" → **static analysis**.
+- **Bẫy:** đề mẫu D câu 15 hỏi cái gì KHÔNG static test được; hợp đồng, test plan, test charter đều review được; code đã mã hóa thì người khó đọc và tool thường không phân tích được.
+- **Bẫy:** "static analysis chỉ tìm defect trong code" là sai; syllabus nêu cả maintainability và security.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 3.1, 3.1.1, 3.1.2; đề mẫu D câu 15.
+
+### Anomaly và defect khác nhau thế nào (FL-3.2.2, FL-5.5.1)
+
+Theo syllabus CTFL v4.0.1 mục 3.2.2 và 5.5, hai khái niệm này trả lời hai câu hỏi khác nhau:
+- **Anomaly** nói về điều quan sát thấy là bất thường, chưa phân tích xong: reviewer ghi anomaly, tester báo anomaly.
+- **Defect** nói về chỗ sai thật nằm trong work product (1.2.3), sau khi phân tích đã xác nhận.
+
+| | **Anomaly** | **Defect** |
+|---|---|---|
+| Ý chính | Điều bất thường cần phân tích | Chỗ sai thật trong work product |
+| Vấn đề nằm ở | Chưa biết: có thể là defect thật, false-positive, change request… | Requirement, code, test script, build file… |
+| Cách xử lý / dùng khi nào theo syllabus | Review: ghi ở individual review; ở communication and analysis quyết định status, người phụ trách, hành động cho từng anomaly. Dynamic testing: log, phân tích, phân loại theo quy trình defect management | Review: mỗi defect có defect report ở fixing and reporting để theo dõi việc sửa. Defect management: quyết định sửa hay giữ nguyên, rồi đóng report |
+| Ngoại lệ / lưu ý syllabus nêu | Anomaly có thể được báo ở bất kỳ pha nào của SDLC; hình thức báo tùy SDLC | Không phải defect nào cũng gây failure (1.2.3) |
+| Nguồn gốc / ví dụ syllabus dẫn | Mục 5.5 nói dù gọi chung là "defect", thứ được báo có thể hóa ra false-positive hay change request | ISO/IEC/IEEE 29119-3 có mẫu defect report (gọi là incident report) |
+
+**Ví dụ để phân biệt:**
+- Reviewer ghi "mục 4.2 nói tên tối đa 50 ký tự, mục 6.1 nói 100 ký tự" → lúc ghi là **anomaly**; buổi họp xác nhận đặc tả mâu thuẫn → thành **defect**, có defect report.
+- Test fail vì dữ liệu cũ còn trong môi trường, sản phẩm không sai → **anomaly** hóa ra false-positive, không phải defect.
+- Tester báo "nút Xuất nên có thêm định dạng CSV" → **anomaly** được xử lý như change request, không phải defect.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề mô tả việc "identify / spot / log" khi reviewer đọc một mình → đang nói **anomaly** ở individual review.
+- Đề mô tả "a defect report is created", "fixing", "corrective actions" → đã là **defect**.
+- Status "duplicate", "rejected" trong danh sách status của defect report (5.5) cho thấy không phải report nào cũng ứng với một defect thật mới (diễn giải).
+- **Bẫy:** lựa chọn "mọi anomaly tìm ra trong review đều là defect" sai; syllabus nói rõ anomaly trong review chưa chắc là defect, phải phân tích.
+- **Bẫy:** lựa chọn "chỉ báo cáo anomaly trong giai đoạn dynamic testing" sai; anomaly có thể báo ở bất kỳ pha nào của SDLC, defect từ static analysis cũng nên xử lý tương tự.
+- **Bẫy:** đề mẫu A câu 38: report bị trả về "Rejected" vì dev không tái hiện được; câu hỏi không bảo kết luận là không có defect mà hỏi thông tin tái hiện còn thiếu (test environment và test item) (diễn giải).
+
+Nguồn: Syllabus CTFL v4.0.1, mục 1.2.3, 3.2.2, 5.5; đề mẫu A câu 38.
+
+### Sequential model và iterative / incremental model khác nhau thế nào (FL-2.1.1)
+
+Theo syllabus CTFL v4.0.1 mục 2.1.1, test phải điều chỉnh theo SDLC đã chọn; hai nhóm mô hình này trả lời khác nhau cho câu hỏi "lúc nào test được cái gì":
+- **Sequential model** nói về việc các pha nối tiếp nhau; code chạy được chỉ có ở pha sau.
+- **Iterative / incremental model** nói về việc mỗi iteration giao một prototype hoặc product increment chạy được.
+
+| | **Sequential model** | **Iterative / incremental model** |
+|---|---|---|
+| Ý chính | Pha nối tiếp, code có muộn | Mỗi vòng có sản phẩm chạy được |
+| Vấn đề nằm ở | Dynamic testing thường không làm sớm được | Giao thường xuyên nên cần phản hồi nhanh và regression testing nhiều |
+| Cách xử lý / dùng khi nào theo syllabus | Ở các pha đầu, tester tham gia review requirement, test analysis, test design | Mỗi iteration có thể làm cả static testing lẫn dynamic testing ở mọi test level |
+| Ngoại lệ / lưu ý syllabus nêu | Test level thường được định nghĩa sao cho exit criteria của level trước là một phần entry criteria của level sau (2.2) | Ở một số mô hình iterative, cách nối exit / entry đó có thể không áp dụng (2.2); riêng Agile: tài liệu nhẹ, automation nhiều để regression dễ hơn, test thủ công chủ yếu dùng experience-based technique |
+| Nguồn gốc / ví dụ syllabus dẫn | Chung cho mọi SDLC: lựa chọn SDLC ảnh hưởng tới phạm vi và thời điểm hoạt động test, mức chi tiết tài liệu test, chọn technique và approach, mức automation, vai trò và trách nhiệm của tester | Như cột bên trái |
+
+**Ví dụ để phân biệt:**
+- Dự án lõi ngân hàng theo mô hình chữ V: bốn tháng đầu tester review đặc tả, viết test condition và test case; tháng thứ năm mới có bản build đầu tiên để chạy → đó là **sequential model**.
+- App giao đồ ăn chạy sprint hai tuần: mỗi sprint có increment, tester review story, chạy component test, system test và bộ regression tự động ngay trong sprint → đó là **iterative / incremental model**.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "initial phases", "later phases", "executable code is created late", "requirement reviews at the start" → **sequential model**.
+- Đề nói "each iteration", "working increment", "frequent delivery", "fast feedback", "extensive regression testing" → **iterative / incremental model**.
+- **Bẫy:** đề mẫu B câu 9: ý đúng là với sequential, dynamic testing thường dồn về cuối vòng đời; automation system test không thay được regression testing trong Agile; incremental không chia kiểu "static ở increment đầu, dynamic ở increment sau" vì mỗi increment có thể làm cả hai.
+- **Bẫy:** lựa chọn "với sequential, tester chưa có việc cho tới khi có code" sai; tester review requirement, làm test analysis và test design từ đầu.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 2.1.1, 2.2; đề mẫu B câu 9.
+
 ## Kiểm tra cuối buổi
 
 10 câu về các cặp khái niệm hay nhầm; bấm 15 phút, làm hết rồi mới mở đáp án.

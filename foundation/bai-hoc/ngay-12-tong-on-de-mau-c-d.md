@@ -111,6 +111,124 @@ Ngày thi ([chi tiết](../kinh-nghiem/truoc-ngay-thi.md#ngày-thi)):
 - [ ] Đọc lướt công thức three-point và bảng coverage item khoảng 10 phút.
 - [ ] Trong giờ làm theo [quy trình 3 lượt](../kinh-nghiem/meo-lam-bai.md#đánh-dấu-và-quay-lại); cuối giờ kiểm không còn câu trống, câu chọn hai đã đủ hai.
 
+## Giải thích chi tiết
+
+Bốn cặp xuyên chương: một nửa ở chương này, nửa kia ở chương khác, nên dễ trả lời theo phản xạ của một chương; lợi ích, risk của test automation và các loại test tool (chương 6) đã có ở [ngày 4](ngay-04-static-testing-va-cong-cu.md), nên chương 6 ở đây được nhìn từ phía DevOps. Câu đề mẫu chỉ diễn giải, ví dụ tự đặt.
+
+### Thách thức của DevOps và risk của test automation khác nhau thế nào (FL-2.1.4, FL-6.2.1)
+
+Theo syllabus CTFL v4.0.1 mục 2.1.4 và 6.2, cả hai đều là danh sách "điểm khó" quanh automation, nhưng trả lời hai câu hỏi khác nhau:
+- **Thách thức của DevOps** nói về cái khó khi tổ chức chuyển sang DevOps: phải dựng delivery pipeline, đưa vào và duy trì tool CI/CD, và test automation tốn thêm nguồn lực, khó dựng và duy trì.
+- **Risk của test automation** nói về điều có thể hỏng khi chọn, đưa vào và dùng một test tool cụ thể.
+
+| | **Thách thức của DevOps** | **Risk của test automation** |
+|---|---|---|
+| Ý chính | DevOps là cách tổ chức đưa development (gồm testing) và operations cùng làm vì mục tiêu chung; cần thay đổi văn hóa | Chỉ mua tool không bảo đảm thành công; tool nào cũng cần effort đưa vào, bảo trì, đào tạo |
+| Vấn đề nằm ở | Ba điểm: delivery pipeline phải được định nghĩa và dựng; tool CI/CD phải được đưa vào và bảo trì; test automation cần thêm nguồn lực, khó dựng và duy trì | Kỳ vọng phi thực tế; ước lượng sai thời gian, chi phí, effort; dùng tool khi test thủ công hợp hơn; dựa vào tool quá mức; phụ thuộc vendor; open-source bị bỏ rơi hoặc phải cập nhật liên tục; không tương thích nền tảng phát triển; tool không hợp quy định hay chuẩn safety |
+| Cách xử lý / dùng khi nào theo syllabus | Đổi lại DevOps có lợi ích cho test: phản hồi nhanh về chất lượng code và regression; CI thúc shift left; CI/CD giúp có test environment ổn định; thấy rõ hơn đặc tính non-functional; giảm test thủ công lặp lại; giảm risk regression nhờ nhiều automated regression test | Risk cần được phân tích và giảm thiểu; lợi ích đi kèm: bớt việc lặp lại, tránh lỗi người, đánh giá khách quan hơn, dễ lấy thông tin cho báo cáo, chạy nhanh hơn, tester có thời gian cho test sâu hơn |
+| Ngoại lệ / lưu ý syllabus nêu | Dù automation nhiều, vẫn cần test thủ công, nhất là từ góc nhìn người dùng | Dựa vào tool quá mức, bỏ tư duy phản biện của người, là risk |
+| Nguồn gốc / ví dụ syllabus dẫn | Kim 2016 | Vendor phá sản, ngừng tool, bán tool, hỗ trợ kém |
+
+Điểm giao (diễn giải): "test automation khó dựng và duy trì" nằm trong thách thức của DevOps; còn "ước lượng sai effort bảo trì script" là risk của automation; đề thường hỏi một trong hai danh sách, nên nhìn chủ ngữ của câu hỏi (DevOps hay tool).
+
+**Ví dụ để phân biệt:**
+- Công ty quyết định chuyển sang DevOps; ba tháng đầu đội phải tự dựng pipeline build, test, deploy và chọn, cấu hình tool CI → đó là **thách thức của DevOps**.
+- Đội mua một tool record / replay, kỳ vọng tự động hóa toàn bộ regression trong một tháng → đó là **risk của test automation** (kỳ vọng phi thực tế).
+- Thư viện open-source dùng cho UI test ngừng phát triển, không hỗ trợ trình duyệt mới → đó là **risk của test automation**.
+
+**Mẹo nhận ra trong đề thi:**
+- Câu hỏi về "DevOps", "delivery pipeline", "implementing DevOps", "CI/CD tools must be introduced" → **thách thức của DevOps**.
+- Câu hỏi về "a test tool", "vendor", "open-source", "expectations", "relying on the tool", "compatible with the platform" → **risk của test automation**.
+- **Bẫy:** đề mẫu D câu 11 hỏi thách thức khi triển khai DevOps; đáp án là dựng test automation trong delivery pipeline; "không bỏ sót đặc tính non-functional" và "quản lý test environment thay đổi liên tục" là chỗ DevOps giúp (thấy rõ non-functional hơn, môi trường ổn định hơn); "cần thêm tester thủ công" ngược với việc DevOps giảm test thủ công lặp lại.
+- **Bẫy:** đề mẫu B câu 12: CI không cho phép bỏ component testing, DevOps không đòi test tự động hoàn toàn; ý đúng là release thường xuyên cần nhiều automated regression test để giảm risk regression.
+- **Bẫy:** đề mẫu D câu 40: tool không tương thích nền tảng phát triển là risk của test automation, không phải thách thức riêng của DevOps.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 2.1.4, 6.2; đề mẫu B câu 12, D câu 11, D câu 40.
+
+### Test level và test type khác nhau thế nào (FL-2.2.1, FL-2.2.2)
+
+Theo syllabus CTFL v4.0.1 mục 2.2, hai khái niệm này trả lời hai câu hỏi khác nhau:
+- **Test level** nói về nhóm hoạt động test được tổ chức và quản lý cùng nhau, ứng với một giai đoạn phát triển, từ từng component tới cả hệ thống: test ở tầng nào.
+- **Test type** nói về nhóm hoạt động test gắn với một đặc tính chất lượng cụ thể: test khía cạnh nào.
+
+| | **Test level** | **Test type** |
+|---|---|---|
+| Ý chính | Mỗi test level là một instance của test process | Nhóm hoạt động liên quan tới đặc tính chất lượng |
+| Vấn đề nằm ở | Phân biệt các level bằng test object, test objective, test basis, defect và failure, approach và trách nhiệm | Functional (làm "cái gì"), non-functional (tốt "tới đâu"), black-box (theo đặc tả), white-box (theo cấu trúc: code, kiến trúc, work flow, data flow) |
+| Cách xử lý / dùng khi nào theo syllabus | Năm level: component, component integration, system, system integration, acceptance; ở mô hình sequential, exit criteria của level trước thường là một phần entry criteria của level sau | Cả bốn type áp dụng được ở mọi level, chỉ khác trọng tâm; nhiều technique khác nhau dùng được để tạo test condition và test case cho mọi type |
+| Ngoại lệ / lưu ý syllabus nêu | Các level có thể chồng lấn thời gian; ở một số mô hình iterative không nối exit / entry như trên | Confirmation testing và regression testing (2.2.3) không nằm trong bốn type; cần ở mọi level có sửa defect hay thay đổi |
+| Nguồn gốc / ví dụ syllabus dẫn | Testing quadrants nhóm test level cùng test type (5.1.7); tầng của test pyramid có thể đặt tên theo level (5.1.6) | Black-box testing (type, 2.2.2) và black-box test technique (4.1) cùng dựa trên đặc tả; tương tự white-box dựa trên cấu trúc |
+
+**Ví dụ để phân biệt:** app đặt phòng khách sạn.
+- Đo thời gian phản hồi của hàm tính giá phòng → type **non-functional** (performance efficiency) ở level **component**.
+- Đo thời gian phản hồi của cả luồng đặt phòng → cùng type **non-functional** ở level **system**.
+- Kiểm luồng đặt phòng gửi đúng dữ liệu sang cổng thanh toán bên ngoài → level **system integration**, type **functional**.
+- Chạy lại test sau khi sửa lỗi tính thuế rồi chạy bộ regression → **confirmation** và **regression testing**, không phải level hay type mới.
+
+**Mẹo nhận ra trong đề thi:**
+- Câu trả lời cho "ở tầng nào, giai đoạn nào, ai thường làm": component, integration, system, acceptance → **test level**.
+- Câu trả lời cho "khía cạnh nào, đặc tính chất lượng nào": functional, performance, security, usability, maintainability, theo đặc tả, theo cấu trúc → **test type**.
+- **Bẫy:** "performance testing là một test level sau system testing" sai; performance là non-functional type, làm được từ component level (đó còn là một thực hành shift left, 2.1.5).
+- **Bẫy:** "component testing là test type tập trung vào cấu trúc code" sai; component testing là level, white-box mới là type.
+- **Bẫy:** đề mẫu B câu 13: security testing do đội độc lập làm là một non-functional type đặt ở level system testing; type không tự quyết định level, phải nhìn test object và phạm vi.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 2.1.5, 2.2, 2.2.1, 2.2.2, 2.2.3, 4.1, 5.1.6, 5.1.7; đề mẫu B câu 13.
+
+### Acceptance criteria và exit criteria (Definition of Done) khác nhau thế nào (FL-4.5.2, FL-5.1.3)
+
+Theo syllabus CTFL v4.0.1 mục 4.5.2 và 5.1.3, hai khái niệm đều là "điều kiện để coi là xong", nhưng trả lời hai câu hỏi khác nhau:
+- **Acceptance criteria** nói về điều kiện để một user story được stakeholder chấp nhận: sản phẩm phải làm gì.
+- **Exit criteria** nói về điều phải đạt để tuyên bố một hoạt động (ví dụ một test level) đã xong; trong Agile gọi là Definition of Done.
+
+| | **Acceptance criteria** | **Exit criteria / Definition of Done** |
+|---|---|---|
+| Ý chính | Điều kiện riêng của từng user story, nội dung nghiệp vụ | Điều kiện để tuyên bố một hoạt động hoàn tất; trong Agile là thước đo khách quan cho một item phát hành được |
+| Vấn đề nằm ở | Hành vi cần có: phạm vi story, kịch bản positive và negative | Độ kỹ của test (coverage đạt được, số defect chưa xử lý, defect density, số test fail) và tiêu chí có / không (đã chạy hết test theo plan, đã static test, đã báo mọi defect, regression đã automate) |
+| Cách xử lý / dùng khi nào theo syllabus | Thường ra đời ở bước Conversation (4.5.1); viết dạng scenario-oriented hoặc rule-oriented; là test condition và cơ sở cho acceptance testing của story, ATDD (4.5.3) | Định nghĩa cho từng test level, khác nhau theo test objective; test monitoring đo xem đã đạt chưa (5.3); test completion report đánh giá theo exit criteria (5.3.2) |
+| Ngoại lệ / lưu ý syllabus nêu | Review user story giúp bảo đảm story có acceptance criteria test được (3.1) | Hết thời gian hoặc ngân sách cũng có thể là exit criteria hợp lệ nếu stakeholder đã xem và chấp nhận risk |
+| Nguồn gốc / ví dụ syllabus dẫn | Given/When/Then của BDD (2.1.3); bullet point verification list | Entry criteria tương ứng cho user story gọi là Definition of Ready |
+
+**Ví dụ để phân biệt:**
+- "Khách chỉ đổi được vé trước giờ khởi hành ít nhất 2 tiếng" → đó là **acceptance criteria** của story đổi vé.
+- "Mọi acceptance criteria của các story trong sprint đã có test pass, không còn defect critical mở, regression đã chạy trong pipeline" → đó là **Definition of Done** (exit criteria).
+- "Story đã có acceptance criteria test được và đã được ước lượng" → đó là **Definition of Ready** (entry criteria, ví dụ tự đặt).
+
+**Mẹo nhận ra trong đề thi:**
+- Gắn với một user story, nói về hành vi sản phẩm → **acceptance criteria**.
+- Nói về coverage, số defect, test đã chạy, "done", "completed", "declare an activity finished" → **exit criteria**.
+- **Bẫy:** đề mẫu B câu 29: acceptance criteria định phạm vi của story; test case "đăng ký khách hàng mới" không liên quan story "xem lại các đơn hàng cũ", dù đúng với hệ thống.
+- **Bẫy:** mục tiêu coverage (ví dụ "đạt 80 % statement coverage") là exit criteria, không phải acceptance criteria của một user story; giải thích đề mẫu B câu 27 cũng xếp mức coverage vào nhóm exit criteria.
+- **Bẫy:** coi Definition of Done là "acceptance criteria của story" là lẫn hai cấp: DoD là thước đo chung cho item phát hành được, acceptance criteria là điều kiện riêng từng story (diễn giải).
+- Cặp entry / exit criteria và các câu đề mẫu về chúng đã có ở [ngày 8](ngay-08-lap-ke-hoach-uoc-luong-uu-tien.md).
+
+Nguồn: Syllabus CTFL v4.0.1, mục 3.1, 4.5.1, 4.5.2, 5.1.3; đề mẫu B câu 27, B câu 29.
+
+### Test monitoring và risk monitoring khác nhau thế nào (FL-1.4.1, FL-5.2.4)
+
+Theo syllabus CTFL v4.0.1 mục 1.4.1, 5.2.4 và 5.3, hai khái niệm cùng chữ "monitoring" nhưng trả lời hai câu hỏi khác nhau:
+- **Test monitoring** nói về việc thu thập thông tin về hoạt động test, so tiến độ thực tế với plan, đo xem exit criteria đã đạt chưa.
+- **Risk monitoring** nói về việc kiểm các hành động mitigation có hiệu quả không, lấy thêm thông tin để risk assessment tốt hơn, phát hiện risk mới.
+
+| | **Test monitoring** | **Risk monitoring** |
+|---|---|---|
+| Ý chính | Theo dõi việc test so với plan | Theo dõi product risk sau khi đã có biện pháp |
+| Vấn đề nằm ở | Tiến độ test; exit criteria như mục tiêu coverage của product risk, requirement, acceptance criteria | Hiệu quả của mitigation; risk mới xuất hiện |
+| Cách xử lý / dùng khi nào theo syllabus | Đi cặp với test control (1.4.1); thu metrics hỗ trợ test control và test completion (5.3.1); thông tin được test control dùng để ra control directive (5.3) | Thuộc product risk control, cùng với risk mitigation (5.2.4); risk control và risk analysis là hai hoạt động chính của risk management (5.2) |
+| Ngoại lệ / lưu ý syllabus nêu | Monitoring chỉ thu thập và so sánh; hành động khắc phục (ưu tiên lại test, đổi lịch, thêm người, đánh giá lại entry / exit criteria) là test control | Risk metric (residual risk level) nằm trong các metric test monitoring thu (5.3.1); risk mới và risk thay đổi được ghi trong test progress report (5.3.2) |
+| Nguồn gốc / ví dụ syllabus dẫn | Dashboard, burn-down chart là cách truyền đạt tình trạng test (5.3.3) | ISO 31000 cho risk management nói chung (5.2) |
+
+**Ví dụ để phân biệt:**
+- Cuối ngày, test lead thấy mới chạy 60 % số test dự kiến, coverage cho risk "thanh toán" mới 40 % → đó là **test monitoring**; quyết định chuyển hai tester sang module thanh toán → đó là test control.
+- Sau hai sprint test kỹ module thanh toán, team đánh giá lại: defect giảm, risk level hạ từ cao xuống trung bình, đồng thời nhận ra risk mới ở khâu đối soát cuối ngày → đó là **risk monitoring**.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "progress against the plan", "exit criteria", "metrics", "dashboard" → **test monitoring**.
+- Đề nói "mitigation actions are effective", "emerging risks", "improve risk assessment" → **risk monitoring**.
+- **Bẫy:** đề mẫu C câu 35: "risk monitoring liên tục giúp sớm phát hiện risk mới" đúng nội dung nhưng thuộc risk control, không phải ví dụ product risk analysis ảnh hưởng độ kỹ và scope; đáp án là risk level đã đánh giá giúp chọn mức kỹ của test.
+- **Bẫy:** lựa chọn gán hành động khắc phục cho test monitoring là sai; hành động là test control.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 1.4.1, 5.2, 5.2.4, 5.3, 5.3.1; đề mẫu C câu 35.
+
 ## Kiểm tra cuối buổi
 
 10 câu tổng hợp sáu chương; bấm 15 phút, làm hết rồi mới mở đáp án.
