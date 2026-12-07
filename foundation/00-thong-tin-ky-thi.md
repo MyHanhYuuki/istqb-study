@@ -42,7 +42,8 @@ Thời lượng học lấy từ syllabus v4.0.1, mục 0.11 "How this Syllabus 
 - Trang chính thức CTFL v4.0 (cấu trúc đề, syllabus, đề mẫu): https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
 - Syllabus CTFL v4.0.1 (PDF): https://istqb.org/?sdm_process_download=1&download_id=3345
 - Exam Structure & Rules Tables v1.21 (PDF): https://istqb.org/wp-content/uploads/2026/11/ISTQB_Exam-Structure-Tables_v1.21.pdf
-- Đề mẫu A–D (câu hỏi / đáp án): tải từ trang CTFL v4.0 ở trên, mục Downloads
+- Đề mẫu A–D (câu hỏi / đáp án): tải từ trang CTFL v4.0 ở trên, mục Downloads; link từng đề trong [de-thi-thu/README.md](de-thi-thu/README.md)
+- Bản lưu riêng tư (chỉ chủ repo mở được): [syllabus v4.0.1](https://github.com/MyHanhYuuki/istqb-tai-lieu-goc/blob/main/ctfl-v4/CTFL-v4.0.1-syllabus.pdf) · [4 đề mẫu A–D](https://github.com/MyHanhYuuki/istqb-tai-lieu-goc)
 - Bảng thuật ngữ ISTQB: https://glossary.istqb.org/
 
 ## Ghi chú

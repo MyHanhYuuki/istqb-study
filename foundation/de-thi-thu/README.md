@@ -22,10 +22,12 @@ Danh sách 14 đề thi thử (10 đề tự soạn trong repo và 4 đề mẫu
 | 08 | Tự soạn | Khó hơn một chút | 5, 15 | [de-08.md](de-08.md) | [de-08-dap-an.md](de-08-dap-an.md) |
 | 09 | Tự soạn | Tương đương đề mẫu | 13, 40 | [de-09.md](de-09.md) | [de-09-dap-an.md](de-09-dap-an.md) |
 | 10 | Tự soạn | Khó nhất: tổng hợp bẫy của đề mẫu chính thức | 6, 11, 36 | [de-10.md](de-10.md) | [de-10-dap-an.md](de-10-dap-an.md) |
-| A | ISTQB | Đề mẫu chính thức | theo đề | tải từ istqb.org | tải từ istqb.org |
-| B | ISTQB | Đề mẫu chính thức | theo đề | tải từ istqb.org | tải từ istqb.org |
-| C | ISTQB | Đề mẫu chính thức | theo đề | tải từ istqb.org | tải từ istqb.org |
-| D | ISTQB | Đề mẫu chính thức | theo đề | tải từ istqb.org | tải từ istqb.org |
+| A | ISTQB | Đề mẫu chính thức | theo đề | [bản lưu](https://github.com/MyHanhYuuki/istqb-tai-lieu-goc/blob/main/ctfl-v4/CTFL-v4.0-de-mau-A-cau-hoi.pdf) · [istqb.org](https://istqb.org/?sdm_process_download=1&download_id=3352) | [bản lưu](https://github.com/MyHanhYuuki/istqb-tai-lieu-goc/blob/main/ctfl-v4/CTFL-v4.0-de-mau-A-dap-an.pdf) · [istqb.org](https://istqb.org/?sdm_process_download=1&download_id=3357) |
+| B | ISTQB | Đề mẫu chính thức | theo đề | [bản lưu](https://github.com/MyHanhYuuki/istqb-tai-lieu-goc/blob/main/ctfl-v4/CTFL-v4.0-de-mau-B-cau-hoi.pdf) · [istqb.org](https://istqb.org/?sdm_process_download=1&download_id=3359) | [bản lưu](https://github.com/MyHanhYuuki/istqb-tai-lieu-goc/blob/main/ctfl-v4/CTFL-v4.0-de-mau-B-dap-an.pdf) · [istqb.org](https://istqb.org/?sdm_process_download=1&download_id=3365) |
+| C | ISTQB | Đề mẫu chính thức | theo đề | [bản lưu](https://github.com/MyHanhYuuki/istqb-tai-lieu-goc/blob/main/ctfl-v4/CTFL-v4.0-de-mau-C-cau-hoi.pdf) · [istqb.org](https://istqb.org/?sdm_process_download=1&download_id=3369) | [bản lưu](https://github.com/MyHanhYuuki/istqb-tai-lieu-goc/blob/main/ctfl-v4/CTFL-v4.0-de-mau-C-dap-an.pdf) · [istqb.org](https://istqb.org/?sdm_process_download=1&download_id=3372) |
+| D | ISTQB | Đề mẫu chính thức | theo đề | [bản lưu](https://github.com/MyHanhYuuki/istqb-tai-lieu-goc/blob/main/ctfl-v4/CTFL-v4.0-de-mau-D-cau-hoi.pdf) · [istqb.org](https://istqb.org/?sdm_process_download=1&download_id=3376) | [bản lưu](https://github.com/MyHanhYuuki/istqb-tai-lieu-goc/blob/main/ctfl-v4/CTFL-v4.0-de-mau-D-dap-an.pdf) · [istqb.org](https://istqb.org/?sdm_process_download=1&download_id=3380) |
+
+"Bản lưu" là repo riêng tư [istqb-tai-lieu-goc](https://github.com/MyHanhYuuki/istqb-tai-lieu-goc) (chỉ chủ repo mở được, vì bản quyền ISTQB không cho đăng công khai); "istqb.org" là link tải chính thức.
 
 Cấu trúc chung của mọi đề:
 

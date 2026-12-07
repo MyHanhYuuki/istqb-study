@@ -1,6 +1,6 @@
 # Kế hoạch ôn thi CTFL v4.0 trong 12 ngày
 
-Lịch ôn 12 ngày, mỗi ngày khoảng 90–120 phút, ưu tiên theo số câu trong đề chính thức.
+Lịch ôn 12 ngày, mỗi ngày học khoảng 90–120 phút (ngày 10–12 khoảng 140–155 phút vì có đề mẫu 60 phút, chia được hai phiên), ưu tiên theo số câu trong đề chính thức.
 
 - **Mục tiêu**: ≥ 32/40 ở 2 đề mẫu chính thức liên tiếp, rồi mới đăng ký thi (mốc đỗ 26/40)
 - **Căn cứ**: số câu theo chương và K-level trong [thông tin kỳ thi](00-thong-tin-ky-thi.md)
