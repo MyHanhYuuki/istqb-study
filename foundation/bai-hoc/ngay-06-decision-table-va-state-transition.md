@@ -58,6 +58,173 @@ flowchart LR
 
 - Mũi tên đọc là "yếu hơn": đạt 100 % tiêu chí bên phải thì đạt 100 % tiêu chí bên trái.
 
+## Giải thích chi tiết
+
+Mỗi chủ đề dưới đây là một cặp khái niệm hay ra đề của buổi hôm nay, đọc sau bảng "Điểm phải nhớ" và trước phần làm mẫu.
+
+### Decision table testing và state transition testing khác nhau thế nào (FL-4.2.3, FL-4.2.4)
+
+Theo syllabus CTFL v4.0.1 mục 4.2.3 và 4.2.4, hai kỹ thuật mô hình hóa hai kiểu requirement khác nhau:
+- **Decision table testing** nói về **tổ hợp điều kiện** dẫn tới các kết quả khác nhau.
+- **State transition testing** nói về hành vi phụ thuộc **trạng thái hiện tại** và **event** xảy ra.
+
+| | **Decision table testing** | **State transition testing** |
+|---|---|---|
+| Ý chính | Kiểm phần cài đặt của requirement chỉ ra tổ hợp điều kiện nào cho kết quả nào | Mô hình hành vi hệ thống bằng các trạng thái và transition hợp lệ; transition do event kích hoạt, có thể kèm guard condition |
+| Vấn đề nằm ở | Logic phức tạp như business rule; tổ hợp bị bỏ sót, gap, contradiction trong requirement | Cùng một event cho kết quả khác nhau tùy trạng thái đang ở (diễn giải) |
+| Cách xử lý / dùng khi nào theo syllabus | Mỗi cột (rule) khả thi là một coverage item; một test case là một tổ hợp điều kiện | Test case thường là một **chuỗi event**, một test thường phủ nhiều transition; ba tiêu chí: all states, valid transitions, all transitions |
+| Ngoại lệ / lưu ý syllabus nêu | Số rule tăng theo hàm mũ khi nhiều điều kiện; giảm bằng bảng thu gọn hoặc cách tiếp cận dựa trên rủi ro | Có nhiều tiêu chí coverage, syllabus chỉ xét ba; all transitions nên là yêu cầu tối thiểu cho phần mềm mission-critical và safety-critical |
+| Nguồn gốc / ví dụ syllabus dẫn | Ký hiệu T, F, "–", N/A cho điều kiện; X và ô trống cho hành động | Nhãn transition `event [guard condition] / action` |
+
+**Ví dụ để phân biệt:**
+- Phí bảo hiểm xe phụ thuộc ba điều kiện: tài xế dưới 25 tuổi, có tai nạn trong 3 năm, xe trên 10 năm → đó là **decision table testing**.
+- Máy bán vé tự động: đang chờ tiền, đủ tiền, đang in vé; nút "Hủy" có tác dụng lúc chờ tiền nhưng bị bỏ qua lúc đang in → đó là **state transition testing**.
+- Cách nhớ (diễn giải): decision table hỏi "**những điều kiện nào** cùng đúng?"; state transition hỏi "**đang ở đâu** và **chuyện gì vừa xảy ra**?".
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "conditions", "actions", "rules", "combinations", bảng T / F → **decision table**.
+- Đề nói "state", "event", "guard", "transition", "sequence of events", "starts in state …" → **state transition**.
+- **Bẫy:** ở cả 4 đề mẫu, câu 22 là decision table và câu 23 là state transition; đề mẫu D câu 23 cho một **bảng** nhưng hàng là state, cột là event, nên đó là state table, không phải decision table.
+- **Bẫy:** đề mẫu B câu 23 có biến đếm N với guard condition ngay trên nhãn transition; guard là một phần của transition, không biến bài thành decision table.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 4.2.3, 4.2.4; đề mẫu B câu 23, D câu 23.
+
+### Limited-entry và extended-entry decision table khác nhau thế nào (FL-4.2.3)
+
+Theo syllabus CTFL v4.0.1 mục 4.2.3, hai dạng bảng khác nhau ở kiểu giá trị trong ô:
+- **Limited-entry** nói về bảng mà mọi giá trị điều kiện và hành động là **Boolean** (T / F).
+- **Extended-entry** nói về bảng mà một số hoặc mọi điều kiện, hành động nhận **nhiều giá trị**.
+
+| | **Limited-entry** | **Extended-entry** |
+|---|---|---|
+| Ý chính | Mọi giá trị là T hoặc F, trừ ô không ảnh hưởng ("–") và ô không khả thi (N/A) | Điều kiện, hành động có thể là khoảng số, equivalence partition, giá trị rời rạc |
+| Vấn đề nằm ở (số cột bảng đầy đủ) | n điều kiện cho 2ⁿ cột (diễn giải từ "mọi tổ hợp") | Tích số giá trị của từng điều kiện (diễn giải) |
+| Cách xử lý / dùng khi nào theo syllabus | Điều kiện dạng có / không (diễn giải) | Điều kiện dạng khoảng số, equivalence partition, giá trị rời rạc |
+| Ngoại lệ / lưu ý syllabus nêu | Coverage của hai dạng tính giống nhau: cột khả thi đã chạy / tổng cột khả thi | Như cột bên trái; trước khi đếm phải xếp giá trị test vào đúng khoảng (diễn giải) |
+| Nguồn gốc / ví dụ syllabus dẫn | syllabus không nêu ví dụ cụ thể | syllabus không nêu ví dụ cụ thể |
+
+**Ví dụ để phân biệt:**
+- Điều kiện "Là thành viên?" (T / F) và "Đơn từ 500 nghìn?" (T / F) → bảng **limited-entry**, đầy đủ 4 cột.
+- Điều kiện "Hạng thành viên" (Thường, Bạc, Vàng) và "Giá trị đơn" (dưới 500 nghìn, từ 500 nghìn) → bảng **extended-entry**, đầy đủ 3 × 2 = 6 cột.
+- Khách hạng Bạc, đơn đúng 500 nghìn rơi vào cột (Bạc, từ 500 nghìn); giá trị đúng biên quyết định test phủ cột nào.
+
+**Mẹo nhận ra trong đề thi:**
+- Bảng toàn T / F → **limited-entry**.
+- Ô điều kiện ghi khoảng ("0-18", "> 65") hoặc tên nhóm → **extended-entry**.
+- **Bẫy:** đề mẫu D câu 22 có tuổi 0–18, 19–65, > 65 và kinh nghiệm 0–4, > 4; người 65 tuổi thuộc 19–65, người 66 tuổi thuộc > 65; xếp từng test có sẵn vào đúng cột rồi mới biết test nào phủ cột mới.
+- **Bẫy (kinh nghiệm):** không dùng công thức 2ⁿ cho bảng extended-entry.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 4.2.3; đề mẫu D câu 22.
+
+### Ký hiệu "–" và N/A khác nhau thế nào (FL-4.2.3)
+
+Theo syllabus CTFL v4.0.1 mục 4.2.3, hai ký hiệu đều làm một điều kiện "không có T / F" nhưng vì hai lý do khác nhau:
+- **"–"** nói về điều kiện **không ảnh hưởng** kết quả (irrelevant).
+- **N/A** nói về điều kiện **không khả thi** cho rule đó (infeasible).
+
+| | **"–" (irrelevant)** | **N/A (infeasible)** |
+|---|---|---|
+| Ý chính | Điều kiện đúng hay sai đều dẫn tới cùng hành động | Tổ hợp chứa giá trị này không thể xảy ra |
+| Vấn đề nằm ở | Các cột chỉ khác nhau ở điều kiện không ảnh hưởng thì gộp được | Cột mô tả tình huống không có thật |
+| Cách xử lý / dùng khi nào theo syllabus | **Minimize**: gộp các cột thành một cột, điều kiện đó ghi "–" | **Simplify**: xóa cột chứa tổ hợp không khả thi |
+| Ngoại lệ / lưu ý syllabus nêu | Thuật toán thu gọn bảng nằm ngoài phạm vi syllabus; cột đã gộp vẫn là một coverage item (diễn giải) | Cột không khả thi không phải coverage item; coverage = cột đã chạy / tổng cột **khả thi** |
+| Nguồn gốc / ví dụ syllabus dẫn | syllabus không nêu ví dụ cụ thể | syllabus không nêu ví dụ cụ thể |
+
+**Ví dụ để phân biệt:**
+- Điều kiện "Tài khoản bị khóa?" và "Mật khẩu đúng?": tài khoản bị khóa thì luôn từ chối dù mật khẩu đúng hay sai, nên hai cột gộp thành (T, –) → đó là **"–"**.
+- Điều kiện "Tuổi dưới 18?" và "Tuổi trên 65?": tổ hợp (T, T) không thể xảy ra → đó là **N/A**, cột bị xóa.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "irrelevant", "does not affect the outcome", "merged", "minimized" → **"–"**.
+- Đề nói "infeasible", "impossible situation", "cannot occur", "feasible columns" → **N/A**, cột bị loại khỏi mẫu số.
+- **Bẫy:** đề mẫu A câu 22 hỏi rule nào mô tả tình huống không thể xảy ra; cột đáp án có hành động trái mô tả tính năng (người không phải thành viên vẫn được tặng áo), nên phải đối chiếu mô tả chứ không chỉ nhìn tổ hợp T / F.
+- **Bẫy:** câu 5 cuối bài cho bảng đầy đủ 4 điều kiện (16 cột) có 4 cột không khả thi; mẫu số là 12, và số test đã chạy không thay cho số cột đã phủ.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 4.2.3; đề mẫu A câu 22.
+
+### Omission và contradiction khác nhau thế nào (FL-4.2.3)
+
+Theo syllabus CTFL v4.0.1 mục 4.2.3, decision table giúp tìm **gap** hoặc **contradiction** trong requirement; hai lỗi này ngược nhau:
+- **Omission (gap)** nói về tổ hợp điều kiện **không khớp rule nào**: requirement không nói phải làm gì.
+- **Contradiction** nói về tổ hợp **khớp nhiều rule có hành động khác nhau**: requirement nói hai điều trái ngược.
+
+| | **Omission (gap)** | **Contradiction** |
+|---|---|---|
+| Ý chính | Có tổ hợp không được rule nào xử lý | Có tổ hợp bị hai rule trở lên xử lý theo hai cách khác nhau |
+| Vấn đề nằm ở | Requirement thiếu | Requirement mâu thuẫn |
+| Cách xử lý / dùng khi nào theo syllabus | Bảng đầy đủ liệt kê mọi tổ hợp nên lộ ra tổ hợp chưa có rule | Như bên trái: đặt các rule cạnh nhau thì lộ ra chỗ trùng mà khác hành động |
+| Ngoại lệ / lưu ý syllabus nêu | Syllabus chỉ nêu "gaps or contradictions", định nghĩa chi tiết ở hai cột này là diễn giải | Tổ hợp khớp nhiều rule **cùng** hành động thì chỉ là trùng lặp, chưa phải mâu thuẫn (diễn giải) |
+| Nguồn gốc / ví dụ syllabus dẫn | syllabus không nêu ví dụ cụ thể | syllabus không nêu ví dụ cụ thể |
+
+**Ví dụ để phân biệt (rule tự đặt cho phí ship):**
+- R1: khách VIP = T, đơn từ 1 triệu = "–" → miễn phí ship.
+- R2: khách VIP = "–", đơn từ 1 triệu = T → phí ship 15 nghìn.
+- Tổ hợp (VIP = T, đơn từ 1 triệu = T) khớp cả R1 lẫn R2 với hai mức phí khác nhau → đó là **contradiction**.
+- Tổ hợp (VIP = F, đơn từ 1 triệu = F) không khớp rule nào → đó là **omission**.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề hỏi "contradictory rules", "inconsistent" → tìm test data khớp **từ hai rule trở lên** có hành động khác nhau.
+- Đề hỏi "missing rule", "not covered by any rule", "incomplete" → tìm tổ hợp **không khớp** rule nào.
+- **Bẫy:** đề mẫu C câu 22 có phương án là tổ hợp không khớp rule nào; đó là thiếu rule, không chứng minh mâu thuẫn; đáp án là tổ hợp rơi đồng thời vào hai rule có hành động khác nhau.
+- **Bẫy (kinh nghiệm):** dấu "–" làm một rule khớp nhiều tổ hợp; muốn tìm mâu thuẫn, mở "–" thành cả T lẫn F rồi so từng cặp rule.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 4.2.3; đề mẫu C câu 22.
+
+### State diagram và state table khác nhau thế nào (FL-4.2.4)
+
+Theo syllabus CTFL v4.0.1 mục 4.2.4, hai mô hình **tương đương** nhưng cho thấy những thứ khác nhau:
+- **State diagram** nói về các trạng thái và **transition hợp lệ**, vẽ bằng mũi tên.
+- **State table** nói về mọi cặp (trạng thái, event) dưới dạng bảng, kể cả **invalid transition** (ô trống).
+
+| | **State diagram** | **State table** |
+|---|---|---|
+| Ý chính | Sơ đồ trạng thái và transition hợp lệ | Hàng là state, cột là event (kèm guard nếu có), ô chứa state đích và action nếu có |
+| Vấn đề nằm ở (thấy được gì) | Chỉ thấy transition hợp lệ | Thấy rõ invalid transition: ô trống |
+| Cách xử lý / dùng khi nào theo syllabus | Đọc chuỗi event, đếm state và valid transition | Cần cho all transitions coverage: mẫu số là mọi ô, hợp lệ lẫn không hợp lệ |
+| Ngoại lệ / lưu ý syllabus nêu | Guard condition và action có thể bỏ khi không có hoặc không liên quan | Hai mô hình tương đương; khác biệt là state table hiển thị invalid transition |
+| Nguồn gốc / ví dụ syllabus dẫn | Nhãn `event [guard condition] / action` | syllabus không nêu ví dụ cụ thể |
+
+**Ví dụ để phân biệt (đèn bàn, tự đặt):**
+- Sơ đồ: Tắt –bấm→ Yếu, Yếu –bấm→ Mạnh, Mạnh –bấm→ Tắt, Yếu –giữ→ Tắt, Mạnh –giữ→ Tắt; đếm được 5 mũi tên → **state diagram** cho 5 valid transition.
+- Bảng 3 state × 2 event = 6 ô, trong đó ô (Tắt, giữ) trống → **state table** cho thêm 1 invalid transition.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề vẽ sơ đồ và hỏi valid transitions → **đếm mũi tên**.
+- Đề hỏi all transitions → tự dựng **state table**: số ô = số state × số cột event (diễn giải), trừ đi ô hợp lệ là ra số invalid transition.
+- **Bẫy:** đề mẫu D câu 23 cho state table 4 state × 5 event nhưng hỏi valid transitions coverage; chỉ đếm ô có state đích, ô trống không thuộc mẫu số.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 4.2.4; đề mẫu D câu 23.
+
+### All states, valid transitions và all transitions khác nhau thế nào (FL-4.2.4)
+
+Theo syllabus CTFL v4.0.1 mục 4.2.4, ba tiêu chí khác nhau ở coverage item:
+- **All states** nói về **trạng thái**.
+- **Valid transitions** (0-switch) nói về **từng transition hợp lệ**.
+- **All transitions** nói về **mọi transition trong state table**, hợp lệ lẫn không hợp lệ.
+
+| | **All states** | **Valid transitions (0-switch)** | **All transitions** |
+|---|---|---|---|
+| Ý chính | Mọi state được đi qua | Mọi valid transition được chạy | Mọi valid transition được chạy và mọi invalid transition được **thử** |
+| Vấn đề nằm ở (mẫu số) | Tổng số state | Tổng số valid transition | Tổng valid và invalid transition |
+| Cách xử lý / dùng khi nào theo syllabus | Yếu nhất: thường đạt được mà không cần chạy hết transition | Phổ biến nhất | Nên là yêu cầu tối thiểu cho phần mềm mission-critical và safety-critical |
+| Ngoại lệ / lưu ý syllabus nêu | Đạt 100 % valid transitions thì đạt 100 % all states | Đạt 100 % all transitions thì đạt 100 % valid transitions và all states | Mỗi test case chỉ thử **một** invalid transition để tránh defect masking (một defect che mất defect khác) |
+| Nguồn gốc / ví dụ syllabus dẫn | syllabus không nêu ví dụ cụ thể | Tên khác: 0-switch coverage | syllabus không nêu ví dụ cụ thể |
+
+**Ví dụ để phân biệt (đèn bàn ở chủ đề trên, mọi test bắt đầu ở Tắt):**
+- Test "bấm, bấm, bấm" đi Tắt → Yếu → Mạnh → Tắt: 3/3 state → 100 % **all states**, nhưng chỉ 3/5 = 60 % **valid transitions**.
+- Test "bấm, giữ, bấm, bấm, giữ, bấm, bấm, bấm" chạy đủ 5 transition hợp lệ → 100 % **valid transitions** chỉ với một test, vì sơ đồ không có trạng thái kết thúc.
+- Thêm test riêng thử "giữ" ở trạng thái Tắt → 6/6 ô = 100 % **all transitions**.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "every state visited" → **all states**.
+- Đề nói "every valid transition", "0-switch" → **valid transitions**.
+- Đề nói "invalid transitions attempted", "all cells of the state table", "safety-critical" → **all transitions**.
+- **Bẫy:** đề mẫu B câu 23 có chuỗi gọi "Add" khi hệ thống đã ở FULL, nơi không có valid transition nào cho event đó; theo giải thích đề, từ chỗ đó chuỗi không khả thi, các transition phía sau không được tính.
+- **Bẫy:** đề mẫu A câu 23 và C câu 23 hỏi số test tối thiểu cho valid transitions; tìm nhóm transition không thể nằm chung một test (vd hai nhánh rẽ từ cùng một state mà không quay lại được, hay hai transition cùng đi vào trạng thái kết thúc), nhóm đó cho số test tối thiểu, rồi kiểm các transition còn lại ghép được vào các test ấy; không đếm state.
+- **Bẫy:** đáp án gom hai invalid transition vào một test có thể vẫn "phủ" về mặt con số nhưng trái khuyến nghị tránh defect masking.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 4.2.4; đề mẫu A câu 23, B câu 23, C câu 23.
+
 ## Làm mẫu
 
 Hai bài với đặc tả tự đặt, khác ví dụ trong file lý thuyết.

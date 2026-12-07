@@ -59,6 +59,190 @@ flowchart TD
     Q -->|"Nhiều người ước lượng riêng rồi thảo luận"| D["Wideband Delphi / Planning Poker: không có công thức"]
 ```
 
+## Giải thích chi tiết
+
+Mỗi chủ đề dưới đây là một khái niệm hoặc một cặp khái niệm hay ra đề của buổi hôm nay, đọc sau bảng "Điểm phải nhớ" và trước phần làm mẫu.
+
+### Nội dung test plan hiểu thế nào (FL-5.1.1)
+
+Theo syllabus CTFL v4.0.1 mục 5.1.1, test plan mô tả test objective, nguồn lực và quy trình của một test project; dạng câu hỏi thường gặp là xếp một câu trích vào đúng phần của plan.
+
+| Khía cạnh | Giải thích |
+|---|---|
+| Mục đích | Ghi phương tiện và lịch để đạt test objective; giúp hoạt động test đáp ứng tiêu chí đã đặt; là phương tiện giao tiếp với team và stakeholder; chứng minh test tuân theo test policy, test strategy hoặc giải thích vì sao lệch |
+| Giá trị của việc lập plan | Buộc tester nghĩ trước thách thức về risk, lịch, con người, tool, chi phí, effort |
+| Context of testing | Test scope, test objective, test basis |
+| Assumptions and constraints | Giả định và ràng buộc của test project |
+| Stakeholders | Vai trò, trách nhiệm, mức liên quan tới testing, nhu cầu tuyển và đào tạo |
+| Communication | Hình thức, tần suất giao tiếp, mẫu tài liệu |
+| Risk register | Product risk, project risk |
+| Test approach | Test level, test type, test technique, test deliverable, entry / exit criteria, independence of testing, metrics, yêu cầu test data, yêu cầu môi trường, chỗ lệch khỏi test policy và test strategy |
+| Budget and schedule | Ngân sách và lịch |
+| Chi tiết hơn | ISO/IEC/IEEE 29119-3 |
+
+**Ví dụ từng bước (câu trích tự đặt, test plan system testing của app đặt lịch khám):**
+- "Không test module thanh toán ở đợt này" → **context** (test scope).
+- "Hai tester mới cần học quy trình khám trước tuần 2" → **stakeholders** (nhu cầu đào tạo).
+- "Báo cáo tiến độ gửi thứ Sáu hằng tuần theo mẫu chung" → **communication** (tần suất, mẫu tài liệu).
+- "Dùng BVA cho ô tuổi bệnh nhân; system test kết thúc khi mọi test ưu tiên cao đã chạy" → **test approach** (technique, exit criteria).
+- "Bỏ system integration testing dù strategy yêu cầu, vì đợt này không có hệ thống ngoài" → **test approach** (deviation), đồng thời đúng mục đích "giải thích vì sao lệch".
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "scope", "objectives", "test basis" → **context**.
+- Đề nói "roles", "responsibilities", "training needs" → **stakeholders**.
+- Đề nói "frequency", "templates", "forms of communication" → **communication**.
+- Đề nói "test levels", "techniques", "entry / exit criteria", "environment requirements" → **test approach**.
+- **Bẫy:** đề mẫu C câu 30 hỏi điều KHÔNG phải mục đích test plan; định nghĩa test data và expected result cho từng component test là việc của test design / implementation (diễn giải); đặt exit criteria, định dạng báo cáo tiến độ, giải thích việc lệch strategy đều thuộc plan.
+- **Bẫy:** entry / exit criteria không phải một phần riêng của plan mà nằm **trong** test approach theo danh sách ở 5.1.1.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 5.1.1; đề mẫu C câu 30.
+
+### Release planning và iteration planning khác nhau thế nào (FL-5.1.2)
+
+Theo syllabus CTFL v4.0.1 mục 5.1.2, SDLC lặp thường có hai kiểu planning, khác nhau ở tầm nhìn:
+- **Release planning** nói về việc nhìn tới **release** của sản phẩm.
+- **Iteration planning** nói về việc nhìn tới **cuối một iteration**.
+
+| | **Release planning** | **Iteration planning** |
+|---|---|---|
+| Ý chính | Nhìn tới release; định nghĩa và định nghĩa lại product backlog | Nhìn tới cuối một iteration; làm việc với iteration backlog |
+| Vấn đề nằm ở | Có thể tách story lớn thành nhiều story nhỏ | Story của iteration được phân tích chi tiết và chia thành task |
+| Cách xử lý / dùng khi nào theo syllabus | Tester viết user story và acceptance criteria test được; tham gia phân tích project risk và quality risk; ước lượng test effort gắn với story; xác định test approach; lập kế hoạch test cho release | Tester tham gia phân tích risk chi tiết của story; xác định testability của story; chia story thành task (nhất là task test); ước lượng test effort cho mọi task test; xác định và làm rõ khía cạnh functional, non-functional |
+| Ngoại lệ / lưu ý syllabus nêu | Là cơ sở cho test approach và test plan xuyên suốt mọi iteration | syllabus không nêu thêm |
+| Nguồn gốc / ví dụ syllabus dẫn | Dẫn tới 4.5 (story, acceptance criteria), 5.2 (risk), 5.1.4 (ước lượng) | syllabus không nêu ví dụ cụ thể |
+
+**Ví dụ để phân biệt (tự đặt):**
+- Đầu quý, tester cùng PO viết acceptance criteria cho các story của tính năng "ví điện tử" và ước lượng effort test cho từng story → đó là **release planning**.
+- Đầu sprint 4, tester tách story "nạp tiền" thành task "test API nạp tiền", "test hiệu năng nạp tiền" và ước lượng từng task → đó là **iteration planning**.
+- Cách nhớ (diễn giải): release planning làm việc ở mức **story**, iteration planning ở mức **task**.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "product backlog", "release", "estimate per user story", "test approach for all iterations" → **release planning**.
+- Đề nói "iteration backlog", "break down into tasks", "testability", "detailed risk analysis" → **iteration planning**.
+- **Bẫy:** đề mẫu A câu 30: tester góp giá trị khi tham gia nhận diện và đánh giá risk chi tiết của story; "tester quyết định priority của story" syllabus không giao cho tester, "chỉ tập trung functional" sai vì phải làm rõ cả non-functional, "bảo đảm chất lượng cao" là phát biểu tuyệt đối.
+- **Bẫy:** câu 2 cuối bài đặt tình huống team làm theo iteration hai tuần nhưng hỏi hoạt động giống **release** planning; đọc kỹ đề hỏi kiểu planning nào.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 5.1.2; đề mẫu A câu 30.
+
+### Entry criteria và exit criteria khác nhau thế nào (FL-5.1.3)
+
+Theo syllabus CTFL v4.0.1 mục 5.1.3, hai loại tiêu chí trả lời hai câu hỏi khác nhau về **cùng một hoạt động**:
+- **Entry criteria** nói về điều kiện tiên quyết để **bắt đầu** hoạt động.
+- **Exit criteria** nói về điều phải đạt để **tuyên bố xong** hoạt động.
+
+| | **Entry criteria** | **Exit criteria** |
+|---|---|---|
+| Ý chính | Điều kiện tiên quyết trước khi làm | Điều phải đạt để coi là hoàn thành |
+| Vấn đề nằm ở | Không đạt thì hoạt động dễ khó hơn, tốn thời gian, chi phí và rủi ro hơn | Cần đo được độ kỹ hoặc trả lời được có / không |
+| Cách xử lý / dùng khi nào theo syllabus | Nhóm điển hình: nguồn lực sẵn sàng (người, tool, môi trường, test data, ngân sách, thời gian); testware sẵn sàng (test basis, requirement test được, user story, test case); chất lượng ban đầu của test object (vd mọi smoke test đã pass) | Nhóm điển hình: thước đo độ kỹ (coverage đạt được, số defect chưa xử lý, defect density, số test fail); tiêu chí có / không (đã chạy test theo plan, đã static test, mọi defect đã báo cáo, mọi regression test đã tự động) |
+| Ngoại lệ / lưu ý syllabus nêu | Định nghĩa cho từng test level, khác nhau theo test objective | Hết thời gian hoặc ngân sách cũng là exit criteria hợp lệ nếu stakeholder đã xem xét và chấp nhận risk go-live không test thêm |
+| Nguồn gốc / ví dụ syllabus dẫn | Agile: **Definition of Ready** (điều kiện để story bắt đầu được dev / test) | Agile: **Definition of Done** (thước đo khách quan cho một hạng mục có thể release) |
+
+**Ví dụ để phân biệt (tự đặt):**
+- Pipeline có ba bước: viết code, merge vào nhánh test, chạy component test; "static analysis không còn cảnh báo nghiêm trọng" là điều kiện trước khi merge → **entry** của bước merge.
+- "Component test đạt 90 % branch coverage" → **exit** của component testing.
+- "Bộ component test đã biên dịch, sẵn sàng chạy" → **entry** của bước chạy component test, không phải của bước merge.
+- Cách nhớ (diễn giải): cùng một câu có thể là exit của hoạt động trước và entry của hoạt động sau; luôn xác định **hoạt động nào** đang được hỏi.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "available", "ready", "approved", "smoke tests passed", "test basis available" → **entry**.
+- Đề nói "coverage achieved", "defect density", "planned tests executed", "regression tests automated", "budget runs out" → **exit**.
+- **Bẫy:** đề mẫu D câu 30 (chọn hai): "ngân sách được duyệt" là entry, "ngân sách đã hết" là exit hợp lệ; coverage tối thiểu 80 % là exit.
+- **Bẫy:** đề mẫu A câu 31 (chọn hai): môi trường test sẵn sàng và tester đăng nhập được là entry; defect density ước tính đã đạt và regression test đã tự động là exit.
+- **Bẫy:** đề mẫu B câu 30 hỏi entry của bước merge trong pipeline; "không có conflict khi merge" chỉ biết sau khi merge, "test đã biên dịch" hợp với entry của bước sau, "coverage 80 %" hợp với exit của bước sau.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 5.1.3; đề mẫu A câu 31, B câu 30, D câu 30.
+
+### Bốn kỹ thuật ước lượng khác nhau thế nào (FL-5.1.4)
+
+Theo syllabus CTFL v4.0.1 mục 5.1.4, bốn kỹ thuật chia thành hai nhóm theo nguồn số liệu:
+- **Ratios** và **extrapolation** là metrics-based: dựa trên số đo.
+- **Wideband Delphi** và **three-point estimation** là expert-based: dựa trên ước lượng của chuyên gia.
+
+| | **Ratios** | **Extrapolation** | **Wideband Delphi** | **Three-point** |
+|---|---|---|---|---|
+| Ý chính | Dùng tỉ lệ "chuẩn" (vd dev : test) từ dự án cũ cho dự án mới | Đo sớm trong dự án hiện tại, ngoại suy cho phần việc còn lại | Chuyên gia ước lượng riêng rẽ, thảo luận khi có ước lượng lệch ra ngoài ngưỡng đã thống nhất, rồi ước lượng lại riêng rẽ, lặp tới khi đồng thuận | Chuyên gia đưa a (lạc quan nhất), m (khả năng nhất), b (bi quan nhất); E là trung bình có trọng số |
+| Vấn đề nằm ở (số liệu) | Dữ liệu lịch sử dự án tương tự của **chính tổ chức** (nguồn tốt nhất) | Số đo **thực tế** của dự án hiện tại, thường áp một mô hình toán | Kinh nghiệm chuyên gia | Kinh nghiệm chuyên gia |
+| Cách xử lý / dùng khi nào theo syllabus | Metrics-based | Metrics-based; rất hợp SDLC lặp | Expert-based, lặp; Planning Poker là biến thể hay dùng trong Agile, ước lượng bằng thẻ số | Expert-based; E = (a + 4m + b) / 6, SD = (b − a) / 6 |
+| Ngoại lệ / lưu ý syllabus nêu | Mọi ước lượng dựa trên giả định và luôn có sai số; việc nhỏ ước lượng chính xác hơn, nên tách việc lớn thành việc nhỏ | Như cột Ratios | Như cột Ratios | Ưu điểm riêng: tính được sai số đo (SD) |
+| Nguồn gốc / ví dụ syllabus dẫn | Dev : test = 3 : 2, dev 600 person-day → test 400 person-day | Effort iteration sắp tới = trung bình 3 iteration gần nhất | syllabus không nêu ví dụ số | a = 6, m = 9, b = 18 → E = 10, SD = 2, viết 10 ± 2 person-hour |
+
+**Ví dụ để phân biệt (số liệu tự đặt):**
+- Các dự án cũ của công ty có test effort bằng 25 % dev effort; dự án mới dev 400 person-day → test 100 person-day → đó là **ratios**.
+- Ba sprint đầu đo được test effort 20, 24, 22 person-day; ước sprint 4 bằng trung bình = 22 → đó là **extrapolation**.
+- Ba tester ước riêng 10, 12, 30 person-day; người ước 30 giải thích lý do, cả ba ước lại riêng → đó là **Wideband Delphi**.
+- Lead ước a = 8, m = 11, b = 20 → E = (8 + 44 + 20) / 6 = 12, SD = (20 − 8) / 6 = 2 → đó là **three-point**.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "historical data", "previous projects", "ratio" → **ratios**.
+- Đề nói "measurements in the current project", "last iterations", "actual effort" → **extrapolation**.
+- Đề nói "experts in isolation", "repeated until consensus", "cards" → **Wideband Delphi / Planning Poker**.
+- Đề nói "optimistic", "most likely", "pessimistic" → **three-point**.
+- **Bẫy:** đề mẫu A câu 32: E = (2 + 44 + 14) / 6 = 10; trung bình cộng thường (9) và giá trị m (11) là nhiễu.
+- **Bẫy:** đề mẫu D câu 31: three-point cho **một** test case ra 3,5 giờ, đề hỏi bốn test case nên nhân 4 thành 14 giờ.
+- **Bẫy:** đề mẫu B câu 31 "averaged data": chia trung bình test cho trung bình dev (90 000 / 900 000 = 10 %) rồi nhân dev mới, không lấy trung bình của từng tỉ lệ.
+- **Bẫy:** đề mẫu C câu 31: mô hình ngoại suy dùng A (effort thực tế) của các iteration trước, đọc đúng cột Actual trên biểu đồ, không dùng cột Estimated.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 5.1.4; đề mẫu A câu 32, B câu 31, C câu 31, D câu 31.
+
+### Ba chiến lược test case prioritization khác nhau thế nào (FL-5.1.5)
+
+Theo syllabus CTFL v4.0.1 mục 5.1.5, ba chiến lược hay dùng nhất khác nhau ở thứ quyết định thứ tự:
+- **Risk-based prioritization** nói về **kết quả risk analysis**.
+- **Coverage-based prioritization** nói về **coverage** mà test đạt được.
+- **Requirements-based prioritization** nói về **priority của requirement** truy vết tới test.
+
+| | **Risk-based** | **Coverage-based** | **Requirements-based** |
+|---|---|---|---|
+| Ý chính | Test phủ risk quan trọng nhất chạy trước | Test đạt coverage cao nhất (vd statement coverage) chạy trước | Test gắn với requirement quan trọng nhất chạy trước |
+| Vấn đề nằm ở (ai / cái gì quyết định) | Risk analysis (5.2.3) | Số coverage item mà test phủ | Priority requirement do stakeholder đặt |
+| Cách xử lý / dùng khi nào theo syllabus | Xếp theo risk level | Biến thể **additional coverage**: test coverage cao nhất chạy đầu, mỗi test tiếp theo là test có coverage **bổ sung** cao nhất | Xếp theo priority requirement qua traceability |
+| Ngoại lệ / lưu ý syllabus nêu | Áp cho cả ba: test priority cao phụ thuộc test priority thấp thì test priority thấp phải chạy trước; thứ tự còn phải tính tới nguồn lực sẵn có (tool, môi trường, người chỉ có trong một khung thời gian) | Như cột Risk-based | Như cột Risk-based |
+| Nguồn gốc / ví dụ syllabus dẫn | Dẫn tới 5.2.3 | Ví dụ coverage là statement coverage | syllabus không nêu ví dụ cụ thể |
+
+**Ví dụ để phân biệt (số liệu tự đặt, 4 test, 6 requirement):**
+- T1 phủ R1, R2, R3, R4; T2 phủ R1, R2, R3; T3 phủ R5, R6; T4 phủ R6.
+- **Coverage-based** thường: T1 (4) → T2 (3) → T3 (2) → T4 (1).
+- **Additional coverage**: T1 chạy đầu; còn thiếu R5, R6 nên T2 thêm 0, T3 thêm 2, T4 thêm 1 → T3 chạy thứ hai, không phải T2.
+- **Dependency**: nếu T3 có priority 1 nhưng cần dữ liệu do T4 (priority 4) tạo ra, thì T4 phải chạy trước T3.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "risk level", "most important risks" → **risk-based**.
+- Đề nói "highest coverage", "additional coverage", "statement coverage" → **coverage-based**.
+- Đề nói "requirement priorities defined by stakeholders", "traced to" → **requirements-based**.
+- **Bẫy:** đề mẫu D câu 32 dùng additional coverage trên ma trận truy vết; sau test đầu tiên chỉ đếm requirement **chưa** được phủ.
+- **Bẫy:** đề mẫu A câu 33, B câu 32, C câu 32: dependency kéo test priority thấp lên trước test priority cao phụ thuộc vào nó; xếp xong cả chuỗi rồi mới đọc vị trí đề hỏi.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 5.1.5; đề mẫu A câu 33, B câu 32, C câu 32, D câu 32.
+
+### Test pyramid và testing quadrants khác nhau thế nào (FL-5.1.6, FL-5.1.7)
+
+Theo syllabus CTFL v4.0.1 mục 5.1.6 và 5.1.7, hai mô hình trả lời hai câu hỏi khác nhau:
+- **Test pyramid** nói về **granularity** của test theo tầng: tầng nào nhiều test nhỏ, tầng nào ít test lớn.
+- **Testing quadrants** nói về việc **nhóm** test level với test type, hoạt động, kỹ thuật, work product theo hai trục.
+
+| | **Test pyramid** | **Testing quadrants** |
+|---|---|---|
+| Ý chính | Test có granularity khác nhau; mỗi tầng là một nhóm test | Trục business facing / technology facing kết hợp với support the team / critique the product cho ra Q1–Q4 |
+| Vấn đề nằm ở | Tầng càng cao: granularity thấp hơn, isolation thấp hơn, chạy lâu hơn; tầng dưới nhỏ, cô lập, nhanh, cần nhiều; tầng trên end-to-end, chậm, cần ít | Q1 component, component integration (tự động, trong CI); Q2 functional, example, user story test, UX prototype, API testing, simulation (kiểm acceptance criteria, tay hoặc tự động); Q3 exploratory, usability, UAT (hướng user, thường tay); Q4 smoke, non-functional trừ usability (thường tự động) |
+| Cách xử lý / dùng khi nào theo syllabus | Hỗ trợ team trong test automation và phân bổ test effort | Hỗ trợ test management hình dung để đủ test type, test level trong SDLC; thấy test type nào liên quan test level nào hơn; mô tả test type cho mọi stakeholder (dev, tester, business) |
+| Ngoại lệ / lưu ý syllabus nêu | Số tầng và tên tầng có thể khác nhau; dùng được cả test level khác | Mô hình gắn với Agile software development |
+| Nguồn gốc / ví dụ syllabus dẫn | Cohn 2009: unit, service, UI; mô hình khác: unit (component), integration (component integration), end-to-end | Brian Marick (Marick 2003, Crispin 2008) |
+
+**Ví dụ để phân biệt (tự đặt):**
+- Team app giao đồ ăn định viết khoảng 800 unit test, 120 test API, 15 test end-to-end → đó là **test pyramid** (phân bổ số lượng theo tầng).
+- Trước release, test manager rà xem đã có test hiệu năng (Q4) và usability (Q3) chưa → đó là **testing quadrants**.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "granularity", "isolation", "execution time", "layers", "number of tests" → **pyramid**.
+- Đề nói "business facing", "technology facing", "support the team", "critique the product", "Q1–Q4" → **quadrants**.
+- **Bẫy:** đề mẫu C câu 33: pyramid cho thấy granularity khác nhau; priority, coverage criteria, dependency là nhiễu.
+- **Bẫy:** đề mẫu A câu 34 và B câu 33: usability là non-functional nhưng ở Q3; component integration ở Q1; reliability ở Q4; functional ở Q2.
+- **Bẫy:** đề mẫu C câu 34: quadrants nhóm test level và test type theo nhiều tiêu chí như nhắm tới stakeholder; "mức granularity" là ý của pyramid.
+- **Bẫy:** đề mẫu D câu 33: lợi ích là giúp stakeholder không chuyên kỹ thuật hiểu các test type; "chia test process thành bốn phase theo bốn test level" là nhiễu.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 5.1.6, 5.1.7; đề mẫu A câu 34, B câu 33, C câu 33, C câu 34, D câu 33.
+
 ## Làm mẫu
 
 Số liệu tự đặt, khác các ví dụ trong lý thuyết.

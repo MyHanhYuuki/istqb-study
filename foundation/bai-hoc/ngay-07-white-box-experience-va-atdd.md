@@ -68,6 +68,203 @@ Nhận diện kỹ thuật qua từ khóa của đề (diễn giải, gom từ m
 | Mọi kết quả của mọi quyết định trong code | Branch testing |
 | Mọi câu lệnh thực thi được | Statement testing |
 
+## Giải thích chi tiết
+
+Mỗi chủ đề dưới đây là một khái niệm hoặc một cặp khái niệm hay ra đề của buổi hôm nay, đọc sau bảng "Điểm phải nhớ" và trước phần làm mẫu.
+
+### Statement coverage và branch coverage khác nhau thế nào (FL-4.3.1, FL-4.3.2)
+
+Theo syllabus CTFL v4.0.1 mục 4.3.1 và 4.3.2, hai tiêu chí khác nhau ở coverage item:
+- **Statement coverage** nói về **câu lệnh thực thi được** (executable statement).
+- **Branch coverage** nói về **branch**: một lần chuyển điều khiển giữa hai node của control flow graph.
+
+| | **Statement coverage** | **Branch coverage** |
+|---|---|---|
+| Ý chính | Câu lệnh đã chạy / tổng câu lệnh thực thi được | Branch đã chạy / tổng branch |
+| Vấn đề nằm ở (mẫu số) | Chỉ câu lệnh thực thi được | Mọi branch: **unconditional** (code chạy thẳng) và **conditional** (kết quả của quyết định) |
+| Cách xử lý / dùng khi nào theo syllabus | 100 % bảo đảm mọi câu lệnh, kể cả câu chứa defect, đã chạy ít nhất một lần | 100 % bảo đảm mọi branch đã chạy; conditional branch gồm True / False của `if`, kết quả của `switch/case`, quyết định thoát hay tiếp tục vòng lặp |
+| Ngoại lệ / lưu ý syllabus nêu | Không bắt hết defect phụ thuộc dữ liệu (vd chia cho 0 chỉ lỗi khi mẫu bằng 0); không bảo đảm phủ mọi branch | Không bắt defect cần một **path** cụ thể; branch coverage **subsumes** statement coverage, không có chiều ngược lại |
+| Nguồn gốc / ví dụ syllabus dẫn | Ví dụ chia cho 0 | Ví dụ `if...then`, `switch/case`, vòng lặp |
+
+**Ví dụ để phân biệt (từng bước, pseudocode tự đặt):**
+
+```text
+1   read age, member
+2   if age >= 18 then
+3       price = 100
+4   else
+5       price = 50
+6   end if
+7   if member then
+8       price = price - 10
+9   end if
+10  print price
+```
+
+- Câu lệnh thực thi được: 1, 2, 3, 5, 7, 8, 10 = 7 (dòng `else`, `end if` không tính, diễn giải).
+- Lấy mỗi câu lệnh thực thi được làm một node (diễn giải), control flow graph có 8 branch: 1→2, 2→3, 2→5, 3→7, 5→7, 7→8, 7→10, 8→10.
+- Test A (age 20, member đúng) đi 1→2→3→7→8→10: **statement** 6/7 ≈ 86 %, **branch** 5/8 = 62,5 %.
+- Thêm test B (age 10, member sai) đi 1→2→5→7→10: cả hai tiêu chí đạt 100 %.
+- Nếu thay test B bằng test C (age 10, member đúng): **statement** vẫn 7/7 = 100 %, nhưng branch 7→10 chưa chạy nên **branch** chỉ 7/8; đúng chiều "statement 100 % không kéo theo branch 100 %".
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "executable statements", "every statement" → **statement**.
+- Đề nói "decision outcomes", "true and false", "transfer of control", "edges of the control flow graph" → **branch**.
+- **Bẫy:** đề mẫu B câu 25 hỏi công thức branch coverage; tử số và mẫu số đều là **mọi** branch, không phải chỉ conditional branch hay chỉ decision outcome.
+- **Bẫy:** đề mẫu C câu 24 hỏi số coverage item của branch testing trên control flow graph; đếm mọi cạnh, cả cạnh không đi ra từ quyết định.
+- **Bẫy:** đề mẫu B câu 24 cho hai test 40 % và 65 % statement coverage; tổng vượt 100 % nên chắc chắn có câu lệnh cả hai cùng chạy, không cộng % được.
+- **Bẫy:** đề mẫu A câu 24 và D câu 24: 100 % statement chỉ bảo đảm câu chứa defect đã chạy; không bảo đảm mọi path, mọi tổ hợp input, mọi failure, hay 100 % branch.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 4.3.1, 4.3.2; đề mẫu A câu 24, B câu 24, B câu 25, C câu 24, D câu 24.
+
+### Giá trị của white-box testing hiểu thế nào (FL-4.3.3)
+
+Theo syllabus CTFL v4.0.1 mục 4.3.3, giá trị của white-box gồm một điểm mạnh chung, một điểm yếu tương ứng và hai cách dùng thêm.
+
+| Khía cạnh | Giải thích |
+|---|---|
+| Điểm mạnh chung | Xét **toàn bộ** phần cài đặt, nên tìm được defect kể cả khi đặc tả mơ hồ, lỗi thời hoặc thiếu |
+| Điểm yếu tương ứng | Phần mềm **không cài** một requirement thì white-box có thể không phát hiện defect of omission (Watson 1996) |
+| Dùng trong static testing | Dry run code; review code chưa chạy được, pseudocode, logic mức cao mô hình hóa được bằng control flow graph |
+| Đo coverage | Chỉ làm black-box thì không đo được code coverage thực tế; white-box cho số đo **khách quan** và thông tin để thêm test, tăng độ tin cậy vào code |
+| Kỹ thuật white-box khác | Kỹ thuật chặt hơn cho môi trường safety-critical, kỹ thuật ở test level cao (vd API testing), coverage không gắn với code (vd neuron coverage); nằm ngoài phạm vi syllabus (4.3) |
+
+**Ví dụ từng bước (tình huống tự đặt):**
+- Nhóm chạy bộ test black-box (EP, BVA) cho module tính lương, tool đo được 70 % branch coverage → white-box cho **số đo khách quan** về bộ test black-box.
+- Xem branch chưa chạy, thấy nhánh xử lý "nhân viên bán thời gian" mà đặc tả cũ không nhắc tới → white-box tìm được chỗ cần test dù **đặc tả lỗi thời**.
+- Đặc tả mới yêu cầu "phụ cấp ca đêm" nhưng dev quên cài: không có code thì không có branch nào báo thiếu → **defect of omission**, white-box bỏ sót; test black-box từ đặc tả mới bắt được.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "specification vague, outdated, incomplete" → **điểm mạnh** white-box.
+- Đề nói "requirement not implemented", "missing functionality" → **điểm yếu** white-box.
+- Đề nói "objective measurement", "code coverage achieved by black-box tests" → giá trị **đo coverage**.
+- **Bẫy:** đề mẫu A câu 25 hỏi câu KHÔNG đúng; "giúp tìm chỗ thiếu khi cài requirement" là điểm yếu bị đảo thành điểm mạnh.
+- **Bẫy:** đề mẫu C câu 25: white-box hỗ trợ black-box bằng cách đo code coverage mà chính bộ test black-box đạt được; "branch coverage subsumes mọi kỹ thuật black-box" là sai.
+- **Bẫy:** đề mẫu D câu 25 hỏi vì sao white-box vẫn tìm được defect khi đặc tả kém; lý do là test dựa trên cấu trúc test object; "dùng được cả static lẫn dynamic" đúng nhưng không trả lời câu hỏi.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 4.3, 4.3.3; đề mẫu A câu 25, C câu 25, D câu 25.
+
+### Error guessing, exploratory testing và checklist-based testing khác nhau thế nào (FL-4.4.1, FL-4.4.2, FL-4.4.3)
+
+Theo syllabus CTFL v4.0.1 mục 4.4, ba kỹ thuật experience-based bắt đầu từ ba thứ khác nhau:
+- **Error guessing** nói về việc **đoán trước** error, defect, failure dựa trên kiến thức của tester.
+- **Exploratory testing** nói về việc **thiết kế, chạy, đánh giá test cùng lúc** trong khi học về test object.
+- **Checklist-based testing** nói về việc thiết kế, cài, chạy test để phủ **test condition trong checklist**.
+
+| | **Error guessing** | **Exploratory testing** | **Checklist-based testing** |
+|---|---|---|---|
+| Ý chính | Đoán trước error, defect, failure có thể xảy ra | Vừa học test object vừa thiết kế, chạy, đánh giá test | Phủ các test condition có trong checklist |
+| Vấn đề nằm ở (đầu vào) | Ứng dụng đã chạy thế nào; loại error dev hay mắc và defect sinh ra; failure ở ứng dụng tương tự | Những gì học được khi đang test; test charter chứa test objective (nếu session-based) | Checklist dựng từ kinh nghiệm, hiểu biết điều quan trọng với user, hiểu biết vì sao và thế nào phần mềm hỏng |
+| Cách xử lý / dùng khi nào theo syllabus | **Fault attack**: lập hoặc lấy danh sách error, defect, failure có thể có, rồi thiết kế test để lộ chúng | Đặc tả ít hoặc kém, áp lực thời gian lớn, bổ sung cho kỹ thuật chính thức; hiệu quả hơn khi tester có kinh nghiệm, kiến thức nghiệp vụ, kỹ năng phân tích, tò mò, sáng tạo | Không có test case chi tiết: checklist cho hướng dẫn và một mức nhất quán; dùng cho cả functional lẫn non-functional |
+| Ngoại lệ / lưu ý syllabus nêu | Nhóm lỗi: input, output, logic, computation, interfaces, data | Session-based: time box, charter, debriefing, test session sheet; test objective coi như high-level test condition; dùng được kỹ thuật khác bên trong (vd EP) | Mục thường là câu hỏi, kiểm được riêng rẽ và trực tiếp; không chứa mục kiểm tự động được, mục hợp làm entry / exit criteria, mục quá chung; cập nhật theo phân tích defect nhưng tránh quá dài; checklist mức cao: coverage có thể cao hơn, khả năng lặp lại thấp hơn |
+| Nguồn gốc / ví dụ syllabus dẫn | Whittaker 2002, 2003; Andrews 2006 | Kaner 1999, Whittaker 2009, Hendrickson 2013 | Brykczynski 1999; 10 heuristic usability (Nielsen 1994); Gawande 2009 |
+
+**Ví dụ để phân biệt (app đặt vé xem phim, tự đặt):**
+- Tester lập danh sách "ghế vừa bị người khác giữ, mất mạng lúc thanh toán, ngày 29/02 năm không nhuận" vì từng gặp ở app tương tự, rồi viết test tấn công từng mục → đó là **error guessing** (fault attack).
+- Tester nhận charter "khám phá luồng đổi suất chiếu trong 60 phút, tập trung vào hoàn tiền", vừa thử vừa ghi session sheet, cuối buổi debriefing → đó là **exploratory testing** (session-based).
+- Tester đi qua các câu hỏi "Thông báo lỗi có nói cách khắc phục không?", "Mọi bước có nút quay lại không?" → đó là **checklist-based testing**.
+- Cách nhớ (diễn giải): error guessing bắt đầu từ **danh sách lỗi**; checklist bắt đầu từ **danh sách test condition**; exploratory bắt đầu từ **mục tiêu khám phá** và học dần.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "list of possible defects / failures", "fault attack", "errors developers tend to make" → **error guessing**.
+- Đề nói "charter", "time box", "debriefing", "simultaneously designed and executed" → **exploratory testing**.
+- Đề nói "checklist items", "questions", "heuristics", "consistency without detailed test cases" → **checklist-based testing**.
+- **Bẫy:** đề mẫu C câu 26 cho danh sách "input đúng bị từ chối, output sai định dạng, chia cho 0"; trông như checklist nhưng là danh sách failure để tấn công, nên là fault attack.
+- **Bẫy:** đề mẫu D câu 26 hỏi điều tester KHÔNG đoán khi error guessing; hiểu sai công thức (error), viết sai biểu thức (defect), kết quả kém chính xác (failure) đều đoán được; "dev bỏ buổi seminar" là root cause tiềm năng.
+- **Bẫy:** đề mẫu B câu 27: mục checklist tốt là câu kiểm được trực tiếp (thông báo lỗi dễ hiểu); "statement coverage vượt 85 %" là exit criterion, "chương trình chạy đúng mọi requirement" quá chung.
+- **Bẫy:** đề mẫu C câu 27: checklist mức cao tăng coverage vì hai tester làm cùng mục theo cách hơi khác nhau, không phải vì tự động hóa.
+- **Bẫy:** đề mẫu B câu 26 (chọn hai) và A câu 27: lý do dùng exploratory là thiếu thời gian, đặc tả chưa đủ, tester giỏi nghiệp vụ và phân tích; đề mẫu D câu 27 nhắc exploratory vẫn dùng được kỹ thuật black-box.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 4.4.1, 4.4.2, 4.4.3; đề mẫu A câu 27, B câu 26, B câu 27, C câu 26, C câu 27, D câu 26, D câu 27.
+
+### User story: 3 C và INVEST hiểu thế nào (FL-4.5.1)
+
+Theo syllabus CTFL v4.0.1 mục 4.5 và 4.5.1, user story viết cộng tác là một collaboration-based test approach, tập trung cả vào **tránh defect** chứ không chỉ phát hiện defect.
+
+| Khía cạnh | Giải thích |
+|---|---|
+| User story là gì | Một tính năng có giá trị với user hoặc người mua hệ thống |
+| Card | Phương tiện mô tả story (thẻ giấy, mục trên bảng điện tử) |
+| Conversation | Giải thích phần mềm sẽ được dùng thế nào; ghi lại hoặc nói miệng; acceptance criteria thường là kết quả của Conversation (4.5.2) |
+| Confirmation | Acceptance criteria |
+| Mẫu phổ biến | "As a [role], I want [goal], so that I can [business value]", theo sau là acceptance criteria |
+| Cách viết cộng tác | Brainstorming, mind mapping; ba góc nhìn business, development, testing để có tầm nhìn chung về thứ cần giao |
+| INVEST | Independent, Negotiable, Valuable, Estimable, Small, Testable |
+| Stakeholder không biết test story | Story chưa đủ rõ, hoặc không phản ánh điều có giá trị với họ, hoặc họ chỉ cần được giúp để test (Wake 2003) |
+
+**Ví dụ từng bước (tự đặt):**
+- Card: "Là khách quen, tôi muốn lưu thẻ thanh toán để lần sau không phải nhập lại."
+- Conversation: PO, dev, tester bàn lưu tối đa mấy thẻ, thẻ hết hạn xử lý ra sao; tester hỏi kiểm "không phải nhập lại" bằng cách nào.
+- Confirmation: acceptance criteria "lưu tối đa 3 thẻ; thẻ hết hạn bị ẩn; xóa thẻ cần nhập lại mật khẩu".
+- Soát INVEST: story nhỏ, ước lượng được, test được nhờ acceptance criteria rõ.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "card", "conversation", "confirmation" → **3 C**.
+- Đề nói "shared vision", "collective understanding", "how the software will be used" → **Conversation**.
+- **Bẫy:** đề mẫu D câu 28 hỏi practice giúp cả team hiểu chung thứ cần giao; đáp án là Conversation; planning poker (ước lượng), review (tìm mâu thuẫn), iteration planning (ưu tiên story) là nhiễu.
+- **Bẫy (kinh nghiệm):** chữ T trong INVEST là Testable, chữ S là Small; đề có thể thay bằng từ gần nghĩa.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 4.5, 4.5.1; đề mẫu D câu 28.
+
+### Scenario-oriented và rule-oriented acceptance criteria khác nhau thế nào (FL-4.5.2)
+
+Theo syllabus CTFL v4.0.1 mục 4.5.2, đây là hai dạng viết acceptance criteria phổ biến nhất:
+- **Scenario-oriented** nói về acceptance criteria viết thành **kịch bản** có trình tự.
+- **Rule-oriented** nói về acceptance criteria viết thành **danh sách quy tắc** để kiểm.
+
+| | **Scenario-oriented** | **Rule-oriented** |
+|---|---|---|
+| Ý chính | Mô tả một kịch bản: bối cảnh, hành động, kết quả | Liệt kê quy tắc cần thỏa, không theo trình tự |
+| Vấn đề nằm ở (dạng trình bày) | Vd dạng Given/When/Then dùng trong BDD (2.1.3) | Vd danh sách gạch đầu dòng để verify, bảng ánh xạ input – output |
+| Cách xử lý / dùng khi nào theo syllabus | syllabus không nêu tiêu chí chọn giữa hai dạng | syllabus không nêu tiêu chí chọn giữa hai dạng |
+| Ngoại lệ / lưu ý syllabus nêu | Phần lớn acceptance criteria viết được bằng một trong hai dạng; team có thể dùng dạng riêng nếu rõ ràng, không mơ hồ | Như cột bên trái |
+| Nguồn gốc / ví dụ syllabus dẫn | Given/When/Then | Bullet point verification list, tabulated input-output |
+
+**Ví dụ để phân biệt:**
+- "Given giỏ hàng có 2 sản phẩm, When khách nhập mã GIAM10, Then tổng tiền giảm 10 %" → đó là **scenario-oriented**.
+- "Mã giảm giá: dùng một lần mỗi tài khoản; hết hạn sau 30 ngày; không áp cho hàng đang sale" → đó là **rule-oriented**.
+
+**Mẹo nhận ra trong đề thi:**
+- Có trình tự "Given… When… Then…", hoặc câu "khi người dùng làm X rồi Y thì hệ thống Z" → **scenario-oriented**.
+- Có danh sách "must / should" rời nhau, hoặc bảng input → output → **rule-oriented**.
+- **Bẫy:** đề mẫu B câu 28 dùng tên "product-oriented", "process-oriented"; hai tên này không có trong syllabus.
+- **Bẫy:** đề mẫu C câu 28: kịch bản không bắt buộc có đủ ba từ Given/When/Then; câu mô tả khách thêm hàng rồi thanh toán và được yêu cầu đăng nhập vẫn là scenario-oriented.
+- **Bẫy:** đề mẫu A câu 28: cách ghi acceptance criteria là dùng Given/When/Then mô tả ví dụ test condition; retrospective, trao đổi miệng, ghi risk vào test plan là nhiễu.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 4.5.2; đề mẫu A câu 28, B câu 28, C câu 28.
+
+### TDD, ATDD và BDD khác nhau thế nào (FL-2.1.3, FL-4.5.3)
+
+Theo syllabus CTFL v4.0.1 mục 2.1.3 và 4.5.3, cả ba đều là cách tiếp cận **test-first**, khác nhau ở mức và nguồn của test:
+- **TDD** nói về việc dùng test case **dẫn dắt việc viết code**.
+- **ATDD** nói về việc tạo test **từ acceptance criteria** của user story, như một phần của thiết kế hệ thống.
+- **BDD** nói về việc mô tả **hành vi mong muốn** bằng test case viết bằng ngôn ngữ tự nhiên đơn giản.
+
+| | **TDD** | **ATDD** | **BDD** |
+|---|---|---|---|
+| Ý chính | Test case dẫn dắt việc code (thay cho thiết kế chi tiết) | Test lấy từ acceptance criteria, viết trước khi phần ứng dụng được phát triển | Test case bằng ngôn ngữ tự nhiên mà stakeholder dễ hiểu |
+| Vấn đề nằm ở (trình tự / dạng) | Viết test trước, viết code cho pass, rồi refactor cả test và code | Specification workshop → tạo test case → positive → negative → non-functional | Thường dạng Given/When/Then; test case nên được chuyển tự động thành test chạy được |
+| Cách xử lý / dùng khi nào theo syllabus | Mục 2.1.3 | Mục 4.5.3: test do người có nhiều góc nhìn (khách hàng, dev, tester) tạo; chạy tay hoặc tự động | Mục 2.1.3 |
+| Ngoại lệ / lưu ý syllabus nêu | Cả ba: áp dụng early testing, theo shift left, hỗ trợ mô hình lặp; test có thể giữ lại làm automated test | Test phủ mọi đặc điểm của story, không vượt ra ngoài story, không có hai test cùng mô tả một đặc điểm | Như cột TDD |
+| Nguồn gốc / ví dụ syllabus dẫn | Beck 2003 | Gärtner 2011, Adzic 2009 | Chelimsky 2010 |
+
+**Ví dụ để phân biệt (tự đặt):**
+- Dev viết unit test "phí ship cho gói 0,5 kg là 15 nghìn" rồi mới viết hàm, sau đó refactor → đó là **TDD**.
+- PO, dev, tester ngồi specification workshop cho story "đổi điểm thưởng", chốt acceptance criteria rồi viết test chấp nhận trước khi code → đó là **ATDD**.
+- Nhóm viết "Given khách có 500 điểm, When đổi voucher 300 điểm, Then còn 200 điểm" và dùng tool biến thành test tự động → đó là **BDD**.
+- Cách nhớ (diễn giải): TDD ở mức **code**, ATDD ở mức **acceptance criteria của story**, BDD ở mức **hành vi viết bằng lời stakeholder đọc được**.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "test, code, refactor", "directs the coding" → **TDD**.
+- Đề nói "acceptance criteria", "specification workshop", "examples", "user story" → **ATDD**.
+- Đề nói "Given/When/Then", "behavior", "natural language", "automatically translated into executable tests" → **BDD**.
+- **Bẫy:** Given/When/Then có ở cả BDD (2.1.3) lẫn scenario-oriented acceptance criteria (4.5.2); đề hỏi "cách tiếp cận phát triển" thì là BDD, hỏi "dạng viết acceptance criteria" thì là scenario-oriented.
+- **Bẫy:** đề mẫu A câu 29: test ATDD tốt nhất bám một acceptance criterion (lưu thay đổi sau khi sửa); content owner đăng nhập, lên lịch xuất bản, chuyển cho editor khác đều ngoài story hoặc trái acceptance criteria.
+- **Bẫy:** đề mẫu C câu 29: test cho AC3 kiểm Special user vào được tầng 1–3; "Special user vào tầng 5" vượt ra ngoài story.
+- **Bẫy:** đề mẫu D câu 29: test so nhiều trình duyệt, đổi tiền tệ, giá mặc định tự đổi đều không gắn với acceptance criteria nào; đáp án là test đặt khoảng giá và xem kết quả cập nhật.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 2.1.3, 4.5.3; đề mẫu A câu 29, C câu 29, D câu 29.
+
 ## Làm mẫu
 
 Hai bài với số liệu tự đặt, khác ví dụ trong file lý thuyết.

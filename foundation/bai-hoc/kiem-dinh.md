@@ -44,6 +44,27 @@ Kết quả rà soát 12 giáo án ngày 1–12 và 120 câu "Kiểm tra cuối 
 - Kinh nghiệm và cách đếm không có trong syllabus đều đã ghi "kinh nghiệm" hoặc "diễn giải".
 - Link và anchor: 0 link hỏng; mọi file LF; không còn mã LO trong thân câu, emoji trong tiêu đề hay từ cấm.
 
+## Đợt 2: mục "Giải thích chi tiết"
+
+Mỗi bài được thêm mục "Giải thích chi tiết": các cặp khái niệm dễ nhầm, viết theo khuôn bảng so sánh, ví dụ phân biệt, mẹo nhận ra trong đề, bẫy, nguồn. Chỉ thêm, không xóa hay sửa nội dung cũ.
+
+- **Ngày kiểm định**: 2026-12-07
+- **Số chủ đề**: 64 (ngày 1–12: 6, 5, 6, 6, 5, 6, 6, 6, 6, 5, 3, 4)
+- **Kết luận chung**: cả 12 bài Đạt sau khi sửa
+- **Chỉ thêm**: `git diff --numstat` cột xóa bằng 0 ở cả 12 file
+- **Chép nguyên văn**: 0 đoạn 12 từ liên tiếp trùng syllabus hay đề mẫu
+
+| Loại lỗi | Số lỗi | Đã sửa |
+|---|---|---|
+| Kiến thức | 7 | Ngày 1: ý "chứng minh không còn defect" thêm nhãn diễn giải · Ngày 2: bỏ ý "kết hợp nhiều mức độc lập khắc phục bất lợi" · Ngày 4: ví dụ inspection theo mục 3.2.4 · Ngày 6: cách tìm transition loại trừ nhau (đề mẫu A, C câu 23) và nhãn extended-entry · Ngày 8: lưu ý nguồn lực áp cho cả ba chiến lược ưu tiên · Ngày 9: phân nhóm project risk ở bẫy đề mẫu D câu 35 |
+| Dẫn đề mẫu | 1 | Ngày 6: lý do của đề mẫu B câu 23 sửa theo phần giải thích chính thức |
+| Thiếu nhãn diễn giải | 2 | Ngày 9: bảng bốn cách ứng phó rủi ro · Ngày 10: mẹo status duplicate / rejected |
+| Chép nguyên văn | 1 | Ngày 9: danh sách status defect viết lại lời |
+| Trình bày | 1 | Ngày 7–8: câu mở mục |
+
+- **Dẫn đề mẫu**: hơn 100 lượt dẫn đối chiếu với phần giải thích "Is correct" trong thân file đáp án (bảng tóm tắt đầu file bị lệch hàng khi trích text nên không dùng); câu chọn hai A31, B26, B34, D30 khớp.
+- **Còn để ngỏ, đã ghi diễn giải**: ngày 10, status "Rejected" ở bẫy đề mẫu A câu 38; ngày 11, test charter có trước khi bắt đầu session.
+
 ## Nguồn
 
 - [Syllabus CTFL v4.0.1](https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/): mục 1.1–6.2 dẫn trong từng giải thích

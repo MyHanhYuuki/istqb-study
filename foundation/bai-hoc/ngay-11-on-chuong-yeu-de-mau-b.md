@@ -74,6 +74,91 @@ Cách đọc bảng (kinh nghiệm):
 - **Điểm B thấp hơn A từ 4 điểm trở lên**: kiểm lại thời gian làm và số câu loại 2 (đọc sai đề), thường do mệt hoặc vội.
 - Ghi dòng "Mẫu B" vào bảng "Thi thử" của [tiến độ](../tien-do.md); câu sai và câu đoán ghi vào [sổ tay lỗi sai](../so-tay-loi-sai.md) theo [quy trình chữa 5 bước](ngay-10-thi-thu-de-mau-a.md#chữa-lỗi-theo-4-loại).
 
+## Giải thích chi tiết
+
+Ba cặp hay nhầm của chương 4–5 chưa có mục riêng ở phần giải thích chi tiết của ngày 5–9 (các dạng tính, acceptance criteria, pyramid, quadrants, planning đã có ở đó); câu đề mẫu chỉ diễn giải, ví dụ tự đặt.
+
+### Test charter và test session sheet khác nhau thế nào (FL-4.4.2)
+
+Theo syllabus CTFL v4.0.1 mục 4.4.2, trong session-based exploratory testing hai work product này trả lời hai câu hỏi khác nhau:
+- **Test charter** nói về việc session nhắm tới đâu: chứa test objective để dẫn hướng.
+- **Test session sheet** nói về việc trong session đã làm gì, thấy gì: ghi các bước đã làm và điều phát hiện được.
+
+| | **Test charter** | **Test session sheet** |
+|---|---|---|
+| Ý chính | Định hướng cho session | Ghi chép của session |
+| Vấn đề nằm ở | Test objective, có thể xem như test condition mức cao | Các bước đã làm và điều phát hiện được |
+| Cách xử lý / dùng khi nào theo syllabus | Có trước khi bắt đầu, dùng để dẫn hướng việc test trong một time box | Tester có thể dùng để ghi lại trong session; sau session thường có debriefing giữa tester và stakeholder quan tâm tới kết quả |
+| Ngoại lệ / lưu ý syllabus nêu | Coverage item được xác định và chạy ngay trong session, không thiết kế hết từ trước; test charter cũng là work product static testing xét được (3.1.1) | Syllabus dùng chữ "may use": không bắt buộc |
+| Nguồn gốc / ví dụ syllabus dẫn | Exploratory testing nói chung: Kaner 1999, Whittaker 2009, Hendrickson 2013 | syllabus không nêu mẫu cụ thể |
+
+**Ví dụ để phân biệt:**
+- "Khám phá chức năng đổi điểm lấy voucher với tài khoản có số điểm sát ngưỡng, 60 phút, chú ý lỗi trừ điểm" → đó là **test charter**.
+- "10:05 đổi 500 điểm khi có đúng 500: thành công; 10:12 đổi khi có 499: thông báo lỗi trộn hai ngôn ngữ; 10:30 bấm đổi hai lần liên tiếp: bị trừ điểm hai lần, đã ghi defect" → đó là **test session sheet**.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "guide the testing", "test objectives", "before the session" → **test charter**.
+- Đề nói "document the steps followed", "discoveries made" → **test session sheet**.
+- Câu tự hỏi (kinh nghiệm): tài liệu này có trước khi bắt đầu, hay được viết ra trong lúc test?
+- **Bẫy:** charter chứa test objective chứ không chứa test case viết sẵn; đề mẫu D câu 27 loại lựa chọn "test case được thiết kế trước khi session bắt đầu".
+- **Bẫy:** debriefing là buổi trao đổi sau session giữa tester và stakeholder, không phải tên tài liệu ghi chép; tài liệu ghi chép là test session sheet.
+- **Bẫy:** coverage item trong session-based testing được xác định và chạy ngay trong session, nên lựa chọn nói charter "liệt kê sẵn mọi coverage item" là sai.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 4.4.2; đề mẫu D câu 27.
+
+### Risk likelihood và risk impact khác nhau thế nào (FL-5.2.1)
+
+Theo syllabus CTFL v4.0.1 mục 5.2.1, risk là một sự kiện, mối nguy, đe dọa hay tình huống có thể xảy ra và gây tác động bất lợi; hai yếu tố mô tả risk trả lời hai câu hỏi khác nhau:
+- **Risk likelihood** nói về khả năng risk xảy ra: một xác suất lớn hơn 0 và nhỏ hơn 1.
+- **Risk impact** (harm) nói về hậu quả nếu risk xảy ra.
+
+| | **Risk likelihood** | **Risk impact** |
+|---|---|---|
+| Ý chính | Xác suất xảy ra | Mức hậu quả khi xảy ra |
+| Vấn đề nằm ở | Những gì làm risk dễ xảy ra (syllabus không liệt kê yếu tố cụ thể) | Hậu quả với stakeholder; với product risk: người dùng không hài lòng, mất doanh thu, niềm tin, uy tín, thiệt hại bên thứ ba, chi phí bảo trì cao, phạt hình sự, thậm chí thương tích (5.2.2) |
+| Cách xử lý / dùng khi nào theo syllabus | Cùng impact tạo nên risk level; risk level càng cao càng cần ưu tiên xử lý | Định lượng: risk level = likelihood × impact; định tính: tra risk matrix; có thể kết hợp cả hai (5.2.3) |
+| Ngoại lệ / lưu ý syllabus nêu | Luôn lớn hơn 0 và nhỏ hơn 1; risk đã xảy ra thì không còn là risk mà là issue (diễn giải theo 5.3: ưu tiên lại test khi risk thành issue) | Hai yếu tố được đánh giá riêng; impact lớn không cho biết gì về likelihood và ngược lại (diễn giải) |
+| Nguồn gốc / ví dụ syllabus dẫn | Mục 5.2 dẫn ISO 31000 cho risk management nói chung | Syllabus dùng "harm" làm tên khác của impact |
+
+**Ví dụ để phân biệt:** risk "cổng gửi OTP của nhà mạng lỗi trong đợt khuyến mãi" (số tự đặt).
+- Theo log năm trước, khoảng 1 trong 10 đợt khuyến mãi có sự cố → **likelihood** 0,1.
+- Nếu xảy ra, ước tính mất 200 triệu đồng doanh thu → **impact** 200 triệu.
+- Risk level định lượng = 0,1 × 200 = 20 triệu đồng; nếu team dùng risk matrix thì tra ô "likelihood thấp, impact cao".
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "probability", "chance", "how likely", phần trăm → **risk likelihood**.
+- Đề nói "consequence", "harm", "damage", số tiền thiệt hại → **risk impact**.
+- **Bẫy:** đề mẫu D câu 34 cho risk level và likelihood dạng phần trăm rồi hỏi impact; tính ngược impact = risk level / likelihood, đổi 50 % thành 0,5 trước khi chia; lựa chọn nhiễu là kết quả của phép nhân thay vì phép chia.
+- **Bẫy:** lựa chọn có likelihood bằng 1 (100 %) hoặc bằng 0 mâu thuẫn với định nghĩa của syllabus.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 5.2, 5.2.1, 5.2.3, 5.3; đề mẫu D câu 34.
+
+### Product risk analysis và product risk control khác nhau thế nào (FL-5.2.3, FL-5.2.4)
+
+Theo syllabus CTFL v4.0.1 mục 5.2, risk management gồm hai hoạt động chính, trả lời hai câu hỏi khác nhau:
+- **Product risk analysis** nói về việc biết có những risk nào và mức độ ra sao: gồm risk identification và risk assessment.
+- **Product risk control** nói về việc làm gì với các risk đã phân tích: gồm risk mitigation và risk monitoring.
+
+| | **Product risk analysis** | **Product risk control** |
+|---|---|---|
+| Ý chính | Nhận diện và đánh giá risk để tập trung test effort, giảm residual risk | Mọi biện pháp đáp lại risk đã nhận diện và đánh giá |
+| Vấn đề nằm ở | Identification: lập danh sách risk đầy đủ bằng brainstorming, workshop, cause-effect diagram… Assessment: phân loại, xác định likelihood, impact, risk level, ưu tiên, đề xuất cách xử lý | Mitigation: thực hiện các hành động đã đề xuất để hạ risk level. Monitoring: kiểm hành động có hiệu quả, lấy thêm thông tin để đánh giá tốt hơn, phát hiện risk mới |
+| Cách xử lý / dùng khi nào theo syllabus | Kết quả dùng để: xác định test scope; chọn test level, đề xuất test type; chọn technique và coverage cần đạt; ước lượng effort từng task; ưu tiên test để tìm defect nghiêm trọng sớm; xem có cần hoạt động ngoài test để giảm risk không | Cách ứng phó: mitigation by testing, acceptance, transfer, contingency plan; sáu hành động mitigation bằng test (xem ngày 9) |
+| Ngoại lệ / lưu ý syllabus nêu | Lý tưởng là bắt đầu sớm trong SDLC; phân loại giúp gán hành động mitigation vì risk cùng nhóm thường xử lý giống nhau; assessment có thể định lượng, định tính hoặc kết hợp | Risk monitoring là một phần của control, không phải của analysis |
+| Nguồn gốc / ví dụ syllabus dẫn | Test approach dựa trên risk analysis và risk control gọi là risk-based testing | Danh sách cách ứng phó lấy từ Veenendaal 2012 |
+
+**Ví dụ để phân biệt:** app bảo hiểm sức khỏe, đầu release.
+- Workshop liệt kê 25 risk, chấm likelihood và impact, xếp hạng; risk "tính phí sai theo nhóm tuổi" đứng đầu → quyết định test sớm nhất bằng BVA với coverage cao → đó là **product risk analysis** và ảnh hưởng của nó tới scope, độ kỹ.
+- Hai sprint sau: chạy bộ BVA (mitigation), rồi họp xem số defect còn bao nhiêu, risk level đã hạ chưa, gói bảo hiểm gia đình mới thêm có sinh risk mới không (monitoring) → đó là **product risk control**.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "identify", "assess", "categorize", "likelihood and impact", "determine scope / test technique / coverage / effort" → **product risk analysis**.
+- Đề nói "mitigate", "monitor", "effective", "emerging risks", "accept / transfer / contingency" → **product risk control**.
+- **Bẫy:** đề mẫu C câu 35 hỏi ví dụ risk analysis ảnh hưởng độ kỹ và scope; đáp án là risk level đã đánh giá giúp chọn mức kỹ của test; "risk monitoring liên tục phát hiện risk mới" thuộc control; "risk identification tự nó cho phép mitigation" trộn hai bước; "risk analysis sinh coverage item" sai vì coverage item do test technique tạo ra.
+- **Bẫy:** đề mẫu C câu 35 dùng từ "thoroughness" (độ kỹ) và "scope"; gặp hai từ này thì nghĩ ngay tới danh sách sáu cách dùng kết quả risk analysis.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 5.2, 5.2.3, 5.2.4; đề mẫu C câu 35.
+
 ## Kiểm tra cuối buổi
 
 10 câu chương 4–5 (K1 1 · K2 5 · K3 4); bấm 15 phút, làm hết rồi mới mở đáp án.

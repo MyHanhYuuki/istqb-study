@@ -60,6 +60,158 @@ Hoạt động, task và testware (FL-1.4.1, FL-1.4.3; syllabus 1.4.1, 1.4.3):
 | Bốn mức độc lập | Tác giả tự test (không độc lập) → đồng nghiệp cùng đội (một phần) → tester ngoài đội, trong tổ chức (cao) → tester ngoài tổ chức (rất cao); tốt nhất kết hợp nhiều mức | FL-1.5.3 |
 | Độc lập: lợi và hại | Lợi: nhận ra loại failure khác nhờ khác nền tảng, góc nhìn, bias; dám phản biện giả định. Hại: bị cô lập, thiếu cộng tác, quan hệ đối đầu; developer mất ý thức trách nhiệm chất lượng; tester bị coi là nút thắt, bị đổ lỗi chậm release | FL-1.5.3 |
 
+## Giải thích chi tiết
+
+Mỗi chủ đề dưới đây là một khái niệm hoặc cặp khái niệm hay ra đề của buổi hôm nay, đọc sau bảng "Điểm phải nhớ" và trước khi làm kiểm tra cuối buổi.
+
+### Test analysis và test design khác nhau thế nào (FL-1.4.1, FL-1.4.3)
+
+Theo syllabus CTFL v4.0.1 mục 1.4.1, hai hoạt động này nối tiếp nhau nhưng trả lời hai câu hỏi khác nhau:
+- **Test analysis** nói về "**test cái gì**": từ test basis tìm ra feature test được và định nghĩa test condition.
+- **Test design** nói về "**test thế nào**": biến test condition thành test case và các testware khác.
+
+| | **Test analysis** | **Test design** |
+|---|---|---|
+| Ý chính | Phân tích test basis, xác định feature test được, định nghĩa và ưu tiên test condition theo risk | Triển khai test condition thành test case, test charter; xác định coverage item làm cơ sở chọn input |
+| Vấn đề nằm ở | Chưa biết phải test những gì, cái gì quan trọng hơn | Đã biết test cái gì, chưa biết input, kết quả mong đợi, dữ liệu và môi trường cần gì |
+| Cách xử lý / dùng khi nào theo syllabus | Đánh giá test basis và test object để tìm defect và đánh giá testability; thường dùng test technique hỗ trợ (1.4.1) | Dùng test technique hỗ trợ; định nghĩa test data requirement, thiết kế test environment, xác định hạ tầng và tool cần thiết (1.4.1) |
+| Ngoại lệ / lưu ý syllabus nêu | Trả lời "test cái gì" theo tiêu chí coverage đo được; defect report về test basis chỉ có nếu defect không được sửa ngay | Test charter (cho exploratory testing) cũng là đầu ra của design, không chỉ test case |
+| Nguồn gốc / ví dụ syllabus dẫn | Testware: test condition đã ưu tiên (vd acceptance criteria), defect report về test basis (1.4.3) | Testware: test case đã ưu tiên, test charter, coverage item, test data requirement, test environment requirement (1.4.3) |
+
+**Ví dụ để phân biệt:**
+- Đọc user story của app gọi xe, ghi ra "cần test giá cước giờ cao điểm" và xếp ưu tiên cao vì rủi ro tính tiền sai → đó là **test analysis**.
+- Phát hiện user story không nói giờ cao điểm bắt đầu lúc mấy giờ, báo lại cho product owner → vẫn là **test analysis** (đánh giá test basis).
+- Dùng BVA lấy các mốc 16:59 và 17:00, viết test case "đặt xe lúc 17:00, 5 km, giá mong đợi X" → đó là **test design**.
+- Ghi "cần dữ liệu 3 tài xế đang online ở quận 1" → đó là **test design** (test data requirement), chưa phải tạo dữ liệu thật.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "identify what to test", "define test conditions", "prioritize test conditions", "evaluate test basis", "assess testability" → **test analysis**.
+- Đề nói "derive test cases", "coverage items", "test data requirements", "test environment requirements", "test charter" → **test design**.
+- **Bẫy:** đề mẫu A câu 4 có lựa chọn "dùng BVA để lấy test data cho test case ở mức tiền tối thiểu"; có chữ "test case" và "coverage item" nên là test design, còn đáp án analysis là "quyết định cần test việc chia tiền giữa nhiều người".
+- **Bẫy:** đề mẫu B câu 4 liệt kê test data requirement, test condition, test environment requirement và test case; thấy "test condition" dễ chọn analysis, nhưng cả nhóm thuộc test design (design dùng test condition làm đầu vào).
+- **Bẫy:** đề mẫu C câu 4 (Select TWO) hỏi EP và BVA dùng nhiều nhất ở đâu; đáp án là test analysis và test design, không phải implementation hay execution.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 1.4.1, 1.4.3; đề mẫu A câu 4, B câu 4, C câu 4, D câu 4.
+
+### Test design và test implementation khác nhau thế nào (FL-1.4.1, FL-1.4.3)
+
+Theo syllabus CTFL v4.0.1 mục 1.4.1, hai hoạt động hay bị tráo vì cùng nói về test data và test environment, nhưng trả lời hai câu hỏi khác nhau:
+- **Test design** nói về **cần gì**: test case, coverage item, yêu cầu về dữ liệu và môi trường.
+- **Test implementation** nói về **làm ra để chạy được**: tạo hoặc lấy testware cần cho test execution.
+
+| | **Test design** | **Test implementation** |
+|---|---|---|
+| Ý chính | Trả lời "test thế nào": test case, coverage item, test data requirement, thiết kế test environment | Chuẩn bị mọi thứ để chạy test: gom test case thành test procedure, test suite; viết test script thủ công và tự động |
+| Vấn đề nằm ở | Đặc tả: dữ liệu và môi trường phải **như thế nào** | Hiện thực: dữ liệu thật, môi trường thật, thứ tự chạy |
+| Cách xử lý / dùng khi nào theo syllabus | Dùng test technique để tạo test case (1.4.1, chương 4) | Ưu tiên và sắp test procedure vào test execution schedule (5.1.5); dựng test environment và kiểm nó được cài đúng (1.4.1) |
+| Ngoại lệ / lưu ý syllabus nêu | Đầu ra là **requirement**: test data requirement, test environment requirement | Đầu ra là **item**: test data, test environment item như stub, driver, simulator, service virtualization |
+| Nguồn gốc / ví dụ syllabus dẫn | Test case đã ưu tiên, test charter, coverage item (1.4.3) | Test procedure, test script, test suite, test execution schedule (1.4.3) |
+
+**Ví dụ để phân biệt:**
+- Viết "cần một tài khoản ví điện tử có số dư dưới 10.000 đ" → đó là **test design** (test data requirement).
+- Tạo tài khoản đó trong database test → đó là **test implementation** (test data).
+- Ghi "cần giả lập cổng thanh toán vì cổng thật tính phí" → đó là **test design** (test environment requirement).
+- Dựng service virtualization cho cổng thanh toán và chạy thử xem kết nối được chưa → đó là **test implementation** (test environment item).
+- Sắp 40 test case thành 5 test procedure, xếp lịch chạy phần thanh toán trước → đó là **test implementation**.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề có chữ "requirements", "derive test cases", "coverage items" → **test design**.
+- Đề có chữ "test procedures", "test suites", "test scripts", "test execution schedule", "build the test environment", "stubs, drivers", dữ liệu đã có sẵn trong database → **test implementation**.
+- **Bẫy:** đề mẫu D câu 5 tả testware bằng lời thay vì gọi tên: dữ liệu trong database dùng làm input và expected result là test data (implementation); danh sách phần tử cần để dựng môi trường là test environment requirement (design); chuỗi test case theo thứ tự chạy là test procedure (implementation).
+- **Bẫy:** đề mẫu C câu 5 cài test execution schedule để kéo về test execution; theo đáp án nó là đầu ra của test implementation, còn coverage item thuộc test design.
+- **Bẫy:** đề mẫu D câu 4: "tổ chức test case thành test procedure" là implementation, "tạo test case từ test condition" là design.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 1.4.1, 1.4.3; đề mẫu C câu 5, D câu 4, D câu 5.
+
+### Test management role và testing role khác nhau thế nào (FL-1.4.5)
+
+Theo syllabus CTFL v4.0.1 mục 1.4.5, syllabus chỉ xét hai vai trò chính, và chúng trả lời hai câu hỏi khác nhau:
+- **Test management role** nói về **ai chịu trách nhiệm chung** cho test process, đội test và việc dẫn dắt hoạt động test.
+- **Testing role** nói về **ai chịu trách nhiệm phần kỹ thuật** (engineering) của testing.
+
+| | **Test management role** | **Testing role** |
+|---|---|---|
+| Ý chính | Trách nhiệm chung về test process, test team, dẫn dắt | Trách nhiệm chung về khía cạnh kỹ thuật của testing |
+| Vấn đề nằm ở | Kế hoạch, tiến độ, điều chỉnh, khép lại | Phân tích, thiết kế, chuẩn bị và chạy test |
+| Cách xử lý / dùng khi nào theo syllabus | Chủ yếu test planning, test monitoring, test control, test completion | Chủ yếu test analysis, test design, test implementation, test execution |
+| Ngoại lệ / lưu ý syllabus nêu | Trong Agile, một số task quản lý test có thể do Agile team làm; task trải trên nhiều team hoặc cả tổ chức có thể do test manager ngoài team làm | Việc giao cho từng vai trò còn phụ thuộc context dự án, sản phẩm, kỹ năng người đảm nhận và tổ chức |
+| Nguồn gốc / ví dụ syllabus dẫn | Team leader, test manager, development manager đều có thể đảm nhận | Một người có thể giữ cả hai vai trò cùng lúc |
+
+**Ví dụ để phân biệt:**
+- Viết test plan, ước lượng effort cho release app ngân hàng → đó là **test management role**.
+- Thấy tiến độ chậm, quyết định dồn người sang test chức năng chuyển khoản → đó là **test management role** (test control).
+- Viết test completion report gửi stakeholder → đó là **test management role** (test completion).
+- Phân tích user story chuyển khoản, cấu hình test environment, chạy test → đó là **testing role**.
+
+**Mẹo nhận ra trong đề thi:**
+- Xếp task vào hoạt động trước, rồi mới suy ra vai trò: planning, monitoring, control, completion → **test management role**.
+- Analysis, design, implementation, execution → **testing role**.
+- **Bẫy:** đề mẫu A câu 6 (Select TWO): cấu hình test environment và phân tích test basis là testing role; lập test plan là vai trò quản lý, còn duy trì product backlog là việc của product owner.
+- **Bẫy:** đề mẫu D câu 6: đánh giá testability, định nghĩa test environment requirement đều thuộc analysis hoặc design nên là testing role; chỉ "tạo test completion report" là test management role.
+- **Bẫy:** đề mẫu C câu 6: lựa chọn "testing role lo monitoring và control" sai vì tráo hoạt động; "trong Agile, testing role do một người ngoài team đảm nhận" sai; đáp án nói task quản lý trải nhiều team do test manager ngoài team làm, một số task do chính team làm.
+- **Bẫy:** đề hay ghép vai trò với chức danh; syllabus nói vai trò không gắn với chức danh cố định.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 1.4.5; đề mẫu A câu 6, C câu 6, D câu 6.
+
+### Traceability hiểu thế nào (FL-1.4.4)
+
+Theo syllabus CTFL v4.0.1 mục 1.4.4, traceability là mối nối được thiết lập và duy trì suốt test process giữa test basis và mọi thứ sinh ra từ nó.
+
+| Khía cạnh | Giải thích |
+|---|---|
+| Nối những gì | Phần tử test basis ↔ testware gắn với chúng (test condition, risk, test case) ↔ test result ↔ defect |
+| Vì sao cần | Để test monitoring và test control hiệu quả |
+| Giá trị chính | Hỗ trợ đánh giá coverage; càng hữu ích nếu test basis có tiêu chí coverage đo được, dùng như KPI cho thấy test objective đạt tới đâu |
+| Ví dụ syllabus dẫn | Test case ↔ requirement: kiểm requirement đã được test case phủ chưa; test result ↔ risk: đánh giá mức residual risk |
+| Giá trị khác | Xác định impact của thay đổi; hỗ trợ audit; đáp ứng tiêu chí IT governance; làm test progress report và test completion report dễ hiểu nhờ có trạng thái của từng phần tử test basis |
+| Thông tin cung cấp | Đánh giá chất lượng sản phẩm, năng lực quy trình, tiến độ dự án so với mục tiêu kinh doanh |
+| Ngoại lệ / lưu ý | Syllabus không nêu ngoại lệ |
+
+**Ví dụ từng bước:**
+- Requirement R7 của app đặt vé máy bay: "hoàn tiền trong 7 ngày khi hủy vé".
+- Test analysis ra test condition C7 gắn với R7 và risk RK3 "hoàn tiền sai".
+- Test design ra test case T7a, T7b gắn với C7.
+- Chạy: T7a pass, T7b fail, mở defect D21 gắn với T7b.
+- Báo cáo đọc được: R7 đã có test phủ, chưa đạt vì D21 còn mở, RK3 vẫn còn residual risk.
+- Khi R7 đổi thành "hoàn tiền trong 5 ngày", lần ngược từ R7 biết ngay C7, T7a, T7b phải sửa (impact của thay đổi).
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "requirements are covered" → traceability test case ↔ requirement.
+- Đề nói "residual risk" → traceability **mọi** risk ↔ test result.
+- Đề nói "impact of changes", "audit", "IT governance", "progress against business goals" → đều là giá trị của traceability.
+- **Bẫy:** đề mẫu B câu 6 có lựa chọn "trace risk đã mitigate với test case đã pass để xác định residual risk"; sai vì phải trace tất cả risk với test result, risk nào không có test pass mới lộ ra là residual risk.
+- **Bẫy:** cũng câu đó, "trace tester với test case fail để đo kỹ năng tester" và "trace risk với test condition để quyết định risk nào đáng test" đều sai; đáp án là trace user requirement với test result để đo tiến độ so với mục tiêu kinh doanh.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 1.4.4; đề mẫu B câu 6.
+
+### Lợi ích và bất lợi của tính độc lập trong test khác nhau thế nào (FL-1.5.3)
+
+Theo syllabus CTFL v4.0.1 mục 1.5.3, cùng một đặc điểm "tester đứng tách khỏi tác giả" sinh ra hai mặt:
+- **Lợi ích** nói về **chất lượng việc tìm defect**: người khác nền tảng, khác bias thấy được thứ tác giả không thấy.
+- **Bất lợi** nói về **quan hệ và trách nhiệm trong nhóm**: tách xa thì dễ cô lập, đối đầu, đổ lỗi.
+
+| | **Lợi ích** | **Bất lợi** |
+|---|---|---|
+| Ý chính | Tester độc lập dễ nhận ra loại failure và defect khác với developer nhờ khác nền tảng, góc nhìn kỹ thuật và bias | Tester độc lập có thể bị cô lập khỏi đội phát triển |
+| Vấn đề nằm ở | Cognitive bias của tác giả khác của tester (Salman 1995) | Khoảng cách giữa tester và developer |
+| Cách xử lý / dùng khi nào theo syllabus | Tester độc lập kiểm tra, phản biện, bác bỏ giả định của stakeholder khi đặc tả và hiện thực hệ thống | Syllabus không nêu cách khắc phục riêng; syllabus khuyên hầu hết dự án kết hợp nhiều mức độc lập: developer làm component và component integration testing, đội test làm system và system integration testing, đại diện kinh doanh làm acceptance testing |
+| Ngoại lệ / lưu ý syllabus nêu | Độc lập không thay được sự am hiểu: developer vẫn tìm được hiệu quả nhiều defect trong code của mình | Hậu quả cụ thể: thiếu cộng tác, vấn đề giao tiếp, quan hệ đối đầu; developer mất ý thức trách nhiệm chất lượng; tester bị coi là nút thắt, bị đổ lỗi chậm release |
+| Nguồn gốc / ví dụ syllabus dẫn | Bốn mức: tác giả (không độc lập), đồng nghiệp cùng đội (một phần), tester ngoài đội trong tổ chức (cao), tester ngoài tổ chức (rất cao) | Safety-critical có thể cần mức độc lập cao dù whole team approach có lợi (1.5.2) |
+
+**Ví dụ để phân biệt:**
+- Tester ngoài đội hỏi lại giả định "người dùng luôn có mạng khi thanh toán" mà dev và BA mặc định → đó là **lợi ích**.
+- Tester nền tảng nghiệp vụ kế toán bắt được lỗi làm tròn mà dev không để ý → đó là **lợi ích**.
+- Đội test ngồi tòa nhà khác, chỉ nói chuyện qua ticket, hai bên bắt đầu đổ lỗi nhau → đó là **bất lợi**.
+- Developer nghĩ "có QA lo rồi" nên không tự test → đó là **bất lợi**.
+
+**Mẹo nhận ra trong đề thi:**
+- Đề nói "different perspectives", "different biases", "challenge assumptions" → **lợi ích**.
+- Đề nói "isolated", "different location", "adversarial", "confrontational", "bottleneck", "blamed for delays", "developers think testers are accountable for quality" → **bất lợi**.
+- **Bẫy:** đề mẫu D câu 8 đưa "tester làm việc ở địa điểm khác developer" vào danh sách; nghe như dấu hiệu độc lập tốt nhưng đó là sự cô lập, thuộc bất lợi; đáp án chỉ gồm phản biện giả định và bias khác nhau.
+- **Bẫy:** đề mẫu C câu 8: "developer quen code nên chỉ tìm được ít defect" sai (syllabus nói ngược lại); "độc lập bắt buộc phải là tester ngoài tổ chức" sai; "tester trong đội dễ bị đổ lỗi hơn" sai vì tester ngoài đội mới dễ bị cô lập và đổ lỗi.
+
+Nguồn: Syllabus CTFL v4.0.1, mục 1.5.2, 1.5.3; đề mẫu C câu 8, D câu 8.
+
 ## Kiểm tra cuối buổi
 
 10 câu (K1 2 · K2 8), bấm 12 phút.
