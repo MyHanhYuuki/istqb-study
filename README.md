@@ -35,3 +35,4 @@ Nơi lưu quá trình tự ôn thi ISTQB: kế hoạch, ghi chú bài học, câ
 
 - CTFL v4.0: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
 - Bảng thuật ngữ: https://glossary.istqb.org/
+- Bản lưu riêng tư syllabus và 4 đề mẫu (chỉ chủ repo mở được): https://github.com/MyHanhYuuki/istqb-tai-lieu-goc
