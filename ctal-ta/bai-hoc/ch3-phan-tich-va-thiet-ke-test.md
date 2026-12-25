@@ -680,11 +680,11 @@ Nguồn: CTAL-TA v4.0, mục 3.1.3
 While building a CRUD matrix for a library system, the test analyst notices that no function deletes the entity "Reservation". Which statement BEST describes this finding?<br>
 *Khi dựng CRUD matrix cho hệ thống thư viện, test analyst nhận thấy không function nào xóa entity "Reservation". Phát biểu nào mô tả phát hiện này ĐÚNG NHẤT?*
 
-a) It is a result of consistency testing and proves a data integrity defect in the deletion function<br>
-*Đây là kết quả của consistency testing và chứng minh có defect toàn vẹn dữ liệu ở chức năng xóa*
-
-b) It is an anomaly found by completeness testing that requires investigation<br>
+a) It is an anomaly found by completeness testing that requires investigation<br>
 *Đây là anomaly do completeness testing tìm ra, cần điều tra*
+
+b) It is a result of consistency testing and proves a data integrity defect in the deletion function<br>
+*Đây là kết quả của consistency testing và chứng minh có defect toàn vẹn dữ liệu ở chức năng xóa*
 
 c) It is a result of dynamic testing that reduces CRUD coverage to 75%<br>
 *Đây là kết quả dynamic testing làm CRUD coverage giảm còn 75%*
@@ -697,13 +697,13 @@ Select ONE option.<br>
 
 <details><summary>Đáp án / Answer</summary>
 
-**Đáp án: b** · K2 · TA-3.2.1
+**Đáp án: a** · K2 · TA-3.2.1
 
-b) is correct: completeness testing is static testing that checks whether C, R, U and D occur for every entity; a missing operation is an anomaly that requires investigation.<br>
-*b) đúng: completeness testing là static testing, kiểm mỗi entity có đủ C, R, U, D không; thiếu một thao tác là anomaly cần điều tra.*
+a) is correct: completeness testing is static testing that checks whether C, R, U and D occur for every entity; a missing operation is an anomaly that requires investigation.<br>
+*a) đúng: completeness testing là static testing, kiểm mỗi entity có đủ C, R, U, D không; thiếu một thao tác là anomaly cần điều tra.*
 
-a) consistency testing is dynamic and checks how functions interact; an anomaly is not yet a proven defect.<br>
-*a) consistency testing là dynamic, kiểm các function tương tác; anomaly chưa phải defect đã chứng minh.*
+b) consistency testing is dynamic and checks how functions interact; an anomaly is not yet a proven defect.<br>
+*b) consistency testing là dynamic, kiểm các function tương tác; anomaly chưa phải defect đã chứng minh.*
 
 c) the finding comes from analyzing the matrix, which is static, and CRUD coverage is measured on executed operations.<br>
 *c) phát hiện đến từ phân tích matrix, là static, và CRUD coverage đo trên thao tác đã chạy.*
@@ -828,8 +828,8 @@ A full decision table has the conditions Member (Y/N), Amount ≥ 100 (Y/N) and 
 What can the test analyst conclude?<br>
 *Test analyst có thể kết luận gì?*
 
-a) The checksum is 12, so the minimized table is complete, consistent and has no overlapping rules<br>
-*Checksum là 12, nên bảng rút gọn đầy đủ, nhất quán và không có rule chồng lấn*
+a) The checksum is 12, so the minimized table is complete, consistent and has no overlaps<br>
+*Checksum là 12, nên bảng rút gọn đầy đủ, nhất quán và không có chồng lấn*
 
 b) The checksum is 12, but R3 overlaps R4 and the combination (Y, N, Voucher) is missing<br>
 *Checksum là 12, nhưng R3 chồng lấn R4 và thiếu tổ hợp (Y, N, Voucher)*
