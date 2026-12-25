@@ -287,27 +287,27 @@ What should the TAE recommend?<br>
 a) Move `order_api.py` into the core libraries layer so tests can reuse it<br>
 *a) Chuyển `order_api.py` vào core libraries layer để test dùng lại được*
 
-b) Add a refund function to the business logic layer and call it from the test<br>
-*b) Thêm hàm refund vào business logic layer và gọi hàm đó từ test*
+b) Keep the direct call, because the core library is independent of the SUT<br>
+*b) Giữ lời gọi trực tiếp, vì core library độc lập với SUT*
 
 c) Add a dedicated layer for refund calls, placed between the test scripts and the core libraries<br>
 *c) Thêm một layer riêng cho các lời gọi refund, đặt giữa test scripts và core libraries*
 
-d) Keep the direct call, because the core library is independent of the SUT<br>
-*d) Giữ lời gọi trực tiếp, vì core library độc lập với SUT*
+d) Add a refund function to the business logic layer and call it from the test<br>
+*d) Thêm hàm refund vào business logic layer và gọi hàm đó từ test*
 
 Select ONE option.<br>
 *Chọn MỘT đáp án.*
 
 <details><summary>Đáp án / Answer</summary>
 
-**Đáp án: b** · K3 · TAE-3.1.3
+**Đáp án: d** · K3 · TAE-3.1.3
 
-b) is correct: test scripts call the business logic layer and should not call the core libraries directly; the refund endpoint is SUT-specific, so it belongs in business logic.<br>
-*b) đúng: test script gọi business logic layer, không gọi thẳng core libraries; endpoint refund là riêng của SUT nên thuộc business logic.*
+d) is correct: test scripts call the business logic layer and should not call the core libraries directly; the refund endpoint is SUT-specific, so it belongs in business logic.<br>
+*d) đúng: test script gọi business logic layer, không gọi thẳng core libraries; endpoint refund là riêng của SUT nên thuộc business logic.*
 
-a) would put SUT-dependent code into the SUT-independent layer; c) adds layers, while the syllabus recommends keeping few layers; d) keeps the violation.<br>
-*a) đưa code phụ thuộc SUT vào layer độc lập SUT; c) thêm layer, trong khi syllabus khuyên giữ ít layer; d) giữ nguyên vi phạm.*
+a) would put SUT-dependent code into the SUT-independent layer; c) adds layers, while the syllabus recommends keeping few layers; b) keeps the violation.<br>
+*a) đưa code phụ thuộc SUT vào layer độc lập SUT; c) thêm layer, trong khi syllabus khuyên giữ ít layer; b) giữ nguyên vi phạm.*
 
 Nguồn: CTAL-TAE v2.0, mục 3.1.3
 </details>
@@ -392,11 +392,11 @@ After a redesign, the locator of the "Pay" button changed. It is used in 40 test
 a) Introduce a singleton so that one browser driver communicates with the SUT<br>
 *a) Dùng singleton để một browser driver giao tiếp với SUT*
 
-b) Introduce a page model that holds the locator in one place<br>
-*b) Dùng page model giữ locator ở một chỗ*
+b) Record the 40 scripts again with a capture tool<br>
+*b) Ghi lại 40 script bằng tool capture*
 
-c) Record the 40 scripts again with a capture tool<br>
-*c) Ghi lại 40 script bằng tool capture*
+c) Introduce a page model that holds the locator in one place<br>
+*c) Dùng page model giữ locator ở một chỗ*
 
 d) Replace the button locator with a hard-coded wait<br>
 *d) Thay locator của nút bằng một hard-coded wait*
@@ -406,13 +406,13 @@ Select ONE option.<br>
 
 <details><summary>Đáp án / Answer</summary>
 
-**Đáp án: b** · K3 · TAE-3.1.5
+**Đáp án: c** · K3 · TAE-3.1.5
 
-b) is correct: with the page object model, a structure change needs an update only in the page model.<br>
-*b) đúng: với page object model, khi cấu trúc đổi chỉ cần sửa trong page model.*
+c) is correct: with the page object model, a structure change needs an update only in the page model.<br>
+*c) đúng: với page object model, khi cấu trúc đổi chỉ cần sửa trong page model.*
 
-a) ensures one driver but does not centralize locators; c) repeats the problem; d) does not address locators, and hard-coded waits can be a root cause of many test automation defects (8.1.2).<br>
-*a) bảo đảm một driver nhưng không gom locator; c) lặp lại vấn đề; d) không giải quyết locator, và hard-coded wait có thể là nguyên nhân gốc của nhiều defect automation (8.1.2).*
+a) ensures one driver but does not centralize locators; b) repeats the problem; d) does not address locators, and hard-coded waits can be a root cause of many test automation defects (8.1.2).<br>
+*a) bảo đảm một driver nhưng không gom locator; b) lặp lại vấn đề; d) không giải quyết locator, và hard-coded wait có thể là nguyên nhân gốc của nhiều defect automation (8.1.2).*
 
 Nguồn: CTAL-TAE v2.0, mục 3.1.5, 8.1.2
 </details>

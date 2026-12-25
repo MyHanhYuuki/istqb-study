@@ -151,7 +151,7 @@ def test_profile_update(page, customer):
 A TAE plans a three-week pilot for a new web automation tool. Which plan BEST follows the syllabus guidelines?<br>
 *Một TAE lập kế hoạch pilot ba tuần cho một tool tự động hóa web mới. Kế hoạch nào theo hướng dẫn của syllabus TỐT NHẤT?*
 
-a) Automate every existing manual test first, then integrate the solution into CI/CD after the pilot<br>
+a) Automate the existing manual tests first, then integrate the solution into CI/CD after the pilot<br>
 *a) Tự động hóa mọi test thủ công hiện có trước, rồi tích hợp solution vào CI/CD sau pilot*
 
 b) Select a set of test cases, build prototypes, check progress periodically and try CI/CD integration during the pilot<br>
@@ -197,27 +197,27 @@ Which mitigation plan addresses ALL three observations?<br>
 a) Open additional firewall ports, add more RAM to the CI agent and rerun the failed tests<br>
 *a) Mở thêm cổng firewall, thêm RAM cho CI agent và chạy lại các test fail*
 
-b) Keep devices on adequate power, apply a device configuration plan for OS versions, and log at Info and Debug levels<br>
-*b) Giữ thiết bị có đủ nguồn điện, áp dụng kế hoạch cấu hình thiết bị cho phiên bản OS, và ghi log ở level Info và Debug*
+b) Replace the real devices with emulators and remove logging from the test scripts<br>
+*b) Thay thiết bị thật bằng emulator và bỏ logging khỏi test script*
 
 c) Package the testware in a shared repository, keep the devices on the latest OS version and log at the Fatal level to reduce noise<br>
 *c) Đóng gói testware vào repository dùng chung, giữ thiết bị ở phiên bản OS mới nhất và ghi log ở level Fatal để giảm nhiễu*
 
-d) Replace the real devices with emulators and remove logging from the test scripts<br>
-*d) Thay thiết bị thật bằng emulator và bỏ logging khỏi test script*
+d) Keep devices on adequate power, apply a device configuration plan for OS versions, and log at Info and Debug levels<br>
+*d) Giữ thiết bị có đủ nguồn điện, áp dụng kế hoạch cấu hình thiết bị cho phiên bản OS, và ghi log ở level Info và Debug*
 
 Select ONE option.<br>
 *Chọn MỘT đáp án.*
 
 <details><summary>Đáp án / Answer</summary>
 
-**Đáp án: b** · K4 · TAE-4.2.1
+**Đáp án: d** · K4 · TAE-4.2.1
 
-b) is correct: battery/power covers the stopping devices, a device configuration plan covers the unplanned OS update, and Info/Debug logging gives details for investigation.<br>
-*b) đúng: nguồn điện giải quyết thiết bị dừng, kế hoạch cấu hình thiết bị giải quyết việc tự cập nhật OS, log Info/Debug cho chi tiết để điều tra.*
+d) is correct: battery/power covers the stopping devices, a device configuration plan covers the unplanned OS update, and Info/Debug logging gives details for investigation.<br>
+*d) đúng: nguồn điện giải quyết thiết bị dừng, kế hoạch cấu hình thiết bị giải quyết việc tự cập nhật OS, log Info/Debug cho chi tiết để điều tra.*
 
-a) does not address power, updates or logging detail; c) logging only Fatal removes the details needed; d) removing logging makes analysis worse and is not a syllabus mitigation.<br>
-*a) không giải quyết nguồn, cập nhật hay chi tiết log; c) chỉ log Fatal làm mất chi tiết cần thiết; d) bỏ logging làm phân tích khó hơn và không phải cách giảm thiểu của syllabus.*
+a) does not address power, updates or logging detail; c) logging only Fatal removes the details needed; b) removing logging makes analysis worse and is not a syllabus mitigation.<br>
+*a) không giải quyết nguồn, cập nhật hay chi tiết log; c) chỉ log Fatal làm mất chi tiết cần thiết; b) bỏ logging làm phân tích khó hơn và không phải cách giảm thiểu của syllabus.*
 
 Nguồn: CTAL-TAE v2.0, mục 4.2.1
 </details>
@@ -260,8 +260,8 @@ Nguồn: CTAL-TAE v2.0, mục 4.2.1
 Which practice does the syllabus recommend to avoid hardcoding test data that changes frequently?<br>
 *Syllabus khuyến nghị thực hành nào để tránh hardcode test data hay thay đổi?*
 
-a) Copy the values into every test script that needs them<br>
-*a) Chép giá trị vào mọi test script cần dùng*
+a) Copy the values into the test scripts that need them<br>
+*a) Chép giá trị vào các test script cần dùng*
 
 b) Use data-driven testing with a common data source<br>
 *b) Dùng data-driven testing với một nguồn dữ liệu chung*
@@ -269,8 +269,8 @@ b) Use data-driven testing with a common data source<br>
 c) Store the values as comments in the test code<br>
 *c) Lưu giá trị dưới dạng comment trong code test*
 
-d) Add more input parameters to every method<br>
-*d) Thêm nhiều tham số đầu vào cho mọi hàm*
+d) Add more input parameters to the methods<br>
+*d) Thêm nhiều tham số đầu vào cho các hàm*
 
 Select ONE option.<br>
 *Chọn MỘT đáp án.*

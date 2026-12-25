@@ -220,27 +220,27 @@ Which recommendation is BEST?<br>
 a) Increase the fixed waits to 30 seconds<br>
 *a) Tăng các lần chờ cố định lên 30 giây*
 
-b) Subscribe to the "data-loaded" event and add a timeout mechanism<br>
-*b) Đăng ký event "data-loaded" và thêm cơ chế timeout*
+b) Replace the waits with polling without a timeout<br>
+*b) Thay các lần chờ bằng polling không có timeout*
 
 c) Subscribe to the "data-loaded" event without a timeout, since events are reliable<br>
 *c) Đăng ký event "data-loaded" mà không cần timeout, vì event là tin cậy*
 
-d) Replace the waits with polling without a timeout<br>
-*d) Thay các lần chờ bằng polling không có timeout*
+d) Subscribe to the "data-loaded" event and add a timeout mechanism<br>
+*d) Đăng ký event "data-loaded" và thêm cơ chế timeout*
 
 Select ONE option.<br>
 *Chọn MỘT đáp án.*
 
 <details><summary>Đáp án / Answer</summary>
 
-**Đáp án: b** · K4 · TAE-8.1.2
+**Đáp án: d** · K4 · TAE-8.1.2
 
-b) is correct: subscribing to SUT events is the most reliable option when the language and SUT support it, and a timeout is still required.<br>
-*b) đúng: đăng ký event của SUT là cách tin cậy nhất khi ngôn ngữ và SUT hỗ trợ, và vẫn cần timeout.*
+d) is correct: subscribing to SUT events is the most reliable option when the language and SUT support it, and a timeout is still required.<br>
+*d) đúng: đăng ký event của SUT là cách tin cậy nhất khi ngôn ngữ và SUT hỗ trợ, và vẫn cần timeout.*
 
-a) hard-coded waits remain a root cause of defects; c) and d) without a timeout the test may wait forever if there is a defect.<br>
-*a) hard-coded wait vẫn là nguyên nhân gốc của defect; c) và d) không có timeout thì test có thể chờ mãi khi có defect.*
+a) hard-coded waits remain a root cause of defects; b) and c) without a timeout the test may wait forever if there is a defect.<br>
+*a) hard-coded wait vẫn là nguyên nhân gốc của defect; b) và c) không có timeout thì test có thể chờ mãi khi có defect.*
 
 Nguồn: CTAL-TAE v2.0, mục 8.1.2
 </details>
@@ -250,10 +250,10 @@ Nguồn: CTAL-TAE v2.0, mục 8.1.2
 Five teams build TAFs on a shared core library. A new major version of a core dependency is released; it changes several APIs. What should the TAE recommend?<br>
 *Năm đội dựng TAF trên một core library dùng chung. Một version lớn mới của một dependency lõi ra mắt; nó đổi nhiều API. TAE nên đề xuất gì?*
 
-a) Update the dependency in the core libraries layer now, so that every team adopts it at once<br>
+a) Update the dependency in the core libraries layer now, so that the teams adopt it at once<br>
 *a) Cập nhật dependency ở core libraries layer lúc này, để các đội cùng áp dụng một lượt*
 
-b) Perform a pilot and an impact analysis first, then create an adoption plan<br>
+b) Pilot it and run an impact analysis first, then plan adoption<br>
 *b) Làm pilot và impact analysis trước, rồi lập kế hoạch áp dụng*
 
 c) Keep the old version to protect the existing tests from the API changes<br>
@@ -286,11 +286,11 @@ The SUT replaced its operating system libraries. The TAE has updated the core fu
 a) Run the full regression suite as the first check<br>
 *a) Chạy toàn bộ regression suite làm phép kiểm đầu tiên*
 
-b) Run a limited set of test scripts to measure the impact, then the full regression<br>
-*b) Chạy một tập test script giới hạn để đo tác động, rồi mới full regression*
+b) Release the change without testing, since the change is considered small<br>
+*b) Phát hành thay đổi mà không test, vì thay đổi được coi là nhỏ*
 
-c) Release the change without testing, since the change is considered small<br>
-*c) Phát hành thay đổi mà không test, vì thay đổi được coi là nhỏ*
+c) Run a limited set of test scripts to measure the impact, then the full regression<br>
+*c) Chạy một tập test script giới hạn để đo tác động, rồi mới full regression*
 
 d) Rewrite the affected test scripts before running them<br>
 *d) Viết lại các test script bị ảnh hưởng trước khi chạy*
@@ -300,13 +300,13 @@ Select ONE option.<br>
 
 <details><summary>Đáp án / Answer</summary>
 
-**Đáp án: b** · K3 · TAE-8.1.3
+**Đáp án: c** · K3 · TAE-8.1.3
 
-b) is correct: changes are made incrementally and measured with a limited run; a full regression run is the last step.<br>
-*b) đúng: thay đổi làm từng bước và đo bằng lần chạy giới hạn; full regression là bước cuối.*
+c) is correct: changes are made incrementally and measured with a limited run; a full regression run is the last step.<br>
+*c) đúng: thay đổi làm từng bước và đo bằng lần chạy giới hạn; full regression là bước cuối.*
 
-a) the full regression is the last step, not the first; c) any change, however trivial, may have a wide-ranging impact; d) is not incremental.<br>
-*a) full regression là bước cuối, không phải đầu; c) mọi thay đổi, dù nhỏ, có thể ảnh hưởng rộng; d) không làm từng bước.*
+a) the full regression is the last step, not the first; b) any change, however trivial, may have a wide-ranging impact; d) is not incremental.<br>
+*a) full regression là bước cuối, không phải đầu; b) mọi thay đổi, dù nhỏ, có thể ảnh hưởng rộng; d) không làm từng bước.*
 
 Nguồn: CTAL-TAE v2.0, mục 8.1.3
 </details>
@@ -319,27 +319,27 @@ A TAS has four functions that read values from different list-type controls: one
 a) Add a new specialized function for each new list-type control that the SUT introduces<br>
 *a) Thêm một hàm chuyên biệt mới cho mỗi control dạng danh sách mới mà SUT đưa vào*
 
-b) Consolidate them into fewer, more general functions that act on the control type<br>
-*b) Gộp lại thành ít hàm hơn, tổng quát hơn, làm việc theo loại control*
+b) Replace the functions with hard-coded values<br>
+*b) Thay các hàm bằng giá trị hardcode*
 
 c) Move the four functions into each test script<br>
 *c) Chuyển bốn hàm vào từng test script*
 
-d) Replace the functions with hard-coded values<br>
-*d) Thay các hàm bằng giá trị hardcode*
+d) Consolidate them into fewer, more general functions that act on the control type<br>
+*d) Gộp lại thành ít hàm hơn, tổng quát hơn, làm việc theo loại control*
 
 Select ONE option.<br>
 *Chọn MỘT đáp án.*
 
 <details><summary>Đáp án / Answer</summary>
 
-**Đáp án: b** · K3 · TAE-8.1.3
+**Đáp án: d** · K3 · TAE-8.1.3
 
-b) is correct: functions working on the same control type can be merged into fewer functions that give the same results with less maintenance.<br>
-*b) đúng: các hàm tác động lên cùng loại control có thể gộp thành ít hàm hơn, cùng kết quả và giảm bảo trì.*
+d) is correct: functions working on the same control type can be merged into fewer functions that give the same results with less maintenance.<br>
+*d) đúng: các hàm tác động lên cùng loại control có thể gộp thành ít hàm hơn, cùng kết quả và giảm bảo trì.*
 
-a) increases maintenance; c) duplicates code in scripts; d) contradicts avoiding hardcoding (4.3.1).<br>
-*a) tăng bảo trì; c) nhân bản code vào script; d) trái với việc tránh hardcoding (4.3.1).*
+a) increases maintenance; c) duplicates code in scripts; b) contradicts avoiding hardcoding (4.3.1).<br>
+*a) tăng bảo trì; c) nhân bản code vào script; b) trái với việc tránh hardcoding (4.3.1).*
 
 Nguồn: CTAL-TAE v2.0, mục 8.1.3, 4.3.1
 </details>

@@ -140,27 +140,27 @@ Which of the following is a LIMITATION of test automation rather than a disadvan
 a) An initial investment is needed to set up the test automation solution before benefits appear<br>
 *a) Cần đầu tư ban đầu để dựng test automation solution trước khi thấy lợi ích*
 
-b) Automated tests are limited to results that an automated test oracle can verify<br>
-*b) Automated test bị giới hạn ở những kết quả mà một automated test oracle xác minh được*
+b) Time is needed to develop and maintain the test automation solution<br>
+*b) Cần thời gian để phát triển và bảo trì test automation solution*
 
 c) Automated tests are rigid and adapt poorly to changes in the SUT<br>
 *c) Automated test cứng nhắc và kém thích nghi khi SUT thay đổi*
 
-d) Time is needed to develop and maintain the test automation solution<br>
-*d) Cần thời gian để phát triển và bảo trì test automation solution*
+d) Automated tests can only check results that an automated test oracle can verify<br>
+*d) Automated test chỉ kiểm được những kết quả mà một automated test oracle xác minh được*
 
 Select ONE option.<br>
 *Chọn MỘT đáp án.*
 
 <details><summary>Đáp án / Answer</summary>
 
-**Đáp án: b** · K2 · TAE-1.1.1
+**Đáp án: d** · K2 · TAE-1.1.1
 
-b) is correct: needing an automated test oracle is listed as a limitation.<br>
-*b) đúng: cần automated test oracle là một giới hạn được liệt kê.*
+d) is correct: needing an automated test oracle is listed as a limitation.<br>
+*d) đúng: cần automated test oracle là một giới hạn được liệt kê.*
 
-a), c) and d) are listed as disadvantages (cost, rigidity, maintenance time).<br>
-*a), c) và d) nằm trong danh sách nhược điểm (chi phí, độ cứng, thời gian bảo trì).*
+a), b) and c) are listed as disadvantages (cost, rigidity, maintenance time).<br>
+*a), b) và c) nằm trong danh sách nhược điểm (chi phí, độ cứng, thời gian bảo trì).*
 
 Nguồn: CTAL-TAE v2.0, mục 1.1.1
 </details>
@@ -212,11 +212,11 @@ A project follows the V-model. How does the syllabus recommend organizing test a
 a) One shared TAF introduced at the acceptance test level<br>
 *a) Một TAF dùng chung, đưa vào ở acceptance test level*
 
-b) A TAF for each test level, from component to acceptance<br>
-*b) Một TAF cho mỗi test level, từ component tới acceptance*
+b) A TAF built in parallel with the implementation phase and run in the verification phase<br>
+*b) Một TAF dựng song song với giai đoạn implementation và chạy ở giai đoạn verification*
 
-c) A TAF built in parallel with the implementation phase and run in the verification phase<br>
-*c) Một TAF dựng song song với giai đoạn implementation và chạy ở giai đoạn verification*
+c) A TAF per test level, component to acceptance<br>
+*c) Một TAF cho mỗi test level, component tới acceptance*
 
 d) No TAF, because the V-model relies on manual testing<br>
 *d) Không cần TAF, vì V-model dựa vào kiểm thử thủ công*
@@ -226,13 +226,13 @@ Select ONE option.<br>
 
 <details><summary>Đáp án / Answer</summary>
 
-**Đáp án: b** · K2 · TAE-1.2.1
+**Đáp án: c** · K2 · TAE-1.2.1
 
-b) is correct: providing a TAF for each test level is possible and recommended.<br>
-*b) đúng: có TAF cho mỗi test level là khả thi và được khuyến nghị.*
+c) is correct: providing a TAF for each test level is possible and recommended.<br>
+*c) đúng: có TAF cho mỗi test level là khả thi và được khuyến nghị.*
 
-a), c) and d) contradict the V-model description in the syllabus; "verification phase" belongs to the waterfall description.<br>
-*a), c) và d) trái với mô tả V-model trong syllabus; "giai đoạn verification" thuộc mô tả waterfall.*
+a), b) and d) contradict the V-model description in the syllabus; "verification phase" belongs to the waterfall description.<br>
+*a), b) và d) trái với mô tả V-model trong syllabus; "giai đoạn verification" thuộc mô tả waterfall.*
 
 Nguồn: CTAL-TAE v2.0, mục 1.2.1
 </details>
@@ -281,7 +281,7 @@ a) Consider a low-code or no-code solution<br>
 b) Build a custom framework in the same language as the SUT<br>
 *b) Tự xây framework bằng cùng ngôn ngữ với SUT*
 
-c) Postpone automation until every tester can program<br>
+c) Postpone automation until the testers can program<br>
 *c) Hoãn automation cho tới khi mọi tester đều biết lập trình*
 
 d) Select the tool with the largest number of features<br>

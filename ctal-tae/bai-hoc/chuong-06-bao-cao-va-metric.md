@@ -206,11 +206,11 @@ What is the BEST next step?<br>
 a) Log 412 defects in the defect management system<br>
 *a) Log 412 defect vào hệ thống quản lý defect*
 
-b) Analyze the SUT logs for a test environment outage during that period<br>
-*b) Phân tích SUT log xem test environment có bị ngắt trong khoảng đó không*
+b) Rewrite the failed tests with a different test automation approach such as KDT<br>
+*b) Viết lại các test fail bằng một approach automation khác, ví dụ KDT*
 
-c) Rewrite the failed tests with a different test automation approach such as KDT<br>
-*c) Viết lại các test fail bằng một approach automation khác, ví dụ KDT*
+c) Analyze the SUT logs for a test environment outage during that period<br>
+*c) Phân tích SUT log xem test environment có bị ngắt trong khoảng đó không*
 
 d) Remove the failed tests from the regression suite<br>
 *d) Bỏ các test fail khỏi regression suite*
@@ -220,13 +220,13 @@ Select ONE option.<br>
 
 <details><summary>Đáp án / Answer</summary>
 
-**Đáp án: b** · K4 · TAE-6.1.2
+**Đáp án: c** · K4 · TAE-6.1.2
 
-b) is correct: when the environment is unavailable, many tests fail at once; SUT logs show whether there was an outage at that time.<br>
-*b) đúng: khi môi trường không sẵn sàng, nhiều test fail cùng lúc; SUT log cho thấy có bị ngắt lúc đó không.*
+c) is correct: when the environment is unavailable, many tests fail at once; SUT logs show whether there was an outage at that time.<br>
+*c) đúng: khi môi trường không sẵn sàng, nhiều test fail cùng lúc; SUT log cho thấy có bị ngắt lúc đó không.*
 
-a) a defect is logged only when the SUT state is not as expected; c) and d) act before the root cause is known.<br>
-*a) chỉ log defect khi trạng thái SUT không như expected; c) và d) hành động khi chưa biết nguyên nhân gốc.*
+a) a defect is logged only when the SUT state is not as expected; b) and d) act before the root cause is known.<br>
+*a) chỉ log defect khi trạng thái SUT không như expected; b) và d) hành động khi chưa biết nguyên nhân gốc.*
 
 Nguồn: CTAL-TAE v2.0, mục 6.1.2
 </details>
@@ -272,7 +272,7 @@ Which stakeholder group usually puts more emphasis on product use related metric
 a) Management stakeholders, such as the program manager<br>
 *a) Management stakeholder, như program manager*
 
-b) Operational stakeholders, such as the product owner<br>
+b) Operational stakeholders, like the product owner<br>
 *b) Operational stakeholder, như product owner*
 
 c) Technical stakeholders, such as the scrum master<br>
