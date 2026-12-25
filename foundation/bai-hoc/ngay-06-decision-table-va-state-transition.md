@@ -2,8 +2,11 @@
 
 Giáo án buổi 6: luyện hai kỹ thuật black-box dạng mô hình, dựng và đọc bảng quyết định, đọc sơ đồ / bảng trạng thái, tính coverage và số test tối thiểu.
 
-- **Learning objective**: FL-4.2.3 (K3), FL-4.2.4 (K3)
-- **Thời lượng**: ≈ 120 phút
+- **Chứng chỉ**: CTFL v4.0.1
+- **Chương**: 4
+- **LO**: FL-4.2.3 (K3), FL-4.2.4 (K3)
+- **Loại**: lý thuyết
+- **Thời gian**: ≈ 120 phút
 - **Số câu trong đề liên quan**: 2 / 40 (2 K3); ở cả 4 đề mẫu A–D là câu 22 và 23
 - **Chuẩn bị**: [lý thuyết chương 4](../ly-thuyet/ch04-phan-tich-va-thiet-ke-test.md), [công thức decision table](../on-tap-nhanh/cong-thuc.md#3-decision-table), [công thức state transition](../on-tap-nhanh/cong-thuc.md#4-state-transition), giấy nháp để vẽ bảng và sơ đồ
 
@@ -112,7 +115,8 @@ Theo syllabus CTFL v4.0.1 mục 4.2.3, hai dạng bảng khác nhau ở kiểu g
 - Bảng toàn T / F → **limited-entry**.
 - Ô điều kiện ghi khoảng ("0-18", "> 65") hoặc tên nhóm → **extended-entry**.
 - **Bẫy:** đề mẫu D câu 22 có tuổi 0–18, 19–65, > 65 và kinh nghiệm 0–4, > 4; người 65 tuổi thuộc 19–65, người 66 tuổi thuộc > 65; xếp từng test có sẵn vào đúng cột rồi mới biết test nào phủ cột mới.
-- **Bẫy (kinh nghiệm):** không dùng công thức 2ⁿ cho bảng extended-entry.
+
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** Bẫy: không dùng công thức 2ⁿ cho bảng extended-entry.
 
 Nguồn: Syllabus CTFL v4.0.1, mục 4.2.3; đề mẫu D câu 22.
 
@@ -166,7 +170,8 @@ Theo syllabus CTFL v4.0.1 mục 4.2.3, decision table giúp tìm **gap** hoặc 
 - Đề hỏi "contradictory rules", "inconsistent" → tìm test data khớp **từ hai rule trở lên** có hành động khác nhau.
 - Đề hỏi "missing rule", "not covered by any rule", "incomplete" → tìm tổ hợp **không khớp** rule nào.
 - **Bẫy:** đề mẫu C câu 22 có phương án là tổ hợp không khớp rule nào; đó là thiếu rule, không chứng minh mâu thuẫn; đáp án là tổ hợp rơi đồng thời vào hai rule có hành động khác nhau.
-- **Bẫy (kinh nghiệm):** dấu "–" làm một rule khớp nhiều tổ hợp; muốn tìm mâu thuẫn, mở "–" thành cả T lẫn F rồi so từng cặp rule.
+
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** Bẫy: dấu "–" làm một rule khớp nhiều tổ hợp; muốn tìm mâu thuẫn, mở "–" thành cả T lẫn F rồi so từng cặp rule.
 
 Nguồn: Syllabus CTFL v4.0.1, mục 4.2.3; đề mẫu C câu 22.
 
@@ -369,9 +374,10 @@ Bước 5, kiểm tra chuỗi event có khả thi không:
 
 Làm trong 20 phút, không xem lời giải. Cả hai LO của ngày đều K3: 5 câu decision table, 5 câu state transition, phần lớn là bài tính.
 
-**Câu 1**
+**Câu 1** · K3 · FL-4.2.3
 
-A courier company selects the delivery option with the following decision table. The parcel weight is measured in kilograms with one decimal place.
+A courier company selects the delivery option with the following decision table. The parcel weight is measured in kilograms with one decimal place.<br>
+*Một công ty chuyển phát chọn phương án giao hàng theo decision table sau. Cân nặng bưu kiện được đo bằng kilogam với một chữ số thập phân.*
 
 | | R1 | R2 | R3 | R4 | R5 |
 |---|---|---|---|---|---|
@@ -380,7 +386,8 @@ A courier company selects the delivery option with the following decision table.
 | C3: Express delivery requested? | T | F | – | – | – |
 | A1: Delivery option | Same-day courier | Standard post | Air mail | Van | Freight |
 
-The following test cases have been executed:
+The following test cases have been executed:<br>
+*Các test case sau đã được thực thi:*
 
 | Test case | Weight | Destination | Express requested |
 |---|---|---|---|
@@ -390,44 +397,128 @@ The following test cases have been executed:
 | TC4 | 20.0 kg | International | Yes |
 | TC5 | 25.0 kg | Domestic | No |
 
-What decision table coverage do these test cases achieve?
+What decision table coverage do these test cases achieve?<br>
+*Các test case này đạt decision table coverage bao nhiêu?*
 
-a) 20%
+a) 20%<br>
+*20%*
 
-b) 60%
+b) 60%<br>
+*60%*
 
-c) 80%
+c) 80%<br>
+*80%*
 
-d) 100%
+d) 100%<br>
+*100%*
 
-Select ONE option.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Câu 2**
+<details><summary>Đáp án / Answer</summary>
 
-A zoo calculates the ticket price using four conditions:
+**Đáp án: c** · K3 · FL-4.2.3
 
-- C1: Is the visitor younger than 12?
-- C2: Is the visitor 65 or older?
-- C3: Does the visitor hold an annual pass?
-- C4: Is the visit on a weekend?
+Place each test in a column ("–" matches any value):<br>
+*Xếp từng test vào cột ("–" khớp mọi giá trị):*
 
-A full decision table is created, and then the columns containing infeasible combinations of conditions are removed.
+TC1: ≤ 5.0, Domestic, Express → R1.<br>
+*TC1: ≤ 5.0, Domestic, Express → R1.*
 
-How many coverage items does the resulting decision table have?
+TC2: 5.0 still belongs to "≤ 5.0", International → R3.<br>
+*TC2: 5.0 vẫn thuộc "≤ 5.0", International → R3.*
 
-a) 8
+TC3: 5.1 belongs to "5.1–20.0" → R4.<br>
+*TC3: 5.1 thuộc "5.1–20.0" → R4.*
 
-b) 12
+TC4: 20.0 belongs to "5.1–20.0" → R4 (same as TC3).<br>
+*TC4: 20.0 thuộc "5.1–20.0" → R4 (trùng TC3).*
 
-c) 14
+TC5: 25.0 belongs to "> 20.0" → R5.<br>
+*TC5: 25.0 thuộc "> 20.0" → R5.*
 
-d) 16
+Columns covered: R1, R3, R4, R5 → 4 / 5 = **80 %**; R2 is missing.<br>
+*Cột đã chạm: R1, R3, R4, R5 → 4 / 5 = **80 %**; thiếu R2.*
 
-Select ONE option.
+a) is wrong: 1 / 5 = 20 % treats "–" as "cannot match", so only TC1 fits R1.<br>
+*a) sai: 1 / 5 = 20 % là coi "–" như "không khớp được", nên chỉ TC1 vào được R1.*
 
-**Câu 3**
+b) is wrong: 3 / 5 = 60 % misreads 5.0 kg as belonging to 5.1–20.0 and places TC2 in R4.<br>
+*b) sai: 3 / 5 = 60 % là đọc nhầm 5.0 kg thuộc khoảng 5.1–20.0, xếp TC2 vào R4.*
 
-An online learning platform decides on course refunds with the following decision table:
+d) is wrong: 5 / 5 counts tests, not columns; TC3 and TC4 are in the same column.<br>
+*d) sai: 5 / 5 là đếm số test, không đếm cột; TC3 và TC4 cùng cột.*
+
+Nguồn: CTFL v4.0.1, mục 4.2.3
+</details>
+
+**Câu 2** · K3 · FL-4.2.3
+
+A zoo calculates the ticket price using four conditions:<br>
+*Một sở thú tính giá vé dựa trên bốn điều kiện:*
+
+- C1: Is the visitor younger than 12?<br>
+  *C1: Khách có dưới 12 tuổi không?*
+
+- C2: Is the visitor 65 or older?<br>
+  *C2: Khách có từ 65 tuổi trở lên không?*
+
+- C3: Does the visitor hold an annual pass?<br>
+  *C3: Khách có vé năm (annual pass) không?*
+
+- C4: Is the visit on a weekend?<br>
+  *C4: Chuyến tham quan có vào cuối tuần không?*
+
+A full decision table is created, and then the columns containing infeasible combinations of conditions are removed.<br>
+*Một decision table đầy đủ được lập, sau đó các cột chứa tổ hợp điều kiện không khả thi bị loại bỏ.*
+
+How many coverage items does the resulting decision table have?<br>
+*Decision table thu được có bao nhiêu coverage item?*
+
+a) 8<br>
+*8*
+
+b) 12<br>
+*12*
+
+c) 14<br>
+*14*
+
+d) 16<br>
+*16*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: b** · K3 · FL-4.2.3
+
+Full table: 4 Boolean conditions → 2⁴ = 16 columns.<br>
+*Bảng đầy đủ: 4 điều kiện Boolean → 2⁴ = 16 cột.*
+
+Infeasible: younger than 12 and 65 or older at the same time (C1 = T and C2 = T), with the 2 × 2 = 4 combinations of C3 and C4 → 4 columns.<br>
+*Không khả thi: vừa dưới 12 tuổi vừa từ 65 tuổi (C1 = T và C2 = T), với 2 × 2 = 4 tổ hợp của C3, C4 → 4 cột.*
+
+Coverage items = feasible columns = 16 − 4 = **12**.<br>
+*Coverage item = cột khả thi = 16 − 4 = **12**.*
+
+a) is wrong: 8 = 2³ merges the two age conditions into one; the question gives 4 separate conditions.<br>
+*a) sai: 8 = 2³ là gộp hai điều kiện tuổi thành một; đề cho 4 điều kiện riêng.*
+
+c) is wrong: 14 removes only 2 columns and forgets that the infeasible combination repeats for every value of C3 and C4.<br>
+*c) sai: 14 là chỉ bỏ 2 cột, quên rằng tổ hợp không khả thi lặp lại với mọi giá trị của C3 và C4.*
+
+d) is wrong: 16 is the full table before removing infeasible columns.<br>
+*d) sai: 16 là bảng đầy đủ, chưa bỏ cột không khả thi.*
+
+Nguồn: CTFL v4.0.1, mục 4.2.3
+</details>
+
+**Câu 3** · K3 · FL-4.2.3
+
+An online learning platform decides on course refunds with the following decision table:<br>
+*Một nền tảng học trực tuyến quyết định hoàn tiền khóa học theo decision table sau:*
 
 | | R1 | R2 | R3 | R4 |
 |---|---|---|---|---|
@@ -436,21 +527,53 @@ An online learning platform decides on course refunds with the following decisio
 | C3: Course bought with a discount coupon? | – | F | – | T |
 | A1: Refund | Full | 50% | None | 50% |
 
-Which of the following statements about this decision table is TRUE?
+Which of the following statements about this decision table is TRUE?<br>
+*Phát biểu nào sau đây về decision table này là ĐÚNG?*
 
-a) A request made after 20 days, with 50% of the content viewed, for a course bought with a coupon, matches two rules with different actions
+a) A request made after 20 days, with 50% of the content viewed, for a course bought with a coupon, matches two rules with different actions<br>
+*Một yêu cầu gửi sau 20 ngày, đã xem 50% nội dung, cho khóa học mua bằng mã giảm giá, khớp hai rule với hai hành động khác nhau*
 
-b) A request made within 14 days, with 50% of the content viewed, for a course bought with a coupon, is not covered by any rule
+b) A request made within 14 days, with 50% of the content viewed, for a course bought with a coupon, is not covered by any rule<br>
+*Một yêu cầu gửi trong vòng 14 ngày, đã xem 50% nội dung, cho khóa học mua bằng mã giảm giá, không được rule nào bao phủ*
 
-c) A request made after 20 days, with 10% of the content viewed, for a course bought without a coupon, matches two rules with different actions
+c) A request made after 20 days, with 10% of the content viewed, for a course bought without a coupon, matches two rules with different actions<br>
+*Một yêu cầu gửi sau 20 ngày, đã xem 10% nội dung, cho khóa học mua không dùng mã giảm giá, khớp hai rule với hai hành động khác nhau*
 
-d) A request made within 14 days, with 10% of the content viewed, for a course bought with a coupon, matches two rules with different actions
+d) A request made within 14 days, with 10% of the content viewed, for a course bought with a coupon, matches two rules with different actions<br>
+*Một yêu cầu gửi trong vòng 14 ngày, đã xem 10% nội dung, cho khóa học mua bằng mã giảm giá, khớp hai rule với hai hành động khác nhau*
 
-Select ONE option.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Câu 4**
+<details><summary>Đáp án / Answer</summary>
 
-A phone shop calculates the trade-in value of a used phone with the following decision table. The device age is given in whole years.
+**Đáp án: a** · K3 · FL-4.2.3
+
+Write the T/F values and check each column; "–" matches any value:<br>
+*Viết T/F rồi dò từng cột, "–" khớp mọi giá trị:*
+
+a) (F, F, T): matches R3 (None) and R4 (50 %) → two different actions → a **contradiction**.<br>
+*a) (F, F, T): khớp R3 (None) và R4 (50 %) → hai hành động khác nhau → **contradiction**.*
+
+b) (T, F, T): R2 needs C3 = F, so it does not match; R4 matches (C1 "–", C2 F, C3 T) → there is a rule, nothing is missing.<br>
+*b) (T, F, T): R2 cần C3 = F nên không khớp; R4 khớp (C1 "–", C2 F, C3 T) → có rule, không phải thiếu.*
+
+c) (F, T, F): R3 and R4 both need C2 = F, R1 and R2 need C1 = T → no column matches; this is an **omission**, not a contradiction.<br>
+*c) (F, T, F): R3 và R4 đều cần C2 = F, R1 và R2 cần C1 = T → không khớp cột nào; đây là **omission**, không phải contradiction.*
+
+d) (T, T, T): matches only R1.<br>
+*d) (T, T, T): chỉ khớp R1.*
+
+Tip: for a column with "–", replace "–" with each value and check whether that combination falls into another column with a different action.<br>
+*Mẹo: với cột có "–", thay "–" bằng từng giá trị rồi xem tổ hợp đó có rơi vào cột khác với hành động khác không.*
+
+Nguồn: CTFL v4.0.1, mục 4.2.3
+</details>
+
+**Câu 4** · K3 · FL-4.2.3
+
+A phone shop calculates the trade-in value of a used phone with the following decision table. The device age is given in whole years.<br>
+*Một cửa hàng điện thoại tính giá trị thu cũ của một điện thoại đã dùng theo decision table sau. Tuổi thiết bị tính bằng số năm nguyên.*
 
 | | R1 | R2 | R3 | R4 | R5 |
 |---|---|---|---|---|---|
@@ -458,45 +581,119 @@ A phone shop calculates the trade-in value of a used phone with the following de
 | C2: Screen damaged? | F | T | F | T | – |
 | A1: Trade-in value | 60% | 30% | 40% | 10% | 0% |
 
-The following test cases have been executed:
+The following test cases have been executed:<br>
+*Các test case sau đã được thực thi:*
 
-- TC1: 1 year old, screen not damaged
-- TC2: 4 years old, screen damaged
-- TC3: 6 years old, screen damaged
+- TC1: 1 year old, screen not damaged<br>
+  *TC1: 1 năm tuổi, màn hình không vỡ*
 
-Which TWO additional test cases would EACH increase the decision table coverage?
+- TC2: 4 years old, screen damaged<br>
+  *TC2: 4 năm tuổi, màn hình vỡ*
 
-a) 0 years old, screen not damaged
+- TC3: 6 years old, screen damaged<br>
+  *TC3: 6 năm tuổi, màn hình vỡ*
 
-b) 2 years old, screen not damaged
+Which TWO additional test cases would EACH increase the decision table coverage?<br>
+*HAI test case bổ sung nào mà MỖI test case đều làm tăng decision table coverage?*
 
-c) 4 years old, screen damaged
+a) 0 years old, screen not damaged<br>
+*0 năm tuổi, màn hình không vỡ*
 
-d) 1 year old, screen damaged
+b) 2 years old, screen not damaged<br>
+*2 năm tuổi, màn hình không vỡ*
 
-e) 5 years old, screen not damaged
+c) 4 years old, screen damaged<br>
+*4 năm tuổi, màn hình vỡ*
 
-Select TWO options.
+d) 1 year old, screen damaged<br>
+*1 năm tuổi, màn hình vỡ*
 
-**Câu 5**
+e) 5 years old, screen not damaged<br>
+*5 năm tuổi, màn hình không vỡ*
 
-A full limited-entry decision table with four conditions has been created. Four of its columns contain infeasible combinations of conditions; the table has not been minimized. Eleven test cases have been executed, and together they exercise nine different feasible columns.
+Select TWO options.<br>
+*Chọn HAI đáp án.*
 
-What decision table coverage do these test cases achieve?
+<details><summary>Đáp án / Answer</summary>
 
-a) 56%
+**Đáp án: b, d** · K3 · FL-4.2.3
 
-b) 69%
+Columns covered: TC1 → R1, TC2 → R4, TC3 → R5 ("–" in C2). Not covered: R2, R3.<br>
+*Cột đã chạm: TC1 → R1, TC2 → R4, TC3 → R5 ("–" ở C2). Chưa chạm: R2, R3.*
 
-c) 75%
+b) 2 years, screen not damaged → R3 (2 is the lower boundary of "2–4 years") → coverage increases.<br>
+*b) 2 năm, không vỡ màn hình → R3 (2 là biên dưới của "2–4 years") → tăng coverage.*
 
-d) 92%
+d) 1 year, screen damaged → R2 → coverage increases.<br>
+*d) 1 năm, vỡ màn hình → R2 → tăng coverage.*
 
-Select ONE option.
+a) is wrong: 0 years, not damaged → R1, already covered by TC1.<br>
+*a) sai: 0 năm, không vỡ → R1, đã có TC1.*
 
-**Câu 6**
+c) is wrong: 4 years, damaged → R4, same as TC2.<br>
+*c) sai: 4 năm, vỡ → R4, trùng TC2.*
 
-A washing machine is modeled by the following state transition diagram. Every test case starts in the Idle state and ends when the Done state or the Error state is reached.
+e) is wrong: 5 years → R5, already covered by TC3; C2 is irrelevant in this column.<br>
+*e) sai: 5 năm → R5, đã có TC3; C2 không ảnh hưởng ở cột này.*
+
+Adding both b and d: 5 / 5 = 100 %.<br>
+*Thêm cả b và d: 5 / 5 = 100 %.*
+
+Nguồn: CTFL v4.0.1, mục 4.2.3
+</details>
+
+**Câu 5** · K3 · FL-4.2.3
+
+A full limited-entry decision table with four conditions has been created. Four of its columns contain infeasible combinations of conditions; the table has not been minimized. Eleven test cases have been executed, and together they exercise nine different feasible columns.<br>
+*Một limited-entry decision table đầy đủ với bốn điều kiện đã được lập. Bốn cột của bảng chứa tổ hợp điều kiện không khả thi; bảng chưa được rút gọn. Mười một test case đã được thực thi, và cùng nhau chúng thực thi chín cột khả thi khác nhau.*
+
+What decision table coverage do these test cases achieve?<br>
+*Các test case này đạt decision table coverage bao nhiêu?*
+
+a) 56%<br>
+*56%*
+
+b) 69%<br>
+*69%*
+
+c) 75%<br>
+*75%*
+
+d) 92%<br>
+*92%*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: c** · K3 · FL-4.2.3
+
+Denominator: 2⁴ = 16 columns, minus 4 infeasible columns → 12 feasible columns.<br>
+*Mẫu số: 2⁴ = 16 cột, bỏ 4 cột không khả thi → 12 cột khả thi.*
+
+Numerator: the number of **distinct** columns exercised = 9.<br>
+*Tử số: số cột **khác nhau** đã chạy = 9.*
+
+Coverage = 9 / 12 = **75 %**.<br>
+*Coverage = 9 / 12 = **75 %**.*
+
+a) is wrong: 9 / 16 = 56 % keeps the infeasible columns in the denominator.<br>
+*a) sai: 9 / 16 = 56 % là để cột không khả thi trong mẫu số.*
+
+b) is wrong: 11 / 16 = 69 % counts tests instead of columns and also keeps the infeasible columns in the denominator.<br>
+*b) sai: 11 / 16 = 69 % vừa đếm test thay cho cột, vừa để cột không khả thi trong mẫu số.*
+
+d) is wrong: 11 / 12 = 92 % counts test cases instead of columns.<br>
+*d) sai: 11 / 12 = 92 % là đếm số test case thay cho số cột.*
+
+Nguồn: CTFL v4.0.1, mục 4.2.3
+</details>
+
+**Câu 6** · K3 · FL-4.2.4
+
+A washing machine is modeled by the following state transition diagram. Every test case starts in the Idle state and ends when the Done state or the Error state is reached.<br>
+*Một máy giặt được mô hình hóa bằng state transition diagram sau. Mọi test case bắt đầu ở trạng thái Idle và kết thúc khi tới trạng thái Done hoặc Error.*
 
 ```mermaid
 stateDiagram-v2
@@ -513,21 +710,62 @@ stateDiagram-v2
     Error --> [*]
 ```
 
-What is the MINIMUM number of test cases needed to achieve 100% valid transitions coverage?
+What is the MINIMUM number of test cases needed to achieve 100% valid transitions coverage?<br>
+*Số test case TỐI THIỂU cần để đạt 100% valid transitions coverage là bao nhiêu?*
 
-a) 2
+a) 2<br>
+*2*
 
-b) 3
+b) 3<br>
+*3*
 
-c) 4
+c) 4<br>
+*4*
 
-d) 8
+d) 8<br>
+*8*
 
-Select ONE option.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Câu 7**
+<details><summary>Đáp án / Answer</summary>
 
-A prepaid transit card is modeled by the following state transition diagram. The fare of one ride is 2 EUR. Initially the card is Inactive and its balance is 0. The event topUp(x) adds x EUR.
+**Đáp án: b** · K3 · FL-4.2.4
+
+8 valid transitions: start, pause, resume, cancel, washDone, waterLeak, spinDone, imbalance.<br>
+*8 transition hợp lệ: start, pause, resume, cancel, washDone, waterLeak, spinDone, imbalance.*
+
+Transitions into a final state: spinDone (→ Done), waterLeak (→ Error), imbalance (→ Error) → 3 transitions, and each test can contain only one → at least 3 tests are needed.<br>
+*Transition đi vào trạng thái kết thúc: spinDone (→ Done), waterLeak (→ Error), imbalance (→ Error) → 3 transition, mỗi test chỉ chứa được một → cần ít nhất 3 test.*
+
+Three tests are enough, because cancel returns to Idle and resume returns to Washing:<br>
+*Ba test là đủ, vì cancel quay về Idle và resume quay về Washing:*
+
+TC1: start, pause, cancel, start, pause, resume, washDone, spinDone.<br>
+*TC1: start, pause, cancel, start, pause, resume, washDone, spinDone.*
+
+TC2: start, washDone, imbalance.<br>
+*TC2: start, washDone, imbalance.*
+
+TC3: start, waterLeak.<br>
+*TC3: start, waterLeak.*
+
+a) is wrong: 2 is the number of final states; Error has two incoming transitions, so they need separate tests.<br>
+*a) sai: 2 là số trạng thái kết thúc; Error có hai transition đi vào nên phải tách test.*
+
+c) is wrong: the cancel / resume loops do not need separate tests; they fit into TC1.<br>
+*c) sai: vòng cancel / resume không cần test riêng, gom được vào TC1.*
+
+d) is wrong: 8 is the number of valid transitions, not the number of tests.<br>
+*d) sai: 8 là số transition hợp lệ, không phải số test.*
+
+Nguồn: CTFL v4.0.1, mục 4.2.4
+</details>
+
+**Câu 7** · K3 · FL-4.2.4
+
+A prepaid transit card is modeled by the following state transition diagram. The fare of one ride is 2 EUR. Initially the card is Inactive and its balance is 0. The event topUp(x) adds x EUR.<br>
+*Một thẻ đi lại trả trước được mô hình hóa bằng state transition diagram sau. Giá một lượt đi là 2 EUR. Ban đầu thẻ ở trạng thái Inactive và số dư là 0. Event topUp(x) cộng thêm x EUR.*
 
 ```mermaid
 stateDiagram-v2
@@ -539,21 +777,53 @@ stateDiagram-v2
     Active --> Inactive : T5 refund / balance = 0
 ```
 
-Which of the following test cases, given as sequences of events, achieves the HIGHEST valid transitions coverage?
+Which of the following test cases, given as sequences of events, achieves the HIGHEST valid transitions coverage?<br>
+*Test case nào sau đây, cho dưới dạng chuỗi event, đạt valid transitions coverage CAO NHẤT?*
 
-a) topUp(5), tap, tap, tap, topUp(4), refund
+a) topUp(5), tap, tap, tap, topUp(4), refund<br>
+*topUp(5), tap, tap, tap, topUp(4), refund*
 
-b) topUp(4), tap, tap, tap, topUp(1), refund
+b) topUp(4), tap, tap, tap, topUp(1), refund<br>
+*topUp(4), tap, tap, tap, topUp(1), refund*
 
-c) topUp(2), tap, tap, topUp(2), tap
+c) topUp(2), tap, tap, topUp(2), tap<br>
+*topUp(2), tap, tap, topUp(2), tap*
 
-d) topUp(6), tap, refund, topUp(1), tap
+d) topUp(6), tap, refund, topUp(1), tap<br>
+*topUp(6), tap, refund, topUp(1), tap*
 
-Select ONE option.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Câu 8**
+<details><summary>Đáp án / Answer</summary>
 
-An electric kettle is described by the following state table (an empty cell means an invalid transition). Every test case starts in the Off state.
+**Đáp án: a** · K3 · FL-4.2.4
+
+Track the balance after **every** event:<br>
+*Theo dõi số dư sau **từng** event:*
+
+a) topUp(5) T1 → 5 · tap T2 → 3 · tap T2 → 1 · tap T3 (1 < 2) → -1, Debt · topUp(4) T4 (-1 + 4 = 3 ≥ 0) → 3, Active · refund T5 → 0. Covers T1–T5 → 5 / 5 = **100 %**.<br>
+*a) topUp(5) T1 → 5 · tap T2 → 3 · tap T2 → 1 · tap T3 (1 < 2) → -1, Debt · topUp(4) T4 (-1 + 4 = 3 ≥ 0) → 3, Active · refund T5 → 0. Phủ T1–T5 → 5 / 5 = **100 %**.*
+
+b) topUp(4) → 4 · tap → 2 · tap → 0 · tap T3 → -2, Debt · topUp(1): -2 + 1 = -1 < 0, the guard is false → no valid transition, the sequence is **infeasible**; the part that can run covers only T1, T2, T3.<br>
+*b) topUp(4) → 4 · tap → 2 · tap → 0 · tap T3 → -2, Debt · topUp(1): -2 + 1 = -1 < 0, guard sai → không có transition hợp lệ, chuỗi **không khả thi**; phần chạy được chỉ phủ T1, T2, T3.*
+
+c) topUp(2) → 2 · tap T2 → 0 · tap T3 → -2 · topUp(2) T4 → 0 · tap T3 → -2 → T1, T2, T3, T4 = 80 %; refund is missing.<br>
+*c) topUp(2) → 2 · tap T2 → 0 · tap T3 → -2 · topUp(2) T4 → 0 · tap T3 → -2 → T1, T2, T3, T4 = 80 %; thiếu refund.*
+
+d) topUp(6) → 6 · tap T2 → 4 · refund T5 → 0, Inactive · topUp(1) T1 → 1 · tap T3 → -1 → T1, T2, T3, T5 = 80 %; T4 is missing.<br>
+*d) topUp(6) → 6 · tap T2 → 4 · refund T5 → 0, Inactive · topUp(1) T1 → 1 · tap T3 → -1 → T1, T2, T3, T5 = 80 %; thiếu T4.*
+
+Trap: b) looks like it has the most events, but it violates the guard of T4.<br>
+*Bẫy: b) trông đủ event nhất nhưng vi phạm guard của T4.*
+
+Nguồn: CTFL v4.0.1, mục 4.2.4
+</details>
+
+**Câu 8** · K3 · FL-4.2.4
+
+An electric kettle is described by the following state table (an empty cell means an invalid transition). Every test case starts in the Off state.<br>
+*Một ấm đun nước điện được mô tả bằng state table sau (ô trống nghĩa là invalid transition). Mọi test case bắt đầu ở trạng thái Off.*
 
 | State | powerOn | boiled | powerOff | timeout |
 |---|---|---|---|---|
@@ -561,27 +831,74 @@ An electric kettle is described by the following state table (an empty cell mean
 | Heating | | KeepWarm | Off | |
 | KeepWarm | Heating | | Off | Off |
 
-The following test cases have been executed:
+The following test cases have been executed:<br>
+*Các test case sau đã được thực thi:*
 
-- TC1: powerOn, boiled, timeout
-- TC2: powerOn, powerOff, boiled (the last event is expected to be rejected)
-- TC3: powerOn, boiled, powerOn, powerOn (the last event is expected to be rejected)
+- TC1: powerOn, boiled, timeout<br>
+  *TC1: powerOn, boiled, timeout*
 
-What all transitions coverage do these test cases achieve?
+- TC2: powerOn, powerOff, boiled (the last event is expected to be rejected)<br>
+  *TC2: powerOn, powerOff, boiled (event cuối được mong đợi là bị từ chối)*
 
-a) 42%
+- TC3: powerOn, boiled, powerOn, powerOn (the last event is expected to be rejected)<br>
+  *TC3: powerOn, boiled, powerOn, powerOn (event cuối được mong đợi là bị từ chối)*
 
-b) 50%
+What all transitions coverage do these test cases achieve?<br>
+*Các test case này đạt all transitions coverage bao nhiêu?*
 
-c) 58%
+a) 42%<br>
+*42%*
 
-d) 83%
+b) 50%<br>
+*50%*
 
-Select ONE option.
+c) 58%<br>
+*58%*
 
-**Câu 9**
+d) 83%<br>
+*83%*
 
-A support ticket system is modeled by the following state transition diagram. Every test case starts in the New state.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: c** · K3 · FL-4.2.4
+
+State table: 3 × 4 = 12 cells; 6 valid, 6 invalid.<br>
+*State table: 3 × 4 = 12 ô; 6 hợp lệ, 6 invalid.*
+
+TC1: Off–powerOn, Heating–boiled, KeepWarm–timeout (3 valid).<br>
+*TC1: Off–powerOn, Heating–boiled, KeepWarm–timeout (3 hợp lệ).*
+
+TC2: Off–powerOn (already covered), Heating–powerOff (new), tries the invalid Off–boiled.<br>
+*TC2: Off–powerOn (đã có), Heating–powerOff (mới), thử invalid Off–boiled.*
+
+TC3: Off–powerOn, Heating–boiled (already covered), KeepWarm–powerOn (new), tries the invalid Heating–powerOn.<br>
+*TC3: Off–powerOn, Heating–boiled (đã có), KeepWarm–powerOn (mới), thử invalid Heating–powerOn.*
+
+Valid transitions exercised: 5 (KeepWarm–powerOff is missing); invalid transitions tried: 2.<br>
+*Hợp lệ đã chạy: 5 (thiếu KeepWarm–powerOff); invalid đã thử: 2.*
+
+All transitions = (5 + 2) / 12 = 7 / 12 = **58 %**.<br>
+*All transitions = (5 + 2) / 12 = 7 / 12 = **58 %**.*
+
+a) is wrong: 5 / 12 = 42 % forgets the invalid transitions tried in the numerator.<br>
+*a) sai: 5 / 12 = 42 % là bỏ quên các invalid transition đã thử ở tử số.*
+
+b) is wrong: 6 / 12 = 50 % counts only one of the two invalid transitions tried.<br>
+*b) sai: 6 / 12 = 50 % là chỉ tính một trong hai invalid transition đã thử.*
+
+d) is wrong: 5 / 6 = 83 % is valid transitions coverage, not all transitions.<br>
+*d) sai: 5 / 6 = 83 % là valid transitions coverage, không phải all transitions.*
+
+Nguồn: CTFL v4.0.1, mục 4.2.4
+</details>
+
+**Câu 9** · K3 · FL-4.2.4
+
+A support ticket system is modeled by the following state transition diagram. Every test case starts in the New state.<br>
+*Một hệ thống ticket hỗ trợ được mô hình hóa bằng state transition diagram sau. Mọi test case bắt đầu ở trạng thái New.*
 
 ```mermaid
 stateDiagram-v2
@@ -597,26 +914,65 @@ stateDiagram-v2
     Closed --> [*]
 ```
 
-The following test cases have been executed:
+The following test cases have been executed:<br>
+*Các test case sau đã được thực thi:*
 
-- TC1: assign, start, fix, confirm
-- TC2: assign, start, askCustomer, noReplyFor7Days
+- TC1: assign, start, fix, confirm<br>
+  *TC1: assign, start, fix, confirm*
 
-What all states coverage and what valid transitions coverage do these test cases achieve?
+- TC2: assign, start, askCustomer, noReplyFor7Days<br>
+  *TC2: assign, start, askCustomer, noReplyFor7Days*
 
-a) All states 100%, valid transitions 75%
+What all states coverage and what valid transitions coverage do these test cases achieve?<br>
+*Các test case này đạt all states coverage và valid transitions coverage bao nhiêu?*
 
-b) All states 100%, valid transitions 50%
+a) All states 100%, valid transitions 75%<br>
+*All states 100%, valid transitions 75%*
 
-c) All states 83%, valid transitions 75%
+b) All states 100%, valid transitions 50%<br>
+*All states 100%, valid transitions 50%*
 
-d) All states 100%, valid transitions 100%
+c) All states 83%, valid transitions 75%<br>
+*All states 83%, valid transitions 75%*
 
-Select ONE option.
+d) All states 100%, valid transitions 100%<br>
+*All states 100%, valid transitions 100%*
 
-**Câu 10**
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-The door of an elevator is modeled by the following state transition diagram. Every test case starts in the Closed state.
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: a** · K3 · FL-4.2.4
+
+6 states: New, Assigned, InProgress, Waiting, Resolved, Closed; 8 valid transitions.<br>
+*6 trạng thái: New, Assigned, InProgress, Waiting, Resolved, Closed; 8 transition hợp lệ.*
+
+TC1 visits New, Assigned, InProgress, Resolved, Closed; covers assign, start, fix, confirm.<br>
+*TC1 đi qua New, Assigned, InProgress, Resolved, Closed; phủ assign, start, fix, confirm.*
+
+TC2 adds Waiting; it also covers askCustomer and noReplyFor7Days.<br>
+*TC2 thêm Waiting; phủ thêm askCustomer, noReplyFor7Days.*
+
+All states: 6 / 6 = **100 %**; valid transitions: 6 / 8 = **75 %** (customerReplies and reopen are missing).<br>
+*All states: 6 / 6 = **100 %**; valid transitions: 6 / 8 = **75 %** (thiếu customerReplies và reopen).*
+
+b) is wrong: 50 % = 4 / 8 counts the transitions of one test case only.<br>
+*b) sai: 50 % = 4 / 8 là chỉ tính transition của một test case.*
+
+c) is wrong: 5 / 6 = 83 % does not count the initial state New; the initial state is also a visited state.<br>
+*c) sai: 5 / 6 = 83 % là không tính trạng thái bắt đầu New; trạng thái ban đầu cũng là trạng thái đã đi qua.*
+
+d) is wrong: 100 % all states coverage does not imply 100 % valid transitions coverage; only the reverse holds.<br>
+*d) sai: đạt 100 % all states không suy ra 100 % valid transitions; chiều ngược lại mới đúng.*
+
+Nguồn: CTFL v4.0.1, mục 4.2.4
+</details>
+
+**Câu 10** · K3 · FL-4.2.4
+
+The door of an elevator is modeled by the following state transition diagram. Every test case starts in the Closed state.<br>
+*Cửa thang máy được mô hình hóa bằng state transition diagram sau. Mọi test case bắt đầu ở trạng thái Closed.*
 
 ```mermaid
 stateDiagram-v2
@@ -629,20 +985,50 @@ stateDiagram-v2
     Open --> Open : call / restart timer
 ```
 
-Which of the following test cases, given as sequences of events, achieves the HIGHEST valid transitions coverage?
+Which of the following test cases, given as sequences of events, achieves the HIGHEST valid transitions coverage?<br>
+*Test case nào sau đây, cho dưới dạng chuỗi event, đạt valid transitions coverage CAO NHẤT?*
 
-a) call, fullyOpen, call, timeout, fullyClosed, call, fullyOpen
+a) call, fullyOpen, call, timeout, fullyClosed, call, fullyOpen<br>
+*call, fullyOpen, call, timeout, fullyClosed, call, fullyOpen*
 
-b) call, fullyOpen, timeout, obstacle, fullyOpen, timeout, fullyClosed
+b) call, fullyOpen, timeout, obstacle, fullyOpen, timeout, fullyClosed<br>
+*call, fullyOpen, timeout, obstacle, fullyOpen, timeout, fullyClosed*
 
-c) call, fullyOpen, timeout, obstacle, timeout, fullyClosed
+c) call, fullyOpen, timeout, obstacle, timeout, fullyClosed<br>
+*call, fullyOpen, timeout, obstacle, timeout, fullyClosed*
 
-d) call, fullyOpen, timeout, obstacle, fullyOpen, call, timeout, fullyClosed
+d) call, fullyOpen, timeout, obstacle, fullyOpen, call, timeout, fullyClosed<br>
+*call, fullyOpen, timeout, obstacle, fullyOpen, call, timeout, fullyClosed*
 
-Select ONE option.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: d** · K3 · FL-4.2.4
+
+6 valid transitions: call (Closed → Opening), fullyOpen, timeout, fullyClosed, obstacle, call (Open → Open, a self-loop).<br>
+*6 transition hợp lệ: call (Closed → Opening), fullyOpen, timeout, fullyClosed, obstacle, call (Open → Open, vòng tự thân).*
+
+d) Closed → Opening → Open → Closing → Opening (obstacle) → Open → Open (call) → Closing → Closed: covers all 6 / 6 = **100 %**.<br>
+*d) Closed → Opening → Open → Closing → Opening (obstacle) → Open → Open (call) → Closing → Closed: phủ đủ 6 / 6 = **100 %**.*
+
+a) is wrong: it covers call (both transitions), fullyOpen, timeout, fullyClosed; obstacle is missing → 5 / 6.<br>
+*a) sai: phủ call (hai transition), fullyOpen, timeout, fullyClosed; thiếu obstacle → 5 / 6.*
+
+b) is wrong: it covers call from Closed, fullyOpen, timeout, obstacle, fullyClosed; the self-loop call in Open is missing → 5 / 6.<br>
+*b) sai: phủ call từ Closed, fullyOpen, timeout, obstacle, fullyClosed; thiếu vòng tự thân call ở Open → 5 / 6.*
+
+c) is wrong: after obstacle the door is in Opening, and the event timeout has no valid transition from Opening → the sequence is infeasible.<br>
+*c) sai: sau obstacle đang ở Opening, event timeout không có transition hợp lệ từ Opening → chuỗi không khả thi.*
+
+Trap: a self-loop is a separate transition; the same event name "call" in two states means two transitions.<br>
+*Bẫy: vòng tự thân (self-loop) là một transition riêng; cùng tên event "call" ở hai trạng thái là hai transition.*
+
+Nguồn: CTFL v4.0.1, mục 4.2.4
+</details>
+
+<details><summary>Bảng đáp án / Answer key</summary>
 
 | Câu | Đáp án | LO |
 |---|---|---|
@@ -656,108 +1042,6 @@ Select ONE option.
 | 8 | c | FL-4.2.4 |
 | 9 | a | FL-4.2.4 |
 | 10 | d | FL-4.2.4 |
-
-**Câu 1: c** (syllabus 4.2.3)
-
-- Xếp từng test vào cột ("–" khớp mọi giá trị):
-  - TC1: ≤ 5.0, Domestic, Express → R1.
-  - TC2: 5.0 vẫn thuộc "≤ 5.0", International → R3.
-  - TC3: 5.1 thuộc "5.1–20.0" → R4.
-  - TC4: 20.0 thuộc "5.1–20.0" → R4 (trùng TC3).
-  - TC5: 25.0 thuộc "> 20.0" → R5.
-- Cột đã chạm: R1, R3, R4, R5 → 4 / 5 = **80 %**; thiếu R2.
-- a) sai: 1 / 5 = 20 % là coi "–" như "không khớp được", nên chỉ TC1 vào được R1.
-- b) sai: 3 / 5 = 60 % là đọc nhầm 5.0 kg thuộc khoảng 5.1–20.0, xếp TC2 vào R4.
-- d) sai: 5 / 5 là đếm số test, không đếm cột; TC3 và TC4 cùng cột.
-
-**Câu 2: b** (syllabus 4.2.3)
-
-- Bảng đầy đủ: 4 điều kiện Boolean → 2⁴ = 16 cột.
-- Không khả thi: vừa dưới 12 tuổi vừa từ 65 tuổi (C1 = T và C2 = T), với 2 × 2 = 4 tổ hợp của C3, C4 → 4 cột.
-- Coverage item = cột khả thi = 16 − 4 = **12**.
-- a) sai: 8 = 2³ là gộp hai điều kiện tuổi thành một; đề cho 4 điều kiện riêng.
-- c) sai: 14 là chỉ bỏ 2 cột, quên rằng tổ hợp không khả thi lặp lại với mọi giá trị của C3 và C4.
-- d) sai: 16 là bảng đầy đủ, chưa bỏ cột không khả thi.
-
-**Câu 3: a** (syllabus 4.2.3, gap và contradiction)
-
-- Viết T/F rồi dò từng cột, "–" khớp mọi giá trị:
-  - a) (F, F, T): khớp R3 (None) và R4 (50 %) → hai hành động khác nhau → **contradiction**.
-  - b) (T, F, T): R2 cần C3 = F nên không khớp; R4 khớp (C1 "–", C2 F, C3 T) → có rule, không phải thiếu.
-  - c) (F, T, F): R3 và R4 đều cần C2 = F, R1 và R2 cần C1 = T → không khớp cột nào; đây là **omission**, không phải contradiction.
-  - d) (T, T, T): chỉ khớp R1.
-- Mẹo: với cột có "–", thay "–" bằng từng giá trị rồi xem tổ hợp đó có rơi vào cột khác với hành động khác không.
-
-**Câu 4: b, d** (syllabus 4.2.3)
-
-- Cột đã chạm: TC1 → R1, TC2 → R4, TC3 → R5 ("–" ở C2). Chưa chạm: R2, R3.
-- b) 2 năm, không vỡ màn hình → R3 (2 là biên dưới của "2–4 years") → tăng coverage.
-- d) 1 năm, vỡ màn hình → R2 → tăng coverage.
-- a) sai: 0 năm, không vỡ → R1, đã có TC1.
-- c) sai: 4 năm, vỡ → R4, trùng TC2.
-- e) sai: 5 năm → R5, đã có TC3; C2 không ảnh hưởng ở cột này.
-- Thêm cả b và d: 5 / 5 = 100 %.
-
-**Câu 5: c** (syllabus 4.2.3)
-
-- Mẫu số: 2⁴ = 16 cột, bỏ 4 cột không khả thi → 12 cột khả thi.
-- Tử số: số cột **khác nhau** đã chạy = 9.
-- Coverage = 9 / 12 = **75 %**.
-- a) sai: 9 / 16 = 56 % là để cột không khả thi trong mẫu số.
-- b) sai: 11 / 16 = 69 % vừa đếm test thay cho cột, vừa để cột không khả thi trong mẫu số.
-- d) sai: 11 / 12 = 92 % là đếm số test case thay cho số cột.
-
-**Câu 6: b** (syllabus 4.2.4)
-
-- 8 transition hợp lệ: start, pause, resume, cancel, washDone, waterLeak, spinDone, imbalance.
-- Transition đi vào trạng thái kết thúc: spinDone (→ Done), waterLeak (→ Error), imbalance (→ Error) → 3 transition, mỗi test chỉ chứa được một → cần ít nhất 3 test.
-- Ba test là đủ, vì cancel quay về Idle và resume quay về Washing:
-  - TC1: start, pause, cancel, start, pause, resume, washDone, spinDone.
-  - TC2: start, washDone, imbalance.
-  - TC3: start, waterLeak.
-- a) sai: 2 là số trạng thái kết thúc; Error có hai transition đi vào nên phải tách test.
-- c) sai: vòng cancel / resume không cần test riêng, gom được vào TC1.
-- d) sai: 8 là số transition hợp lệ, không phải số test.
-
-**Câu 7: a** (syllabus 4.2.4, guard condition)
-
-- Theo dõi số dư sau **từng** event:
-  - a) topUp(5) T1 → 5 · tap T2 → 3 · tap T2 → 1 · tap T3 (1 < 2) → -1, Debt · topUp(4) T4 (-1 + 4 = 3 ≥ 0) → 3, Active · refund T5 → 0. Phủ T1–T5 → 5 / 5 = **100 %**.
-  - b) topUp(4) → 4 · tap → 2 · tap → 0 · tap T3 → -2, Debt · topUp(1): -2 + 1 = -1 < 0, guard sai → không có transition hợp lệ, chuỗi **không khả thi**; phần chạy được chỉ phủ T1, T2, T3.
-  - c) topUp(2) → 2 · tap T2 → 0 · tap T3 → -2 · topUp(2) T4 → 0 · tap T3 → -2 → T1, T2, T3, T4 = 80 %; thiếu refund.
-  - d) topUp(6) → 6 · tap T2 → 4 · refund T5 → 0, Inactive · topUp(1) T1 → 1 · tap T3 → -1 → T1, T2, T3, T5 = 80 %; thiếu T4.
-- Bẫy: b) trông đủ event nhất nhưng vi phạm guard của T4 (dạng của đề mẫu B câu 23).
-
-**Câu 8: c** (syllabus 4.2.4, all transitions)
-
-- State table: 3 × 4 = 12 ô; 6 hợp lệ, 6 invalid.
-- TC1: Off–powerOn, Heating–boiled, KeepWarm–timeout (3 hợp lệ).
-- TC2: Off–powerOn (đã có), Heating–powerOff (mới), thử invalid Off–boiled.
-- TC3: Off–powerOn, Heating–boiled (đã có), KeepWarm–powerOn (mới), thử invalid Heating–powerOn.
-- Hợp lệ đã chạy: 5 (thiếu KeepWarm–powerOff); invalid đã thử: 2.
-- All transitions = (5 + 2) / 12 = 7 / 12 = **58 %**.
-- a) sai: 5 / 12 = 42 % là bỏ quên các invalid transition đã thử ở tử số.
-- b) sai: 6 / 12 = 50 % là chỉ tính một trong hai invalid transition đã thử.
-- d) sai: 5 / 6 = 83 % là valid transitions coverage, không phải all transitions.
-
-**Câu 9: a** (syllabus 4.2.4)
-
-- 6 trạng thái: New, Assigned, InProgress, Waiting, Resolved, Closed; 8 transition hợp lệ.
-- TC1 đi qua New, Assigned, InProgress, Resolved, Closed; phủ assign, start, fix, confirm.
-- TC2 thêm Waiting; phủ thêm askCustomer, noReplyFor7Days.
-- All states: 6 / 6 = **100 %**; valid transitions: 6 / 8 = **75 %** (thiếu customerReplies và reopen).
-- b) sai: 50 % = 4 / 8 là chỉ tính transition của một test case.
-- c) sai: 5 / 6 = 83 % là không tính trạng thái bắt đầu New; trạng thái ban đầu cũng là trạng thái đã đi qua.
-- d) sai: đạt 100 % all states không suy ra 100 % valid transitions; chiều ngược lại mới đúng.
-
-**Câu 10: d** (syllabus 4.2.4)
-
-- 6 transition hợp lệ: call (Closed → Opening), fullyOpen, timeout, fullyClosed, obstacle, call (Open → Open, vòng tự thân).
-- d) Closed → Opening → Open → Closing → Opening (obstacle) → Open → Open (call) → Closing → Closed: phủ đủ 6 / 6 = **100 %**.
-- a) sai: phủ call (hai transition), fullyOpen, timeout, fullyClosed; thiếu obstacle → 5 / 6.
-- b) sai: phủ call từ Closed, fullyOpen, timeout, obstacle, fullyClosed; thiếu vòng tự thân call ở Open → 5 / 6.
-- c) sai: sau obstacle đang ở Opening, event timeout không có transition hợp lệ từ Opening → chuỗi không khả thi.
-- Bẫy: vòng tự thân (self-loop) là một transition riêng; cùng tên event "call" ở hai trạng thái là hai transition (giải thích đề mẫu D câu 23).
 
 </details>
 

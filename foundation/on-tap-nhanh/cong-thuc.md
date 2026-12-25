@@ -2,10 +2,14 @@
 
 Mọi phép tính có thể ra trong đề CTFL v4.0.1, mỗi phép tính một công thức và một ví dụ nhỏ đã kiểm số.
 
+- **Chứng chỉ**: CTFL v4.0.1
+- **Chương**: 4, 5
+- **LO**: FL-4.2.1, FL-4.2.2, FL-4.2.3, FL-4.2.4, FL-5.1.4, FL-5.1.5
+- **Loại**: ôn nhanh
+- **Thời gian**: ≈ 45 phút
 - **Nguồn**: syllabus CTFL v4.0.1 mục 4.2, 4.3, 5.1.4, 5.1.5, 5.2, 5.3.1 (ghi ở từng phần)
 - **Quy ước**: công thức hoặc cách đếm không viết thẳng trong syllabus thì ghi "diễn giải"
 - **Ví dụ**: tự đặt, không lấy từ đề mẫu; mọi số đã tính lại
-- **LO K3 liên quan**: FL-4.2.1, FL-4.2.2, FL-4.2.3, FL-4.2.4, FL-5.1.4, FL-5.1.5
 
 ## Bảng tóm tắt
 

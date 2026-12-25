@@ -3,7 +3,7 @@
 Cách đọc câu hỏi, loại đáp án nhiễu, chia thời gian cho câu K3 và quay lại câu đã đánh dấu.
 
 - **Căn cứ chính thức**: Exam Structure Tables v1.21 (bảng CTFL v4.0: số câu, thời gian gợi ý theo K-level), đề mẫu A–D (cách ghi câu hỏi)
-- **Phần kinh nghiệm**: ghi nhãn "Kinh nghiệm (không phải quy định thi)"; đi thi luôn chọn đáp án theo syllabus
+- **Phần kinh nghiệm**: ghi trong khung "Kinh nghiệm thực tế (không phải nội dung syllabus)"; đi thi luôn chọn đáp án theo syllabus
 - **Liên quan**: [lỗi hay sai](loi-hay-sai.md) · [trước ngày thi](truoc-ngay-thi.md) · [công thức](../on-tap-nhanh/cong-thuc.md)
 
 ## Những gì đã biết chắc về đề
@@ -83,15 +83,15 @@ flowchart TD
 | Prioritization | Vẽ mũi tên phụ thuộc | Test ưu tiên cao phụ thuộc test ưu tiên thấp thì test ưu tiên thấp chạy trước |
 | Defect report | So từng mục bắt buộc của defect report | Thiếu expected / actual result, thiếu bước tái hiện, thiếu môi trường |
 
-Kinh nghiệm (không phải quy định thi):
-
-- Câu K3 làm quá 4 phút thì chọn tạm đáp án hợp lý nhất, đánh dấu, đi tiếp; quay lại sau khi xong lượt 1.
-- Kiểm số bằng cách khác: BVA đếm theo từng biên rồi đếm lại theo trục số; three-point thay số lại một lần.
-- Câu K3 thường cho số liệu "đẹp"; ra số lẻ khó chịu thì nhiều khả năng đã đọc sai đề.
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** mẹo khi làm câu K3
+>
+> - Câu K3 làm quá 4 phút thì chọn tạm đáp án hợp lý nhất, đánh dấu, đi tiếp; quay lại sau khi xong lượt 1.
+> - Kiểm số bằng cách khác: BVA đếm theo từng biên rồi đếm lại theo trục số; three-point thay số lại một lần.
+> - Câu K3 thường cho số liệu "đẹp"; ra số lẻ khó chịu thì nhiều khả năng đã đọc sai đề.
 
 ## Đánh dấu và quay lại
 
-Kinh nghiệm (không phải quy định thi): chia bài làm ba lượt.
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** chia bài làm ba lượt.
 
 | Lượt | Làm gì | Mục tiêu |
 |---|---|---|

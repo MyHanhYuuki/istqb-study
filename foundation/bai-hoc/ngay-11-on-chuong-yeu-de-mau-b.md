@@ -2,8 +2,11 @@
 
 Giáo án buổi 11: ôn bù theo kết quả đề mẫu A, làm đề mẫu chính thức B, so sánh hai đề để tìm chương yếu thật; cuối buổi luyện 10 câu chương 4–5, phần chiếm 20/40 câu và cả 8 câu K3.
 
-- **Learning objective**: theo kết quả đề A; kiểm tra cuối buổi thuộc FL-4.2.1 → FL-4.5.2 và FL-5.1.4 → FL-5.2.2
-- **Thời lượng**: ≈ 155 phút, có thể chia hai phiên: phiên 1 bước 1–2 (ôn bù), phiên 2 bước 3–6 (đề B, chữa, kiểm tra)
+- **Chứng chỉ**: CTFL v4.0.1
+- **Chương**: 1–6
+- **LO**: theo kết quả đề A; kiểm tra cuối buổi thuộc FL-4.2.1 → FL-4.5.2 và FL-5.1.4 → FL-5.2.2
+- **Loại**: luyện tập
+- **Thời gian**: ≈ 155 phút, có thể chia hai phiên: phiên 1 bước 1–2 (ôn bù), phiên 2 bước 3–6 (đề B, chữa, kiểm tra)
 - **Số câu trong đề liên quan**: 40 câu đề mẫu B; chương 4 và 5 chiếm câu 19–38
 - **Chuẩn bị**: bảng chấm đề A và sổ tay lỗi sai ghi ở [ngày 10](ngay-10-thi-thu-de-mau-a.md); file câu hỏi và file đáp án đề mẫu B tải từ [trang CTFL v4.0 của ISTQB](https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/) (không lưu trong repo); giấy nháp, đồng hồ
 
@@ -38,12 +41,12 @@ Chọn một trong ba nhánh, theo bảng chấm của ngày 10 (mốc 70 % và 
 | Mọi chương trên mốc nhưng sai từ 3 câu K3 | Mỗi dạng K3 đã sai: làm lại phần "Làm mẫu" của bài học tương ứng không nhìn lời giải, rồi đối chiếu | [ngày 5](ngay-05-ep-va-bva.md) EP, BVA · [ngày 6](ngay-06-decision-table-va-state-transition.md) decision table, state transition · [ngày 7](ngay-07-white-box-experience-va-atdd.md) ATDD · [ngày 8](ngay-08-lap-ke-hoach-uoc-luong-uu-tien.md#làm-mẫu) ước lượng, prioritization · [ngày 9](ngay-09-rui-ro-bao-cao-defect-report.md#làm-mẫu) defect report |
 | Mọi chương trên mốc, K3 sai ≤ 2 | Đọc các dòng loại lỗi 2–4 trong sổ tay; làm phần "Additional Questions" của đề A ở chương mình sai nhiều nhất (bảng đáp án ghi LO từng câu; câu A19–A26 thuộc chương 5) | [lỗi hay sai](../kinh-nghiem/loi-hay-sai.md#mục-lục) · [các kiểu nhiễu](../kinh-nghiem/meo-lam-bai.md#các-kiểu-nhiễu-hay-gặp) |
 
-Theo loại lỗi chiếm đa số ở đề A (kinh nghiệm):
-
-- **Loại 1, không biết kiến thức**: dành cả 40 phút cho lý thuyết và câu luyện của LO đã sai; không đọc mẹo.
-- **Loại 2, đọc sai đề**: đọc lại [quy trình đọc một câu](../kinh-nghiem/meo-lam-bai.md#quy-trình-đọc-một-câu-5-bước) và [từ khóa trong thân câu](../kinh-nghiem/meo-lam-bai.md#từ-khóa-trong-thân-câu); khi làm đề B, gạch chân từ khóa trước khi đọc lựa chọn.
-- **Loại 3, tính sai**: làm lại 1 bài mỗi dạng tính trong [công thức](../on-tap-nhanh/cong-thuc.md#bảng-tóm-tắt), lần này viết công thức trước khi thay số.
-- **Loại 4, bẫy từ khóa**: đọc mục "Lưu ý khi thi" của LO đã sai trong `ly-thuyet/` và mục tương ứng trong lỗi hay sai.
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** Theo loại lỗi chiếm đa số ở đề A
+>
+> - **Loại 1, không biết kiến thức**: dành cả 40 phút cho lý thuyết và câu luyện của LO đã sai; không đọc mẹo.
+> - **Loại 2, đọc sai đề**: đọc lại [quy trình đọc một câu](../kinh-nghiem/meo-lam-bai.md#quy-trình-đọc-một-câu-5-bước) và [từ khóa trong thân câu](../kinh-nghiem/meo-lam-bai.md#từ-khóa-trong-thân-câu); khi làm đề B, gạch chân từ khóa trước khi đọc lựa chọn.
+> - **Loại 3, tính sai**: làm lại 1 bài mỗi dạng tính trong [công thức](../on-tap-nhanh/cong-thuc.md#bảng-tóm-tắt), lần này viết công thức trước khi thay số.
+> - **Loại 4, bẫy từ khóa**: đọc mục "Lưu ý khi thi" của LO đã sai trong `ly-thuyet/` và mục tương ứng trong lỗi hay sai.
 
 ## Làm đề mẫu B
 
@@ -66,13 +69,13 @@ Chấm đề B bằng [bảng chấm theo chương](ngay-10-thi-thu-de-mau-a.md#
 | 6 (2 câu) | 2 | | | |
 | Tổng | 26 đỗ · 32 mục tiêu | | | |
 
-Cách đọc bảng (kinh nghiệm):
-
-- **Dưới mốc ở cả hai đề**: chương yếu thật; ngày 12 dành phần ôn chính cho chương này.
-- **Dưới mốc ở một đề**: xem lại câu sai, nếu cùng một LO thì ôn LO đó, nếu khác LO thì coi là sai lẻ.
-- **Cùng một LO sai ở cả A và B**: ghi chữ "lặp" vào cột "Vì sao sai" trong sổ tay; ngày 12 đọc những dòng này đầu tiên.
-- **Điểm B thấp hơn A từ 4 điểm trở lên**: kiểm lại thời gian làm và số câu loại 2 (đọc sai đề), thường do mệt hoặc vội.
-- Ghi dòng "Mẫu B" vào bảng "Thi thử" của [tiến độ](../tien-do.md); câu sai và câu đoán ghi vào [sổ tay lỗi sai](../so-tay-loi-sai.md) theo [quy trình chữa 5 bước](ngay-10-thi-thu-de-mau-a.md#chữa-lỗi-theo-4-loại).
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** Cách đọc bảng
+>
+> - **Dưới mốc ở cả hai đề**: chương yếu thật; ngày 12 dành phần ôn chính cho chương này.
+> - **Dưới mốc ở một đề**: xem lại câu sai, nếu cùng một LO thì ôn LO đó, nếu khác LO thì coi là sai lẻ.
+> - **Cùng một LO sai ở cả A và B**: ghi chữ "lặp" vào cột "Vì sao sai" trong sổ tay; ngày 12 đọc những dòng này đầu tiên.
+> - **Điểm B thấp hơn A từ 4 điểm trở lên**: kiểm lại thời gian làm và số câu loại 2 (đọc sai đề), thường do mệt hoặc vội.
+> - Ghi dòng "Mẫu B" vào bảng "Thi thử" của [tiến độ](../tien-do.md); câu sai và câu đoán ghi vào [sổ tay lỗi sai](../so-tay-loi-sai.md) theo [quy trình chữa 5 bước](ngay-10-thi-thu-de-mau-a.md#chữa-lỗi-theo-4-loại).
 
 ## Giải thích chi tiết
 
@@ -99,7 +102,9 @@ Theo syllabus CTFL v4.0.1 mục 4.4.2, trong session-based exploratory testing h
 **Mẹo nhận ra trong đề thi:**
 - Đề nói "guide the testing", "test objectives", "before the session" → **test charter**.
 - Đề nói "document the steps followed", "discoveries made" → **test session sheet**.
-- Câu tự hỏi (kinh nghiệm): tài liệu này có trước khi bắt đầu, hay được viết ra trong lúc test?
+
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** Câu tự hỏi: tài liệu này có trước khi bắt đầu, hay được viết ra trong lúc test?
+
 - **Bẫy:** charter chứa test objective chứ không chứa test case viết sẵn; đề mẫu D câu 27 loại lựa chọn "test case được thiết kế trước khi session bắt đầu".
 - **Bẫy:** debriefing là buổi trao đổi sau session giữa tester và stakeholder, không phải tên tài liệu ghi chép; tài liệu ghi chép là test session sheet.
 - **Bẫy:** coverage item trong session-based testing được xác định và chạy ngay trong session, nên lựa chọn nói charter "liệt kê sẵn mọi coverage item" là sai.
@@ -163,178 +168,457 @@ Nguồn: Syllabus CTFL v4.0.1, mục 5.2, 5.2.3, 5.2.4; đề mẫu C câu 35.
 
 10 câu chương 4–5 (K1 1 · K2 5 · K3 4); bấm 15 phút, làm hết rồi mới mở đáp án.
 
-**Câu 1**
+**Câu 1** · K2 · FL-4.4.2
 
-A tester has just finished a 90-minute session-based exploratory test of the new loyalty feature of a retail app. She wants to document the steps she followed and the discoveries she made during the session. Which work product does the syllabus mention for this purpose?
+A tester has just finished a 90-minute session-based exploratory test of the new loyalty feature of a retail app. She wants to document the steps she followed and the discoveries she made during the session. Which work product does the syllabus mention for this purpose?<br>
+*Một tester vừa hoàn tất một phiên session-based exploratory test 90 phút cho tính năng khách hàng thân thiết mới của một app bán lẻ. Cô ấy muốn ghi lại các bước đã làm và những phát hiện trong phiên. Syllabus nêu work product nào cho mục đích này?*
 
-a) The test charter
+a) The test charter<br>
+*The test charter*
 
-b) The test execution schedule
+b) The test execution schedule<br>
+*The test execution schedule*
 
-c) A test session sheet
+c) A test session sheet<br>
+*Một test session sheet*
 
-d) The test completion report
+d) The test completion report<br>
+*The test completion report*
 
-Select ONE option.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Câu 2**
+<details><summary>Đáp án / Answer</summary>
 
-The acceptance criteria of a user story for an online shop are written as follows:
+**Đáp án: c** · K2 · FL-4.4.2
 
-- A voucher code is accepted only if it has not expired
-- A voucher code can be used only once per customer
-- The discount is shown to the customer before payment
+c) is correct: syllabus 4.4.2 says that in session-based exploratory testing the tester may use test session sheets to document the steps followed and the discoveries made.<br>
+*c) đúng: syllabus 4.4.2 nói trong session-based exploratory testing, tester có thể dùng test session sheet để ghi lại các bước đã làm và những gì phát hiện được.*
 
-In which format are these acceptance criteria written?
+a) is wrong: the test charter contains the test objectives and exists beforehand to guide the session; it is not where the steps are recorded.<br>
+*a) sai: test charter chứa test objective, có từ trước để dẫn hướng session, không phải nơi ghi bước đã làm.*
 
-a) Rule-oriented
+b) is wrong: the test execution schedule is a test implementation work product that orders the test procedures (1.4.3).<br>
+*b) sai: test execution schedule là sản phẩm của test implementation, sắp thứ tự chạy test procedure (1.4.3).*
 
-b) Scenario-oriented
+d) is wrong: the test completion report is written once at the end of the test activities (5.3.2) and does not record the details of each session.<br>
+*d) sai: test completion report viết một lần khi kết thúc hoạt động test (5.3.2), không ghi chi tiết từng session.*
 
-c) Test charter
+Also remember (4.4.2): a session is usually followed by a debriefing between the tester and the stakeholders interested in its results.<br>
+*Ghi nhớ thêm (4.4.2): sau session thường có debriefing giữa tester và stakeholder quan tâm tới kết quả session.*
 
-d) Definition of Ready
+Nguồn: CTFL v4.0.1, mục 4.4.2
+</details>
 
-Select ONE option.
+**Câu 2** · K2 · FL-4.5.2
 
-**Câu 3**
+The acceptance criteria of a user story for an online shop are written as follows:<br>
+*Các acceptance criteria của một user story cho cửa hàng trực tuyến được viết như sau:*
 
-The developers forgot to implement the requirement that members receive free delivery. The white-box tests of the delivery fee function achieved 100 % statement coverage and 100 % branch coverage but did not reveal the problem. Which of the following is the BEST explanation?
+- A voucher code is accepted only if it has not expired<br>
+  *Mã voucher chỉ được chấp nhận nếu chưa hết hạn*
 
-a) Branch coverage was measured incorrectly, because 100 % branch coverage would have revealed the problem
+- A voucher code can be used only once per customer<br>
+  *Mã voucher chỉ được dùng một lần cho mỗi khách hàng*
 
-b) White-box tests are derived from the code that exists, so missing code for an unimplemented requirement may go unnoticed
+- The discount is shown to the customer before payment<br>
+  *Mức giảm giá được hiển thị cho khách hàng trước khi thanh toán*
 
-c) White-box test techniques can only be used in static testing
+In which format are these acceptance criteria written?<br>
+*Các acceptance criteria này được viết theo dạng nào?*
 
-d) 100 % statement coverage guarantees that all requirements have been implemented
+a) Rule-oriented<br>
+*Rule-oriented*
 
-Select ONE option.
+b) Scenario-oriented<br>
+*Scenario-oriented*
 
-**Câu 4**
+c) Test charter<br>
+*Test charter*
 
-A tester reads the risk register of a project. Which of the following entries is consistent with how risk likelihood and risk impact are defined?
+d) Definition of Ready<br>
+*Definition of Ready*
 
-a) "R7: impact high, therefore likelihood also set to high"
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-b) "R8: risk level taken directly from the impact; likelihood not assessed"
+<details><summary>Đáp án / Answer</summary>
 
-c) "R9: likelihood 1.0, therefore the risk is ignored"
+**Đáp án: a** · K2 · FL-4.5.2
 
-d) "R10: likelihood 0.3, impact $40,000; risk level calculated from both"
+a) is correct: a bullet-point list of conditions to verify is the rule-oriented format (bullet point verification list) (syllabus 4.5.2).<br>
+*a) đúng: danh sách gạch đầu dòng các điều kiện cần kiểm là dạng rule-oriented (bullet point verification list) (syllabus 4.5.2).*
 
-Select ONE option.
+b) is wrong: scenario-oriented uses the Given/When/Then form.<br>
+*b) sai: scenario-oriented có dạng Given/When/Then.*
 
-**Câu 5**
+c) is wrong: a test charter is used for exploratory sessions (4.4.2).<br>
+*c) sai: test charter dùng cho exploratory session (4.4.2).*
 
-According to the testing quadrants, which tests belong to the quadrant that is technology facing and supports the team, and should be automated and included in continuous integration?
+d) is wrong: the Definition of Ready is the entry criteria of a user story (5.1.3).<br>
+*d) sai: Definition of Ready là entry criteria của user story (5.1.3).*
 
-a) Component tests and component integration tests
+Nguồn: CTFL v4.0.1, mục 4.5.2
+</details>
 
-b) Exploratory tests and usability tests
+**Câu 3** · K2 · FL-4.3.3
 
-c) Functional tests and user story tests that check the acceptance criteria
+The developers forgot to implement the requirement that members receive free delivery. The white-box tests of the delivery fee function achieved 100 % statement coverage and 100 % branch coverage but did not reveal the problem. Which of the following is the BEST explanation?<br>
+*Developer đã quên cài đặt requirement rằng hội viên được miễn phí giao hàng. Các white-box test của hàm tính phí giao hàng đạt 100 % statement coverage và 100 % branch coverage nhưng không phát hiện ra vấn đề. Điều nào sau đây giải thích TỐT NHẤT?*
 
-d) Smoke tests and non-functional tests such as performance tests
+a) Branch coverage was measured incorrectly, because 100 % branch coverage would have revealed the problem<br>
+*Branch coverage đã bị đo sai, vì 100 % branch coverage lẽ ra đã phát hiện ra vấn đề*
 
-Select ONE option.
+b) White-box tests are derived from the code that exists, so missing code for an unimplemented requirement may go unnoticed<br>
+*White-box test được lấy từ code đang có, nên phần code bị thiếu cho một requirement chưa được cài đặt có thể không bị phát hiện*
 
-**Câu 6**
+c) White-box test techniques can only be used in static testing<br>
+*Kỹ thuật test white-box chỉ dùng được trong static testing*
 
-A loyalty program assigns a tier based on the number of points, which is a non-negative integer:
+d) 100 % statement coverage guarantees that all requirements have been implemented<br>
+*100 % statement coverage bảo đảm mọi requirement đều đã được cài đặt*
 
-- 0 to 999 points: Silver
-- 1000 to 4999 points: Gold
-- 5000 points or more: Platinum
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-Which set of test inputs achieves 100 % 2-value boundary value analysis coverage with the minimum number of test cases?
+<details><summary>Đáp án / Answer</summary>
 
-a) 999, 1000, 4999, 5000
+**Đáp án: b** · K2 · FL-4.3.3
 
-b) 0, 999, 1000, 4999, 5000
+b) is correct: white-box testing considers what has been implemented; if a requirement is not implemented, white-box testing may not detect the defect of omission (syllabus 4.3.3).<br>
+*b) đúng: white-box xét phần đã implement; requirement không được implement thì white-box có thể không phát hiện defect of omission (syllabus 4.3.3).*
 
-c) −1, 0, 999, 1000, 4999, 5000
+a) is wrong: 100 % coverage of the existing code still cannot reach code that does not exist.<br>
+*a) sai: coverage đạt 100 % trên code hiện có vẫn không chạm tới phần code không tồn tại.*
 
-d) 0, 500, 999, 1000, 4999, 5000, 5001
+c) is wrong: white-box techniques can be used in static testing (dry runs) as well as dynamic testing.<br>
+*c) sai: white-box dùng được cả trong static testing (dry run) lẫn dynamic testing.*
 
-Select ONE option.
+d) is wrong: coverage measures the code executed, not the requirements implemented.<br>
+*d) sai: coverage đo code đã chạy, không đo requirement đã implement.*
 
-**Câu 7**
+Nguồn: CTFL v4.0.1, mục 4.3.3
+</details>
 
-An online shop applies the following rules:
+**Câu 4** · K1 · FL-5.2.1
 
-- Gold members get a 10 % discount; Silver members get a 5 % discount; other customers get no discount
-- Orders of 100.00 or more get free shipping
+A tester reads the risk register of a project. Which of the following entries is consistent with how risk likelihood and risk impact are defined?<br>
+*Một tester đọc risk register của một dự án. Mục nào sau đây nhất quán với cách định nghĩa risk likelihood và risk impact?*
 
-A customer can be a Gold member, a Silver member or neither, but never both. The tester builds a limited-entry decision table with the conditions "Gold member?", "Silver member?" and "Order of 100.00 or more?", and removes the infeasible columns from the full table.
+a) "R7: impact high, therefore likelihood also set to high"<br>
+*"R7: impact cao, vì vậy likelihood cũng được đặt là cao"*
 
-How many test cases are needed to achieve 100 % decision table coverage?
+b) "R8: risk level taken directly from the impact; likelihood not assessed"<br>
+*"R8: risk level lấy thẳng từ impact; likelihood không được đánh giá"*
 
-a) 3
+c) "R9: likelihood 1.0, therefore the risk is ignored"<br>
+*"R9: likelihood 1.0, vì vậy rủi ro được bỏ qua"*
 
-b) 4
+d) "R10: likelihood 0.3, impact $40,000; risk level calculated from both"<br>
+*"R10: likelihood 0.3, impact $40,000; risk level được tính từ cả hai"*
 
-c) 6
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-d) 8
+<details><summary>Đáp án / Answer</summary>
 
-Select ONE option.
+**Đáp án: d** · K1 · FL-5.2.1
 
-**Câu 8**
+d) is correct: likelihood is a probability, greater than zero and less than one; the risk level is determined by both likelihood and impact, here 0.3 × 40 000 = 12 000 (syllabus 5.2.1).<br>
+*d) đúng: likelihood là xác suất, lớn hơn 0 và nhỏ hơn 1; risk level do cả likelihood và impact quyết định, ở đây 0,3 × 40 000 = 12 000 (syllabus 5.2.1).*
 
-A hotel booking form has two inputs:
+a) is wrong: the two factors are independent; a high impact does not imply a high likelihood.<br>
+*a) sai: hai yếu tố độc lập nhau, impact cao không suy ra likelihood cao.*
 
-- Number of nights: an integer; 1 to 14 is accepted, 0 or less is rejected, 15 or more is rejected
-- Room type: selected from a list with the values Standard, Deluxe, Suite and Family
+b) is wrong: the risk level is determined by both factors.<br>
+*b) sai: risk level do cả hai yếu tố.*
 
-Using equivalence partitioning with valid and invalid partitions, what is the minimum number of test cases needed to achieve 100 % Each Choice coverage?
+c) is wrong: according to the syllabus the likelihood is always less than one; the syllabus also has no rule for "ignoring" a risk based on its likelihood, and the higher the risk level, the more it needs to be addressed.<br>
+*c) sai: theo syllabus likelihood luôn nhỏ hơn 1; syllabus cũng không có quy tắc "bỏ qua" risk theo likelihood, risk level càng cao càng cần xử lý.*
 
-a) 3
+Nguồn: CTFL v4.0.1, mục 5.2.1
+</details>
 
-b) 4
+**Câu 5** · K2 · FL-5.1.7
 
-c) 7
+According to the testing quadrants, which tests belong to the quadrant that is technology facing and supports the team, and should be automated and included in continuous integration?<br>
+*Theo testing quadrants, những test nào thuộc quadrant technology facing và support the team, và nên được tự động hóa và đưa vào continuous integration?*
 
-d) 12
+a) Component tests and component integration tests<br>
+*Component test và component integration test*
 
-Select ONE option.
+b) Exploratory tests and usability tests<br>
+*Exploratory test và usability test*
 
-**Câu 9**
+c) Functional tests and user story tests that check the acceptance criteria<br>
+*Functional test và user story test kiểm tra acceptance criteria*
 
-The steering committee of a new release wants the test effort for system testing as a range from E − SD to E + SD. The experts give the following estimates:
+d) Smoke tests and non-functional tests such as performance tests<br>
+*Smoke test và các non-functional test như performance test*
 
-- Most pessimistic: 34 person-days
-- Most likely: 16 person-days
-- Most optimistic: 10 person-days
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-Using three-point estimation, which range should be reported?
+<details><summary>Đáp án / Answer</summary>
 
-a) 12 to 20 person-days
+**Đáp án: a** · K2 · FL-5.1.7
 
-b) 14 to 22 person-days
+a) is correct: Q1 (technology facing, support the team) contains component tests and component integration tests, which should be automated and included in CI (syllabus 5.1.7).<br>
+*a) đúng: Q1 (technology facing, support the team) gồm component test và component integration test, nên được automate và đưa vào CI (syllabus 5.1.7).*
 
-c) 10 to 34 person-days
+b) is wrong: exploratory and usability tests belong to Q3.<br>
+*b) sai: exploratory và usability thuộc Q3.*
 
-d) 16 to 24 person-days
+c) is wrong: functional tests and user story tests belong to Q2.<br>
+*c) sai: functional test, user story test thuộc Q2.*
 
-Select ONE option.
+d) is wrong: smoke tests and non-functional tests belong to Q4.<br>
+*d) sai: smoke test và non-functional test thuộc Q4.*
 
-**Câu 10**
+Nguồn: CTFL v4.0.1, mục 5.1.7
+</details>
 
-The following risks were raised in a risk workshop for an online marketplace. Which one of them is a PRODUCT risk?
+**Câu 6** · K3 · FL-4.2.2
 
-a) The test environment may be delivered three weeks late
+A loyalty program assigns a tier based on the number of points, which is a non-negative integer:<br>
+*Một chương trình khách hàng thân thiết xếp hạng theo số điểm, là một số nguyên không âm:*
 
-b) Two experienced testers may leave the company during the project
+- 0 to 999 points: Silver<br>
+  *0 đến 999 điểm: Silver*
 
-c) The vendor of the test automation tool may stop supporting the tool
+- 1000 to 4999 points: Gold<br>
+  *1000 đến 4999 điểm: Gold*
 
-d) The search algorithm may be too inefficient to return results within two seconds for large catalogs
+- 5000 points or more: Platinum<br>
+  *Từ 5000 điểm trở lên: Platinum*
 
-Select ONE option.
+Which set of test inputs achieves 100 % 2-value boundary value analysis coverage with the minimum number of test cases?<br>
+*Bộ input test nào đạt 100 % 2-value boundary value analysis coverage với số test case tối thiểu?*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+a) 999, 1000, 4999, 5000<br>
+*999, 1000, 4999, 5000*
+
+b) 0, 999, 1000, 4999, 5000<br>
+*0, 999, 1000, 4999, 5000*
+
+c) −1, 0, 999, 1000, 4999, 5000<br>
+*−1, 0, 999, 1000, 4999, 5000*
+
+d) 0, 500, 999, 1000, 4999, 5000, 5001<br>
+*0, 500, 999, 1000, 4999, 5000, 5001*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: b** · K3 · FL-4.2.2
+
+b) is correct: partitions [0, 999], [1000, 4999], [5000, ∞); the boundary values are 0, 999, 1000, 4999, 5000 (an open-ended partition has only one boundary). For 2-value BVA, the nearest neighbour in the adjacent partition of each boundary is already another boundary value, and 0 has no adjacent partition because points are non-negative; so 5 values are enough (syllabus 4.2.2).<br>
+*b) đúng: partition [0, 999], [1000, 4999], [5000, ∞); boundary value là 0, 999, 1000, 4999, 5000 (partition vô hạn chỉ có một biên). Với 2-value, hàng xóm gần nhất ở partition kề của mỗi biên đều đã là boundary value khác, còn 0 không có partition kề vì số điểm không âm; nên 5 giá trị là đủ (syllabus 4.2.2).*
+
+a) is wrong: the boundary 0 of the Silver partition is missing.<br>
+*a) sai: thiếu biên 0 của partition Silver.*
+
+c) is wrong: −1 cannot occur (points are non-negative); adding it does not increase coverage.<br>
+*c) sai: −1 không phải giá trị có thể xảy ra (số điểm không âm), thêm vào không tăng coverage.*
+
+d) is wrong: 500 and 5001 are not coverage items of 2-value BVA, so the set is not minimal.<br>
+*d) sai: 500 và 5001 không phải coverage item của 2-value BVA, bộ test không tối thiểu.*
+
+Nguồn: CTFL v4.0.1, mục 4.2.2
+</details>
+
+**Câu 7** · K3 · FL-4.2.3
+
+An online shop applies the following rules:<br>
+*Một cửa hàng trực tuyến áp dụng các quy tắc sau:*
+
+- Gold members get a 10 % discount; Silver members get a 5 % discount; other customers get no discount<br>
+  *Hội viên Gold được giảm 10 %; hội viên Silver được giảm 5 %; khách hàng khác không được giảm*
+
+- Orders of 100.00 or more get free shipping<br>
+  *Đơn hàng từ 100.00 trở lên được miễn phí giao hàng*
+
+A customer can be a Gold member, a Silver member or neither, but never both. The tester builds a limited-entry decision table with the conditions "Gold member?", "Silver member?" and "Order of 100.00 or more?", and removes the infeasible columns from the full table.<br>
+*Một khách hàng có thể là hội viên Gold, hội viên Silver hoặc không phải cả hai, nhưng không bao giờ là cả hai cùng lúc. Tester lập một limited-entry decision table với các điều kiện "Hội viên Gold?", "Hội viên Silver?" và "Đơn hàng từ 100.00 trở lên?", rồi loại bỏ các cột không khả thi khỏi bảng đầy đủ.*
+
+How many test cases are needed to achieve 100 % decision table coverage?<br>
+*Cần bao nhiêu test case để đạt 100 % decision table coverage?*
+
+a) 3<br>
+*3*
+
+b) 4<br>
+*4*
+
+c) 6<br>
+*6*
+
+d) 8<br>
+*8*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: c** · K3 · FL-4.2.3
+
+c) is correct: the full table has 2 × 2 × 2 = 8 columns; the 2 columns with "Gold = T" and "Silver = T" are infeasible; 6 feasible columns remain, one test each (syllabus 4.2.3).<br>
+*c) đúng: bảng đầy đủ có 2 × 2 × 2 = 8 cột; 2 cột có "Gold = T" và "Silver = T" là infeasible; còn 6 cột feasible, mỗi cột một test (syllabus 4.2.3).*
+
+a) is wrong: 3 is only the number of customer types.<br>
+*a) sai: 3 chỉ là số loại khách hàng.*
+
+b) is wrong: 4 does not match any way of counting the table.<br>
+*b) sai: 4 không tương ứng cách đếm nào của bảng.*
+
+d) is wrong: 8 includes the infeasible columns.<br>
+*d) sai: 8 tính cả cột infeasible.*
+
+Nguồn: CTFL v4.0.1, mục 4.2.3
+</details>
+
+**Câu 8** · K3 · FL-4.2.1
+
+A hotel booking form has two inputs:<br>
+*Một form đặt phòng khách sạn có hai input:*
+
+- Number of nights: an integer; 1 to 14 is accepted, 0 or less is rejected, 15 or more is rejected<br>
+  *Số đêm: một số nguyên; 1 đến 14 được chấp nhận, từ 0 trở xuống bị từ chối, từ 15 trở lên bị từ chối*
+
+- Room type: selected from a list with the values Standard, Deluxe, Suite and Family<br>
+  *Loại phòng: chọn từ một danh sách với các giá trị Standard, Deluxe, Suite và Family*
+
+Using equivalence partitioning with valid and invalid partitions, what is the minimum number of test cases needed to achieve 100 % Each Choice coverage?<br>
+*Dùng equivalence partitioning với partition hợp lệ và không hợp lệ, số test case tối thiểu cần để đạt 100 % Each Choice coverage là bao nhiêu?*
+
+a) 3<br>
+*3*
+
+b) 4<br>
+*4*
+
+c) 7<br>
+*7*
+
+d) 12<br>
+*12*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: b** · K3 · FL-4.2.1
+
+b) is correct: "number of nights" has 3 partitions (≤ 0, 1–14, ≥ 15) and "room type" has 4 partitions; Each Choice only needs each partition of each set to appear at least once, so the minimum number of tests equals the number of partitions of the largest set: 4 (syllabus 4.2.1).<br>
+*b) đúng: "số đêm" có 3 partition (≤ 0, 1–14, ≥ 15), "loại phòng" có 4 partition; Each Choice chỉ cần mỗi partition của mỗi tập xuất hiện ít nhất một lần, nên số test tối thiểu bằng số partition của tập lớn nhất: 4 (syllabus 4.2.1).*
+
+a) is wrong: 3 is not enough to cover the 4 room types.<br>
+*a) sai: 3 chưa đủ để phủ 4 loại phòng.*
+
+c) is wrong: 7 = 3 + 4 does not combine partitions of the two inputs in the same test.<br>
+*c) sai: 7 = 3 + 4, không ghép partition của hai input vào cùng test.*
+
+d) is wrong: 12 = 3 × 4 is all combinations; Each Choice does not require combinations.<br>
+*d) sai: 12 = 3 × 4 là mọi tổ hợp, Each Choice không yêu cầu tổ hợp.*
+
+Nguồn: CTFL v4.0.1, mục 4.2.1
+</details>
+
+**Câu 9** · K3 · FL-5.1.4
+
+The steering committee of a new release wants the test effort for system testing as a range from E − SD to E + SD. The experts give the following estimates:<br>
+*Ban chỉ đạo của một bản phát hành mới muốn test effort cho system testing dưới dạng một khoảng từ E − SD đến E + SD. Các chuyên gia đưa ra ước lượng sau:*
+
+- Most pessimistic: 34 person-days<br>
+  *Bi quan nhất: 34 person-day*
+
+- Most likely: 16 person-days<br>
+  *Khả năng cao nhất: 16 person-day*
+
+- Most optimistic: 10 person-days<br>
+  *Lạc quan nhất: 10 person-day*
+
+Using three-point estimation, which range should be reported?<br>
+*Dùng three-point estimation, nên báo cáo khoảng nào?*
+
+a) 12 to 20 person-days<br>
+*12 đến 20 person-day*
+
+b) 14 to 22 person-days<br>
+*14 đến 22 person-day*
+
+c) 10 to 34 person-days<br>
+*10 đến 34 person-day*
+
+d) 16 to 24 person-days<br>
+*16 đến 24 person-day*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: b** · K3 · FL-5.1.4
+
+b) is correct: a = 10, m = 16, b = 34 (the question deliberately lists the pessimistic value first); E = (10 + 4 × 16 + 34) / 6 = 108 / 6 = 18; SD = (34 − 10) / 6 = 24 / 6 = 4; range 18 − 4 to 18 + 4 = 14 to 22 (syllabus 5.1.4).<br>
+*b) đúng: a = 10, m = 16, b = 34 (đề cố ý liệt kê bi quan trước); E = (10 + 4 × 16 + 34) / 6 = 108 / 6 = 18; SD = (34 − 10) / 6 = 24 / 6 = 4; khoảng 18 − 4 đến 18 + 4 = 14 đến 22 (syllabus 5.1.4).*
+
+a) is wrong: 16 ± 4 takes the most likely value as E without using the formula.<br>
+*a) sai: 16 ± 4, lấy most likely làm E, chưa dùng công thức.*
+
+c) is wrong: it only takes the optimistic and pessimistic estimates as the range.<br>
+*c) sai: chỉ lấy hai ước lượng lạc quan và bi quan làm khoảng.*
+
+d) is wrong: 20 ± 4 takes the plain average (10 + 16 + 34) / 3 = 20 as E.<br>
+*d) sai: 20 ± 4, lấy trung bình cộng (10 + 16 + 34) / 3 = 20 làm E.*
+
+Nguồn: CTFL v4.0.1, mục 5.1.4
+</details>
+
+**Câu 10** · K2 · FL-5.2.2
+
+The following risks were raised in a risk workshop for an online marketplace. Which one of them is a PRODUCT risk?<br>
+*Các rủi ro sau được nêu ra trong một buổi workshop rủi ro cho một sàn thương mại trực tuyến. Rủi ro nào là PRODUCT risk?*
+
+a) The test environment may be delivered three weeks late<br>
+*Test environment có thể được giao trễ ba tuần*
+
+b) Two experienced testers may leave the company during the project<br>
+*Hai tester giàu kinh nghiệm có thể nghỉ việc trong lúc dự án đang chạy*
+
+c) The vendor of the test automation tool may stop supporting the tool<br>
+*Nhà cung cấp công cụ test automation có thể ngừng hỗ trợ công cụ*
+
+d) The search algorithm may be too inefficient to return results within two seconds for large catalogs<br>
+*Thuật toán tìm kiếm có thể quá kém hiệu quả để trả kết quả trong vòng hai giây với các danh mục lớn*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: d** · K2 · FL-5.2.2
+
+d) is correct: an inefficient algorithm and an unmet response time are product risks, related to quality characteristics (syllabus 5.2.2).<br>
+*d) đúng: thuật toán kém hiệu quả, response time không đạt là product risk, liên quan đặc tính chất lượng (syllabus 5.2.2).*
+
+a) is wrong: a late environment delivery is a project risk (organizational issue).<br>
+*a) sai: giao môi trường trễ là project risk (vấn đề tổ chức).*
+
+b) is wrong: losing people is a project risk (people issue).<br>
+*b) sai: thiếu người là project risk (vấn đề con người).*
+
+c) is wrong: a tool vendor ending support is a project risk (supplier issue).<br>
+*c) sai: nhà cung cấp tool ngừng hỗ trợ là project risk (vấn đề nhà cung cấp).*
+
+Nguồn: CTFL v4.0.1, mục 5.2.2
+</details>
+
+<details><summary>Bảng đáp án / Answer key</summary>
 
 | Câu | Đáp án | LO |
 |---|---|---|
@@ -348,77 +632,6 @@ Select ONE option.
 | 8 | b | FL-4.2.1 (K3) |
 | 9 | b | FL-5.1.4 (K3) |
 | 10 | d | FL-5.2.2 (K2) |
-
-**Câu 1: c**
-
-- Vì sao đúng: syllabus 4.4.2 nói trong session-based exploratory testing, tester có thể dùng test session sheet để ghi lại các bước đã làm và những gì phát hiện được.
-- a) sai: test charter chứa test objective, có từ trước để dẫn hướng session, không phải nơi ghi bước đã làm.
-- b) sai: test execution schedule là sản phẩm của test implementation, sắp thứ tự chạy test procedure (1.4.3).
-- d) sai: test completion report viết một lần khi kết thúc hoạt động test (5.3.2), không ghi chi tiết từng session.
-- Ghi nhớ thêm (4.4.2): sau session thường có debriefing giữa tester và stakeholder quan tâm tới kết quả session.
-
-**Câu 2: a**
-
-- Vì sao đúng: danh sách gạch đầu dòng các điều kiện cần kiểm là dạng rule-oriented (bullet point verification list) (syllabus 4.5.2).
-- b) sai: scenario-oriented có dạng Given/When/Then.
-- c) sai: test charter dùng cho exploratory session (4.4.2).
-- d) sai: Definition of Ready là entry criteria của user story (5.1.3).
-
-**Câu 3: b**
-
-- Vì sao đúng: white-box xét phần đã implement; requirement không được implement thì white-box có thể không phát hiện defect of omission (syllabus 4.3.3).
-- a) sai: coverage đạt 100 % trên code hiện có vẫn không chạm tới phần code không tồn tại.
-- c) sai: white-box dùng được cả trong static testing (dry run) lẫn dynamic testing.
-- d) sai: coverage đo code đã chạy, không đo requirement đã implement.
-
-**Câu 4: d**
-
-- Vì sao đúng: likelihood là xác suất, lớn hơn 0 và nhỏ hơn 1; risk level do cả likelihood và impact quyết định, ở đây 0,3 × 40 000 = 12 000 (syllabus 5.2.1).
-- a) sai: hai yếu tố độc lập nhau, impact cao không suy ra likelihood cao.
-- b) sai: risk level do cả hai yếu tố.
-- c) sai: theo syllabus likelihood luôn nhỏ hơn 1; syllabus cũng không có quy tắc "bỏ qua" risk theo likelihood, risk level càng cao càng cần xử lý.
-
-**Câu 5: a**
-
-- Vì sao đúng: Q1 (technology facing, support the team) gồm component test và component integration test, nên được automate và đưa vào CI (syllabus 5.1.7).
-- b) sai: exploratory và usability thuộc Q3.
-- c) sai: functional test, user story test thuộc Q2.
-- d) sai: smoke test và non-functional test thuộc Q4.
-
-**Câu 6: b**
-
-- Vì sao đúng: partition [0, 999], [1000, 4999], [5000, ∞); boundary value là 0, 999, 1000, 4999, 5000 (partition vô hạn chỉ có một biên). Với 2-value, hàng xóm gần nhất ở partition kề của mỗi biên đều đã là boundary value khác, còn 0 không có partition kề vì số điểm không âm; nên 5 giá trị là đủ (syllabus 4.2.2).
-- a) sai: thiếu biên 0 của partition Silver.
-- c) sai: −1 không phải giá trị có thể xảy ra (số điểm không âm), thêm vào không tăng coverage.
-- d) sai: 500 và 5001 không phải coverage item của 2-value BVA, bộ test không tối thiểu.
-
-**Câu 7: c**
-
-- Vì sao đúng: bảng đầy đủ có 2 × 2 × 2 = 8 cột; 2 cột có "Gold = T" và "Silver = T" là infeasible; còn 6 cột feasible, mỗi cột một test (syllabus 4.2.3).
-- a) sai: 3 chỉ là số loại khách hàng.
-- b) sai: 4 không tương ứng cách đếm nào của bảng.
-- d) sai: 8 tính cả cột infeasible.
-
-**Câu 8: b**
-
-- Vì sao đúng: "số đêm" có 3 partition (≤ 0, 1–14, ≥ 15), "loại phòng" có 4 partition; Each Choice chỉ cần mỗi partition của mỗi tập xuất hiện ít nhất một lần, nên số test tối thiểu bằng số partition của tập lớn nhất: 4 (syllabus 4.2.1).
-- a) sai: 3 chưa đủ để phủ 4 loại phòng.
-- c) sai: 7 = 3 + 4, không ghép partition của hai input vào cùng test.
-- d) sai: 12 = 3 × 4 là mọi tổ hợp, Each Choice không yêu cầu tổ hợp.
-
-**Câu 9: b**
-
-- Vì sao đúng: a = 10, m = 16, b = 34 (đề cố ý liệt kê bi quan trước); E = (10 + 4 × 16 + 34) / 6 = 108 / 6 = 18; SD = (34 − 10) / 6 = 24 / 6 = 4; khoảng 18 − 4 đến 18 + 4 = 14 đến 22 (syllabus 5.1.4).
-- a) sai: 16 ± 4, lấy most likely làm E, chưa dùng công thức.
-- c) sai: chỉ lấy hai ước lượng lạc quan và bi quan làm khoảng.
-- d) sai: 20 ± 4, lấy trung bình cộng (10 + 16 + 34) / 3 = 20 làm E.
-
-**Câu 10: d**
-
-- Vì sao đúng: thuật toán kém hiệu quả, response time không đạt là product risk, liên quan đặc tính chất lượng (syllabus 5.2.2).
-- a) sai: giao môi trường trễ là project risk (vấn đề tổ chức).
-- b) sai: thiếu người là project risk (vấn đề con người).
-- c) sai: nhà cung cấp tool ngừng hỗ trợ là project risk (vấn đề nhà cung cấp).
 
 </details>
 
@@ -442,5 +655,7 @@ Select ONE option.
 - **Thứ tự chạy có dependency, hỏi một vị trí**: xếp hết chuỗi rồi mới đọc vị trí đề hỏi (đề mẫu B câu 32 hỏi test thứ tư).
 - **Câu chọn hai về exploratory**: hai lý do đúng đều khớp syllabus (đặc tả ít, áp lực thời gian, bổ sung cho kỹ thuật khác); loại lựa chọn tuyệt đối hóa (đề mẫu B câu 26).
 - **Mô tả failure trong defect report**: chọn câu nêu đúng pattern chung từ log, không chung chung, không đổ cho test case (đề mẫu B câu 38).
-- **Ôn bù dàn trải**: ôn lại mọi chương như nhau tốn thời gian mà không sửa được chỗ yếu; chỉ ôn chương dưới mốc và LO sai lặp lại (kinh nghiệm).
-- **Làm đề B ngay sau khi xem lại đáp án đề A**: trí nhớ ngắn hạn làm điểm cao giả; nên nghỉ giữa phiên ôn bù và phiên làm đề (kinh nghiệm).
+
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** **Ôn bù dàn trải**: ôn lại mọi chương như nhau tốn thời gian mà không sửa được chỗ yếu; chỉ ôn chương dưới mốc và LO sai lặp lại.
+
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** **Làm đề B ngay sau khi xem lại đáp án đề A**: trí nhớ ngắn hạn làm điểm cao giả; nên nghỉ giữa phiên ôn bù và phiên làm đề.

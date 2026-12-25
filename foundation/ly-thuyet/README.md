@@ -24,9 +24,9 @@ Toàn bộ lý thuyết cần học cho kỳ thi Foundation, mỗi chương mộ
 | **Lý thuyết** | Ý chính theo syllabus (ghi mục), viết bằng lời của mình |
 | **Giải thích và ví dụ** | Ví dụ dễ hiểu; bài K3 có lời giải từng bước |
 | **Đề hay cho** | Dạng câu hỏi của LO này trong đề mẫu chính thức A–D (ghi đề, số câu) |
-| **Thực tế làm thế nào** | Kinh nghiệm dự án thật (không phải đáp án thi) |
-| **Thực tế hay gặp** | Tình huống, sai lầm hay gặp ở dự án |
+| **Kinh nghiệm thực tế (không phải nội dung syllabus)** | Hai khung trích dẫn: cách làm ở dự án thật, và tình huống hay gặp ở dự án; không dùng làm đáp án thi |
 | **Lưu ý khi thi** | Bẫy, cặp khái niệm dễ nhầm, cách loại đáp án |
+| **Câu hỏi luyện** | Câu song ngữ (dòng tiếng Anh, dòng nghiêng tiếng Việt), đáp án và giải thích song ngữ trong khối thu gọn |
 
 ## Ghi chú
 

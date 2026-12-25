@@ -2,9 +2,12 @@
 
 Lý thuyết chương 1 theo syllabus CTFL v4.0.1: testing là gì, vì sao cần test, 7 nguyên tắc, hoạt động và testware, vai trò, kỹ năng và tính độc lập.
 
+- **Chứng chỉ**: CTFL v4.0.1
+- **Chương**: 1
+- **LO**: FL-1.1.1 → FL-1.5.3 (14 LO)
+- **Loại**: lý thuyết
+- **Thời gian**: 180 phút (thời lượng học tối thiểu theo syllabus)
 - **Số câu trong đề**: 8 (K1 2 · K2 6 · K3 0) theo Exam Structure Tables v1.21
-- **Thời lượng học theo syllabus**: 180 phút
-- **Learning objective**: FL-1.1.1 → FL-1.5.3 (14 LO)
 - **Câu luyện**: 28 câu tự soạn kiểu đề thật (2 câu mỗi LO), đáp án trong khối thu gọn
 - **Nguồn**: syllabus v4.0.1 chương 1; đề mẫu A–D (bản 40 câu và câu bổ sung A1–A6 của bộ A)
 
@@ -71,15 +74,15 @@ Nghĩa ngắn là diễn giải theo syllabus mục 1.1–1.5, không phải đ�
 - Cùng app đó, ở acceptance testing: mục tiêu là validate, xây dựng niềm tin, cung cấp thông tin để quyết định go-live.
 - Khi có thông tư mới của ngân hàng nhà nước: mục tiêu là verify tuân thủ quy định (đây là verification vì đối chiếu với yêu cầu đã viết ra).
 
-**Thực tế làm thế nào** (kinh nghiệm, không phải đáp án thi)
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** cách làm ở dự án thật
+>
+> - Test plan hoặc test strategy của dự án thường ghi mục tiêu riêng cho từng test level, vd regression suite nhằm "giữ niềm tin khi release", performance test nhằm "giảm rủi ro sập khi khuyến mãi".
+> - Khi báo cáo cho quản lý, mục tiêu "cung cấp thông tin để ra quyết định" thể hiện qua dashboard pass/fail, defect mở theo severity, rủi ro còn lại.
 
-- Test plan hoặc test strategy của dự án thường ghi mục tiêu riêng cho từng test level, vd regression suite nhằm "giữ niềm tin khi release", performance test nhằm "giảm rủi ro sập khi khuyến mãi".
-- Khi báo cáo cho quản lý, mục tiêu "cung cấp thông tin để ra quyết định" thể hiện qua dashboard pass/fail, defect mở theo severity, rủi ro còn lại.
-
-**Thực tế hay gặp**
-
-- Quản lý kỳ vọng tester "bảo đảm không còn bug": kỳ vọng sai, mâu thuẫn nguyên tắc 1.
-- Tester chỉ đo bằng số bug tìm được, bỏ quên mục tiêu coverage và giảm rủi ro.
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** tình huống hay gặp ở dự án
+>
+> - Quản lý kỳ vọng tester "bảo đảm không còn bug": kỳ vọng sai, mâu thuẫn nguyên tắc 1.
+> - Tester chỉ đo bằng số bug tìm được, bỏ quên mục tiêu coverage và giảm rủi ro.
 
 **Lưu ý khi thi**
 
@@ -94,56 +97,91 @@ Nghĩa ngắn là diễn giải theo syllabus mục 1.1–1.5, không phải đ�
 
 - **Đề mẫu chính thức**: A câu 1, C câu 1, D câu 1; dạng hay gặp: "Which ... is a typical / valid test objective?", ba phương án nhiễu dùng "prove / ensure no defects", đổi verify ↔ validate, "cause errors", "find and fix defects".
 
-**Câu 1** (FL-1.1.1, K1)
+**Câu 1** · K1 · FL-1.1.1
 
-Which of the following is a typical test objective?
+Which of the following is a typical test objective?<br>
+*Điều nào sau đây là một mục tiêu kiểm thử (test objective) điển hình?*
 
-a) To ensure that no defects remain in the test object after it is released
+a) To ensure that no defects remain in the test object after it is released<br>
+*Đảm bảo không còn defect nào trong test object sau khi phát hành*
 
-b) To provide information to stakeholders so that they can make informed decisions
+b) To provide information to stakeholders so that they can make informed decisions<br>
+*Cung cấp thông tin cho stakeholder để họ có thể ra quyết định có cơ sở*
 
-c) To diagnose and remove the defects that caused the observed failures
+c) To diagnose and remove the defects that caused the observed failures<br>
+*Chẩn đoán và loại bỏ các defect đã gây ra các failure quan sát được*
 
-d) To demonstrate that every combination of inputs has been tested
+d) To demonstrate that every combination of inputs has been tested<br>
+*Chứng minh rằng mọi tổ hợp input đều đã được test*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Đáp án: b**
+<details><summary>Đáp án / Answer</summary>
 
-- Vì sao đúng: "providing information to stakeholders to allow them to make informed decisions" nằm trong danh sách 9 test objective điển hình (syllabus 1.1.1).
-- a) sai: testing không chứng minh được không còn defect (nguyên tắc 1, mục 1.3).
-- c) sai: diagnose và remove defect là debugging, một hoạt động không phải test (mục 1.1.2, 1.2.1).
-- d) sai: exhaustive testing là không thể (nguyên tắc 2, mục 1.3).
-- Mẹo: phương án có "ensure no …", "every combination", "remove / fix" gần như luôn sai ở câu test objective.
+**Đáp án: b** · K1 · FL-1.1.1
 
+b) is correct: "providing information to stakeholders to allow them to make informed decisions" is in the list of 9 typical test objectives (syllabus 1.1.1).<br>
+*b) đúng: "providing information to stakeholders to allow them to make informed decisions" nằm trong danh sách 9 test objective điển hình (syllabus 1.1.1).*
+
+a) is wrong: testing cannot prove that no defects remain (principle 1, section 1.3).<br>
+*a) sai: testing không chứng minh được không còn defect (nguyên tắc 1, mục 1.3).*
+
+c) is wrong: diagnosing and removing defects is debugging, a non-testing activity (sections 1.1.2, 1.2.1).<br>
+*c) sai: diagnose và remove defect là debugging, một hoạt động không phải test (mục 1.1.2, 1.2.1).*
+
+d) is wrong: exhaustive testing is impossible (principle 2, section 1.3).<br>
+*d) sai: exhaustive testing là không thể (nguyên tắc 2, mục 1.3).*
+
+Tip: options with "ensure no …", "every combination", "remove / fix" are almost always wrong in a test objective question.<br>
+*Mẹo: phương án có "ensure no …", "every combination", "remove / fix" gần như luôn sai ở câu test objective.*
+
+Nguồn: CTFL v4.0.1, mục 1.1.1
 </details>
 
-**Câu 2** (FL-1.1.1, K1)
+**Câu 2** · K1 · FL-1.1.1
 
-A tester checks that a payroll module calculates tax deductions as required by the national tax regulation, which is documented in the requirements specification.
+A tester checks that a payroll module calculates tax deductions as required by the national tax regulation, which is documented in the requirements specification.<br>
+*Một tester kiểm tra rằng module tính lương tính khoản khấu trừ thuế đúng như quy định thuế quốc gia, quy định này đã được ghi trong requirements specification.*
 
-Which typical test objective does this activity MOST directly address?
+Which typical test objective does this activity MOST directly address?<br>
+*Hoạt động này phục vụ TRỰC TIẾP NHẤT test objective điển hình nào?*
 
-a) Validating that the test object works as expected by the stakeholders
+a) Validating that the test object works as expected by the stakeholders<br>
+*Validate rằng test object hoạt động như stakeholder mong đợi*
 
-b) Diagnosing the causes of failures in the tax calculation
+b) Diagnosing the causes of failures in the tax calculation<br>
+*Chẩn đoán nguyên nhân của các failure trong phần tính thuế*
 
-c) Proving that the tax calculation contains no defects
+c) Proving that the tax calculation contains no defects<br>
+*Chứng minh rằng phần tính thuế không chứa defect nào*
 
-d) Verifying that the test object complies with legal and regulatory requirements
+d) Verifying that the test object complies with legal and regulatory requirements<br>
+*Verify rằng test object tuân thủ các yêu cầu pháp lý và quy định*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Đáp án: d**
+<details><summary>Đáp án / Answer</summary>
 
-- Vì sao đúng: đối chiếu với quy định pháp lý đã viết thành yêu cầu là verification; "verifying that a test object complies with contractual, legal, and regulatory requirements" là một test objective điển hình (syllabus 1.1.1).
-- a) sai: validation là đối chiếu với nhu cầu, mong đợi của stakeholder trong môi trường vận hành, không phải với yêu cầu đã đặc tả (mục 1.1); đây là bẫy đổi verify ↔ validate.
-- b) sai: tìm nguyên nhân failure là debugging (mục 1.1.2).
-- c) sai: testing không chứng minh được không còn defect (nguyên tắc 1).
-- Mẹo: "documented / specified / regulation" → verify; "users' needs / expectations" → validate.
+**Đáp án: d** · K1 · FL-1.1.1
 
+d) is correct: checking against a legal regulation that has been written down as a requirement is verification; "verifying that a test object complies with contractual, legal, and regulatory requirements" is a typical test objective (syllabus 1.1.1).<br>
+*d) đúng: đối chiếu với quy định pháp lý đã viết thành yêu cầu là verification; "verifying that a test object complies with contractual, legal, and regulatory requirements" là một test objective điển hình (syllabus 1.1.1).*
+
+a) is wrong: validation compares against the needs and expectations of stakeholders in the operational environment, not against specified requirements (section 1.1); this is the verify ↔ validate swap trap.<br>
+*a) sai: validation là đối chiếu với nhu cầu, mong đợi của stakeholder trong môi trường vận hành, không phải với yêu cầu đã đặc tả (mục 1.1); đây là bẫy đổi verify ↔ validate.*
+
+b) is wrong: finding the causes of failures is debugging (section 1.1.2).<br>
+*b) sai: tìm nguyên nhân failure là debugging (mục 1.1.2).*
+
+c) is wrong: testing cannot prove that no defects remain (principle 1).<br>
+*c) sai: testing không chứng minh được không còn defect (nguyên tắc 1).*
+
+Tip: "documented / specified / regulation" → verify; "users' needs / expectations" → validate.<br>
+*Mẹo: "documented / specified / regulation" → verify; "users' needs / expectations" → validate.*
+
+Nguồn: CTFL v4.0.1, mục 1.1.1
 </details>
 
 ### FL-1.1.2 (K2) Differentiate testing from debugging — Phân biệt testing và debugging
@@ -187,15 +225,15 @@ flowchart LR
 - Tester chạy lại đúng test đó trên bản mới (confirmation testing), rồi chạy bộ test đăng nhập, đổi mật khẩu (regression testing).
 - Nếu lỗi được phát hiện khi review code (static testing), developer sửa thẳng, không cần bước tái hiện.
 
-**Thực tế làm thế nào** (kinh nghiệm, không phải đáp án thi)
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** cách làm ở dự án thật
+>
+> - Tester thường hỗ trợ bước reproduction bằng log, video, dữ liệu test, nhưng diagnosis và fix là việc của developer.
+> - Trên Jira hay dùng trạng thái "Ready for retest" để báo tester làm confirmation testing.
 
-- Tester thường hỗ trợ bước reproduction bằng log, video, dữ liệu test, nhưng diagnosis và fix là việc của developer.
-- Trên Jira hay dùng trạng thái "Ready for retest" để báo tester làm confirmation testing.
-
-**Thực tế hay gặp**
-
-- Tester tự sửa code hoặc sửa dữ liệu để "qua test" rồi đóng bug: lẫn vai test và debug, mất dấu vết.
-- Developer đóng bug ngay sau khi sửa mà không ai chạy lại test (bỏ qua confirmation testing).
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** tình huống hay gặp ở dự án
+>
+> - Tester tự sửa code hoặc sửa dữ liệu để "qua test" rồi đóng bug: lẫn vai test và debug, mất dấu vết.
+> - Developer đóng bug ngay sau khi sửa mà không ai chạy lại test (bỏ qua confirmation testing).
 
 **Lưu ý khi thi**
 
@@ -209,56 +247,91 @@ flowchart LR
 
 - **Đề mẫu chính thức**: C câu 2, A câu bổ sung A1; dạng hay gặp: chọn phát biểu đúng nhất về khác biệt testing / debugging, hoặc cho một nhiệm vụ "analyze and fix" rồi hỏi đó là hoạt động gì.
 
-**Câu 3** (FL-1.1.2, K2)
+**Câu 3** · K2 · FL-1.1.2
 
-Which of the following statements correctly distinguishes testing from debugging?
+Which of the following statements correctly distinguishes testing from debugging?<br>
+*Phát biểu nào sau đây phân biệt đúng testing với debugging?*
 
-a) Testing removes failures from the software, while debugging finds the defects that caused them
+a) Testing removes failures from the software, while debugging finds the defects that caused them<br>
+*Testing loại bỏ failure khỏi phần mềm, còn debugging tìm các defect đã gây ra chúng*
 
-b) Debugging is a test activity that is performed as part of test execution
+b) Debugging is a test activity that is performed as part of test execution<br>
+*Debugging là một hoạt động test được thực hiện như một phần của test execution*
 
-c) Dynamic testing can trigger failures caused by defects, while debugging finds, analyzes and removes the causes of these failures
+c) Dynamic testing can trigger failures caused by defects, while debugging finds, analyzes and removes the causes of these failures<br>
+*Dynamic testing có thể làm lộ ra failure do defect gây ra, còn debugging tìm, phân tích và loại bỏ nguyên nhân của các failure đó*
 
-d) Testing and debugging are the same activity, performed by different roles
+d) Testing and debugging are the same activity, performed by different roles<br>
+*Testing và debugging là cùng một hoạt động, do các vai trò khác nhau thực hiện*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Đáp án: c**
+<details><summary>Đáp án / Answer</summary>
 
-- Vì sao đúng: dynamic testing gây ra failure do defect; debugging tìm nguyên nhân (defect), phân tích và loại bỏ (syllabus 1.1.2).
-- a) sai: đảo vai; testing không "removes failures", debugging mới loại bỏ defect; failure không phải thứ bị "sửa".
-- b) sai: debugging là "non-testing activity" (mục 1.2.1), không thuộc test execution.
-- d) sai: syllabus nói testing và debugging là hai hoạt động tách biệt (mục 1.1.2).
-- Mẹo: chữ "removes / fixes" đi với debugging và đi với "defect", không bao giờ đi với "failure".
+**Đáp án: c** · K2 · FL-1.1.2
 
+c) is correct: dynamic testing triggers failures caused by defects; debugging finds the causes (defects), analyses them and removes them (syllabus 1.1.2).<br>
+*c) đúng: dynamic testing gây ra failure do defect; debugging tìm nguyên nhân (defect), phân tích và loại bỏ (syllabus 1.1.2).*
+
+a) is wrong: the roles are swapped; testing does not "remove failures", debugging removes defects; a failure is not something that gets "fixed".<br>
+*a) sai: đảo vai; testing không "removes failures", debugging mới loại bỏ defect; failure không phải thứ bị "sửa".*
+
+b) is wrong: debugging is a "non-testing activity" (section 1.2.1), not part of test execution.<br>
+*b) sai: debugging là "non-testing activity" (mục 1.2.1), không thuộc test execution.*
+
+d) is wrong: the syllabus says testing and debugging are separate activities (section 1.1.2).<br>
+*d) sai: syllabus nói testing và debugging là hai hoạt động tách biệt (mục 1.1.2).*
+
+Tip: the words "removes / fixes" go with debugging and with "defect", never with "failure".<br>
+*Mẹo: chữ "removes / fixes" đi với debugging và đi với "defect", không bao giờ đi với "failure".*
+
+Nguồn: CTFL v4.0.1, mục 1.1.2
 </details>
 
-**Câu 4** (FL-1.1.2, K2)
+**Câu 4** · K2 · FL-1.1.2
 
-During a code review, a reviewer notices that a loop counter is never initialized. The issue is reported to the developer.
+During a code review, a reviewer notices that a loop counter is never initialized. The issue is reported to the developer.<br>
+*Trong một buổi code review, một reviewer nhận thấy một biến đếm vòng lặp không bao giờ được khởi tạo. Vấn đề được báo cho developer.*
 
-Which of the following statements is TRUE?
+Which of the following statements is TRUE?<br>
+*Phát biểu nào sau đây là ĐÚNG?*
 
-a) Debugging consists only of removing the defect, because static testing finds defects directly and does not cause failures
+a) Debugging consists only of removing the defect, because static testing finds defects directly and does not cause failures<br>
+*Debugging chỉ gồm việc loại bỏ defect, vì static testing tìm defect trực tiếp và không gây ra failure*
 
-b) The developer must first reproduce the failure, then diagnose the defect, and only then fix it
+b) The developer must first reproduce the failure, then diagnose the defect, and only then fix it<br>
+*Developer phải tái hiện failure trước, rồi chẩn đoán defect, rồi mới sửa*
 
-c) No debugging is needed, because a defect found in a review is not a real defect until it causes a failure
+c) No debugging is needed, because a defect found in a review is not a real defect until it causes a failure<br>
+*Không cần debugging, vì defect tìm thấy trong review chưa phải defect thật cho tới khi nó gây ra failure*
 
-d) The reviewer should perform the debugging, because the reviewer found the defect
+d) The reviewer should perform the debugging, because the reviewer found the defect<br>
+*Reviewer nên thực hiện debugging, vì reviewer là người tìm ra defect*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Đáp án: a**
+<details><summary>Đáp án / Answer</summary>
 
-- Vì sao đúng: khi static testing tìm ra defect, debugging chỉ là loại bỏ nó; không cần reproduction hay diagnosis vì static testing không gây failure (syllabus 1.1.2).
-- b) sai: ba bước reproduction, diagnosis, fixing áp dụng khi dynamic testing gây ra failure.
-- c) sai: defect là khiếm khuyết trong work product, tồn tại dù chưa gây failure; nhiều defect không bao giờ gây failure (mục 1.2.3) nhưng vẫn là defect.
-- d) sai: syllabus không giao debugging cho người review; tìm defect (testing) và sửa defect (debugging) là hai hoạt động tách biệt.
-- Mẹo: thấy "review / static analysis" trong câu hỏi → nghĩ ngay "không có failure, không cần reproduce".
+**Đáp án: a** · K2 · FL-1.1.2
 
+a) is correct: when static testing finds a defect, debugging is only about removing it; no reproduction or diagnosis is needed because static testing does not cause failures (syllabus 1.1.2).<br>
+*a) đúng: khi static testing tìm ra defect, debugging chỉ là loại bỏ nó; không cần reproduction hay diagnosis vì static testing không gây failure (syllabus 1.1.2).*
+
+b) is wrong: the three steps reproduction, diagnosis and fixing apply when dynamic testing triggers a failure.<br>
+*b) sai: ba bước reproduction, diagnosis, fixing áp dụng khi dynamic testing gây ra failure.*
+
+c) is wrong: a defect is an imperfection in a work product and exists even if it has not caused a failure; many defects never cause failures (section 1.2.3) but are still defects.<br>
+*c) sai: defect là khiếm khuyết trong work product, tồn tại dù chưa gây failure; nhiều defect không bao giờ gây failure (mục 1.2.3) nhưng vẫn là defect.*
+
+d) is wrong: the syllabus does not assign debugging to the reviewer; finding defects (testing) and fixing them (debugging) are separate activities.<br>
+*d) sai: syllabus không giao debugging cho người review; tìm defect (testing) và sửa defect (debugging) là hai hoạt động tách biệt.*
+
+Tip: when the question mentions "review / static analysis", think right away "no failure, no reproduction needed".<br>
+*Mẹo: thấy "review / static analysis" trong câu hỏi → nghĩ ngay "không có failure, không cần reproduce".*
+
+Nguồn: CTFL v4.0.1, mục 1.1.2
 </details>
 
 ### FL-1.2.1 (K2) Exemplify why testing is necessary — Vì sao cần test
@@ -285,15 +358,15 @@ d) The reviewer should perform the debugging, because the reviewer found the def
 - Báo cáo test cuối sprint (pass rate, defect nghiêm trọng còn mở) giúp PO quyết định có release hay không.
 - Phần mềm thiết bị y tế phải có bằng chứng test để đạt chứng nhận của cơ quan quản lý.
 
-**Thực tế làm thế nào** (kinh nghiệm, không phải đáp án thi)
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** cách làm ở dự án thật
+>
+> - Đưa tester vào buổi refinement, review acceptance criteria trước khi dev code là cách rẻ nhất để chứng minh giá trị của test.
+> - Dùng số liệu (defect tìm ở review so với ở production) để thuyết phục quản lý giữ ngân sách test.
 
-- Đưa tester vào buổi refinement, review acceptance criteria trước khi dev code là cách rẻ nhất để chứng minh giá trị của test.
-- Dùng số liệu (defect tìm ở review so với ở production) để thuyết phục quản lý giữ ngân sách test.
-
-**Thực tế hay gặp**
-
-- Dự án cắt test vì "dev tự test được", sau đó lỗi nghiêm trọng lọt ra production, chi phí sửa lớn hơn nhiều.
-- Test chỉ được mời vào cuối dự án nên không kịp đóng góp cho quyết định release.
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** tình huống hay gặp ở dự án
+>
+> - Dự án cắt test vì "dev tự test được", sau đó lỗi nghiêm trọng lọt ra production, chi phí sửa lớn hơn nhiều.
+> - Test chỉ được mời vào cuối dự án nên không kịp đóng góp cho quyết định release.
 
 **Lưu ý khi thi**
 
@@ -306,56 +379,91 @@ d) The reviewer should perform the debugging, because the reviewer found the def
 
 - **Đề mẫu chính thức**: A câu 2, B câu 1; dạng hay gặp: "Which ... is an example of why testing is necessary / of test activities that contribute to success?", phương án đúng gắn với phát hiện defect sớm trong work product.
 
-**Câu 5** (FL-1.2.1, K2)
+**Câu 5** · K2 · FL-1.2.1
 
-Which of the following is the BEST example of how testing contributes to the success of a project?
+Which of the following is the BEST example of how testing contributes to the success of a project?<br>
+*Điều nào sau đây là ví dụ TỐT NHẤT về cách testing đóng góp vào thành công của một dự án?*
 
-a) Testers fix the defects they find, so that developers can focus on new features
+a) Testers fix the defects they find, so that developers can focus on new features<br>
+*Tester sửa các defect họ tìm thấy, để developer tập trung vào tính năng mới*
 
-b) Testers prove to the customer that no defects remain, so that acceptance testing can be skipped
+b) Testers prove to the customer that no defects remain, so that acceptance testing can be skipped<br>
+*Tester chứng minh với khách hàng rằng không còn defect nào, để có thể bỏ qua acceptance testing*
 
-c) Reviews of the requirements cause failures early, when they are cheaper to fix
+c) Reviews of the requirements cause failures early, when they are cheaper to fix<br>
+*Review requirement gây ra failure từ sớm, khi chúng còn rẻ để sửa*
 
-d) Test results at the end of each iteration are used by the product owner when deciding whether to release
+d) Test results at the end of each iteration are used by the product owner when deciding whether to release<br>
+*Kết quả test ở cuối mỗi iteration được product owner dùng khi quyết định có release hay không*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Đáp án: d**
+<details><summary>Đáp án / Answer</summary>
 
-- Vì sao đúng: testing đánh giá trực tiếp chất lượng test object, kết quả là đầu vào cho quyết định chuyển giai đoạn như quyết định release (syllabus 1.2.1).
-- a) sai: sửa defect là debugging, không phải testing; testing chỉ góp phần gián tiếp vào chất lượng (mục 1.2.1).
-- b) sai: không chứng minh được không còn defect (nguyên tắc 1); bỏ acceptance testing còn đi ngược nguyên tắc 7 (cần validation).
-- c) sai: review là static testing, tìm defect chứ không gây failure (mục 1.1.2); đây là bẫy kinh điển "static + failure".
-- Mẹo: câu nào ghép "review / static" với "failure" thì loại ngay.
+**Đáp án: d** · K2 · FL-1.2.1
 
+d) is correct: testing directly evaluates the quality of the test object, and the results are input for decisions to move to the next stage, such as the release decision (syllabus 1.2.1).<br>
+*d) đúng: testing đánh giá trực tiếp chất lượng test object, kết quả là đầu vào cho quyết định chuyển giai đoạn như quyết định release (syllabus 1.2.1).*
+
+a) is wrong: fixing defects is debugging, not testing; testing contributes to quality only indirectly (section 1.2.1).<br>
+*a) sai: sửa defect là debugging, không phải testing; testing chỉ góp phần gián tiếp vào chất lượng (mục 1.2.1).*
+
+b) is wrong: the absence of defects cannot be proven (principle 1); skipping acceptance testing also goes against principle 7 (validation is needed).<br>
+*b) sai: không chứng minh được không còn defect (nguyên tắc 1); bỏ acceptance testing còn đi ngược nguyên tắc 7 (cần validation).*
+
+c) is wrong: a review is static testing; it finds defects and does not cause failures (section 1.1.2); this is the classic "static + failure" trap.<br>
+*c) sai: review là static testing, tìm defect chứ không gây failure (mục 1.1.2); đây là bẫy kinh điển "static + failure".*
+
+Tip: eliminate any option that pairs "review / static" with "failure".<br>
+*Mẹo: câu nào ghép "review / static" với "failure" thì loại ngay.*
+
+Nguồn: CTFL v4.0.1, mục 1.2.1
 </details>
 
-**Câu 6** (FL-1.2.1, K2)
+**Câu 6** · K2 · FL-1.2.1
 
-A team develops a hospital appointment application. Real patients and doctors cannot be involved in the project because of the high costs and their limited availability.
+A team develops a hospital appointment application. Real patients and doctors cannot be involved in the project because of the high costs and their limited availability.<br>
+*Một nhóm phát triển ứng dụng đặt lịch khám bệnh viện. Không thể đưa bệnh nhân và bác sĩ thật vào dự án vì chi phí cao và họ ít thời gian.*
 
-Which contribution of testing does this situation highlight MOST?
+Which contribution of testing does this situation highlight MOST?<br>
+*Tình huống này làm nổi bật NHẤT đóng góp nào của testing?*
 
-a) Testing provides a cost-effective means of removing defects from the code
+a) Testing provides a cost-effective means of removing defects from the code<br>
+*Testing là cách hiệu quả về chi phí để loại bỏ defect khỏi code*
 
-b) Testers provide indirect representation of the users, ensuring that their understanding of users' needs is considered throughout the lifecycle
+b) Testers provide indirect representation of the users, ensuring that their understanding of users' needs is considered throughout the lifecycle<br>
+*Tester đại diện gián tiếp cho người dùng, đảm bảo hiểu biết của họ về nhu cầu người dùng được xem xét suốt vòng đời phát triển*
 
-c) Testing replaces acceptance by real users, because testers know the users' needs better than the users themselves
+c) Testing replaces acceptance by real users, because testers know the users' needs better than the users themselves<br>
+*Testing thay thế việc nghiệm thu của người dùng thật, vì tester hiểu nhu cầu người dùng hơn chính người dùng*
 
-d) Testing is required to meet contractual requirements with the hospital
+d) Testing is required to meet contractual requirements with the hospital<br>
+*Testing là bắt buộc để đáp ứng các yêu cầu hợp đồng với bệnh viện*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Đáp án: b**
+<details><summary>Đáp án / Answer</summary>
 
-- Vì sao đúng: syllabus 1.2.1 nêu testing đại diện gián tiếp cho người dùng; lựa chọn thay thế là đưa nhóm người dùng đại diện vào dự án, thường không làm được vì chi phí cao và khó tìm người phù hợp, đúng tình huống đề cho.
-- a) sai: testing phát hiện defect hiệu quả về chi phí, còn loại bỏ defect là debugging.
-- c) sai: đại diện gián tiếp không thay thế acceptance testing; syllabus 2.2.1 nói acceptance testing lý tưởng do người dùng dự kiến thực hiện.
-- d) sai: là một đóng góp có thật của testing, nhưng tình huống không nói gì về hợp đồng; câu hỏi "MOST" yêu cầu chọn ý khớp tình huống nhất.
-- Mẹo: với câu "MOST", gạch chân dữ kiện trong tình huống (ở đây "users cannot be involved") rồi tìm phương án khớp đúng dữ kiện đó.
+**Đáp án: b** · K2 · FL-1.2.1
 
+b) is correct: syllabus 1.2.1 states that testing provides indirect representation of users; the alternative is to involve a representative group of users in the project, which is often not possible because of high costs and the lack of suitable users, exactly the scenario in the question.<br>
+*b) đúng: syllabus 1.2.1 nêu testing đại diện gián tiếp cho người dùng; lựa chọn thay thế là đưa nhóm người dùng đại diện vào dự án, thường không làm được vì chi phí cao và khó tìm người phù hợp, đúng tình huống đề cho.*
+
+a) is wrong: testing detects defects cost-effectively, while removing defects is debugging.<br>
+*a) sai: testing phát hiện defect hiệu quả về chi phí, còn loại bỏ defect là debugging.*
+
+c) is wrong: indirect representation does not replace acceptance testing; syllabus 2.2.1 says acceptance testing should ideally be performed by the intended users.<br>
+*c) sai: đại diện gián tiếp không thay thế acceptance testing; syllabus 2.2.1 nói acceptance testing lý tưởng do người dùng dự kiến thực hiện.*
+
+d) is wrong: it is a real contribution of testing, but the scenario says nothing about a contract; a "MOST" question asks for the option that best fits the scenario.<br>
+*d) sai: là một đóng góp có thật của testing, nhưng tình huống không nói gì về hợp đồng; câu hỏi "MOST" yêu cầu chọn ý khớp tình huống nhất.*
+
+Tip: for a "MOST" question, underline the facts in the scenario (here "users cannot be involved"), then find the option that matches exactly those facts.<br>
+*Mẹo: với câu "MOST", gạch chân dữ kiện trong tình huống (ở đây "users cannot be involved") rồi tìm phương án khớp đúng dữ kiện đó.*
+
+Nguồn: CTFL v4.0.1, mục 1.2.1
 </details>
 
 ### FL-1.2.2 (K1) Recall the relation between testing and quality assurance — Testing và QA
@@ -399,14 +507,14 @@ flowchart TB
 - QC: tester chạy test màn hình thanh toán, tìm 5 defect, dev sửa.
 - QA: nhóm thấy 3/5 defect do requirement mơ hồ, nên đưa bước review requirement có checklist vào quy trình cho các sprint sau.
 
-**Thực tế làm thế nào** (kinh nghiệm, không phải đáp án thi)
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** cách làm ở dự án thật
+>
+> - Nhiều công ty gọi tester là "QA" theo thói quen; công việc thực tế phần lớn là QC.
+> - QA đúng nghĩa thể hiện qua: quy trình review, definition of done, retrospective, audit quy trình.
 
-- Nhiều công ty gọi tester là "QA" theo thói quen; công việc thực tế phần lớn là QC.
-- QA đúng nghĩa thể hiện qua: quy trình review, definition of done, retrospective, audit quy trình.
-
-**Thực tế hay gặp**
-
-- Chức danh "QA Engineer" nhưng không ai lo cải tiến quy trình; lỗi lặp lại qua nhiều sprint vì chỉ sửa sản phẩm mà không sửa nguyên nhân.
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** tình huống hay gặp ở dự án
+>
+> - Chức danh "QA Engineer" nhưng không ai lo cải tiến quy trình; lỗi lặp lại qua nhiều sprint vì chỉ sửa sản phẩm mà không sửa nguyên nhân.
 
 **Lưu ý khi thi**
 
@@ -419,54 +527,88 @@ flowchart TB
 
 - **Đề mẫu chính thức**: B câu 2, A câu bổ sung A2; dạng hay gặp: chọn phát biểu đúng về quan hệ testing / QA / QC; nhiễu là các quan hệ bao hàm sai ("testing is part of QA", "testing is another name for QC").
 
-**Câu 7** (FL-1.2.2, K1)
+**Câu 7** · K1 · FL-1.2.2
 
-Which of the following statements about testing and quality assurance (QA) is TRUE?
+Which of the following statements about testing and quality assurance (QA) is TRUE?<br>
+*Phát biểu nào sau đây về testing và đảm bảo chất lượng (quality assurance, QA) là ĐÚNG?*
 
-a) Testing is process-oriented and preventive, while QA is product-oriented and corrective
+a) Testing is process-oriented and preventive, while QA is product-oriented and corrective<br>
+*Testing hướng quy trình và phòng ngừa, còn QA hướng sản phẩm và khắc phục*
 
-b) Testing and quality control are two names for the same thing
+b) Testing and quality control are two names for the same thing<br>
+*Testing và quality control là hai tên gọi của cùng một thứ*
 
-c) QA is a process-oriented, preventive approach, and it is the responsibility of everyone on a project
+c) QA is a process-oriented, preventive approach, and it is the responsibility of everyone on a project<br>
+*QA là cách tiếp cận hướng quy trình, phòng ngừa, và là trách nhiệm của mọi người trong dự án*
 
-d) QA applies to the development process, but not to the test process
+d) QA applies to the development process, but not to the test process<br>
+*QA áp dụng cho quy trình phát triển, nhưng không áp dụng cho quy trình test*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Đáp án: c**
+<details><summary>Đáp án / Answer</summary>
 
-- Vì sao đúng: syllabus 1.2.2 mô tả QA là cách tiếp cận hướng quy trình, phòng ngừa, và là trách nhiệm của mọi người trong dự án.
-- a) sai: đảo ngược hai cặp tính chất; testing mới là product-oriented, corrective.
-- b) sai: testing là một dạng chính của QC; QC còn gồm formal methods, simulation, prototyping.
-- d) sai: QA áp dụng cho cả quy trình phát triển và quy trình test.
-- Mẹo: nhớ hai bộ ba "QA: process, preventive, everyone" và "testing: product, corrective, a form of QC".
+**Đáp án: c** · K1 · FL-1.2.2
 
+c) is correct: syllabus 1.2.2 describes QA as a process-oriented, preventive approach that is the responsibility of everyone on a project.<br>
+*c) đúng: syllabus 1.2.2 mô tả QA là cách tiếp cận hướng quy trình, phòng ngừa, và là trách nhiệm của mọi người trong dự án.*
+
+a) is wrong: both pairs of properties are reversed; testing is the product-oriented, corrective one.<br>
+*a) sai: đảo ngược hai cặp tính chất; testing mới là product-oriented, corrective.*
+
+b) is wrong: testing is a major form of QC; QC also includes formal methods, simulation and prototyping.<br>
+*b) sai: testing là một dạng chính của QC; QC còn gồm formal methods, simulation, prototyping.*
+
+d) is wrong: QA applies to both the development process and the test process.<br>
+*d) sai: QA áp dụng cho cả quy trình phát triển và quy trình test.*
+
+Tip: remember the two triples "QA: process, preventive, everyone" and "testing: product, corrective, a form of QC".<br>
+*Mẹo: nhớ hai bộ ba "QA: process, preventive, everyone" và "testing: product, corrective, a form of QC".*
+
+Nguồn: CTFL v4.0.1, mục 1.2.2
 </details>
 
-**Câu 8** (FL-1.2.2, K1)
+**Câu 8** · K1 · FL-1.2.2
 
-How are test results used in quality assurance (QA)?
+How are test results used in quality assurance (QA)?<br>
+*Kết quả test được dùng như thế nào trong quality assurance (QA)?*
 
-a) To give feedback on the effectiveness of the development process and the test process
+a) To give feedback on the effectiveness of the development process and the test process<br>
+*Để phản hồi về mức độ hiệu quả của quy trình phát triển và quy trình test*
 
-b) To fix the defects found in the test object
+b) To fix the defects found in the test object<br>
+*Để sửa các defect tìm thấy trong test object*
 
-c) To decide which test cases should be removed from the regression test suite
+c) To decide which test cases should be removed from the regression test suite<br>
+*Để quyết định test case nào nên bị loại khỏi bộ regression test*
 
-d) To prove that the product meets all of its specified requirements
+d) To prove that the product meets all of its specified requirements<br>
+*Để chứng minh sản phẩm đáp ứng mọi requirement đã đặc tả*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Đáp án: a**
+<details><summary>Đáp án / Answer</summary>
 
-- Vì sao đúng: syllabus 1.2.2 nói test results được cả QA và testing dùng; trong QA, chúng cung cấp phản hồi về mức độ quy trình dev và test đang chạy tốt.
-- b) sai: đó là cách **testing** dùng test results (để sửa defect); bẫy đổi vai giữa QA và testing.
-- c) sai: bảo trì regression suite là việc của testing, syllabus không gắn với QA.
-- d) sai: testing không chứng minh được sản phẩm đúng hoàn toàn (nguyên tắc 1).
-- Mẹo: QA luôn quay về "process"; phương án nào nói về sản phẩm, defect cụ thể thì không phải QA.
+**Đáp án: a** · K1 · FL-1.2.2
 
+a) is correct: syllabus 1.2.2 says test results are used by both QA and testing; in QA they provide feedback on how well the development and test processes are performing.<br>
+*a) đúng: syllabus 1.2.2 nói test results được cả QA và testing dùng; trong QA, chúng cung cấp phản hồi về mức độ quy trình dev và test đang chạy tốt.*
+
+b) is wrong: that is how **testing** uses test results (to fix defects); this is the QA ↔ testing role swap trap.<br>
+*b) sai: đó là cách **testing** dùng test results (để sửa defect); bẫy đổi vai giữa QA và testing.*
+
+c) is wrong: maintaining the regression suite is a testing task; the syllabus does not link it to QA.<br>
+*c) sai: bảo trì regression suite là việc của testing, syllabus không gắn với QA.*
+
+d) is wrong: testing cannot prove that a product is fully correct (principle 1).<br>
+*d) sai: testing không chứng minh được sản phẩm đúng hoàn toàn (nguyên tắc 1).*
+
+Tip: QA always comes back to "process"; an option about the product or specific defects is not QA.<br>
+*Mẹo: QA luôn quay về "process"; phương án nào nói về sản phẩm, defect cụ thể thì không phải QA.*
+
+Nguồn: CTFL v4.0.1, mục 1.2.2
 </details>
 
 ### FL-1.2.3 (K2) Distinguish between root cause, error, defect, and failure — Root cause, error, defect, failure
@@ -509,15 +651,15 @@ flowchart LR
 
 - Mẹo phân biệt: error ở người, defect ở sản phẩm, failure ở lúc chạy, root cause ở "vì sao người đó làm sai".
 
-**Thực tế làm thế nào** (kinh nghiệm, không phải đáp án thi)
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** cách làm ở dự án thật
+>
+> - Bug report mô tả failure (hiện tượng); developer ghi defect (dòng code sai) khi sửa; root cause ghi trong post-mortem hoặc RCA.
+> - Root cause analysis hay dùng kỹ thuật "5 Whys" hoặc biểu đồ xương cá.
 
-- Bug report mô tả failure (hiện tượng); developer ghi defect (dòng code sai) khi sửa; root cause ghi trong post-mortem hoặc RCA.
-- Root cause analysis hay dùng kỹ thuật "5 Whys" hoặc biểu đồ xương cá (kinh nghiệm, không có trong syllabus mục 1.2.3).
-
-**Thực tế hay gặp**
-
-- Mọi thứ đều gọi chung là "bug", dẫn tới RCA chỉ dừng ở "code sai" mà không tìm ra nguyên nhân gốc như thiếu review, deadline ép.
-- Failure do môi trường (hết dung lượng đĩa, chứng chỉ SSL hết hạn) bị đổ cho code.
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** tình huống hay gặp ở dự án
+>
+> - Mọi thứ đều gọi chung là "bug", dẫn tới RCA chỉ dừng ở "code sai" mà không tìm ra nguyên nhân gốc như thiếu review, deadline ép.
+> - Failure do môi trường (hết dung lượng đĩa, chứng chỉ SSL hết hạn) bị đổ cho code.
 
 **Lưu ý khi thi**
 
@@ -531,56 +673,91 @@ flowchart LR
 
 - **Đề mẫu chính thức**: D câu 2, A câu bổ sung A3; dạng hay gặp: tình huống dài có người mệt / bị ép thời gian, sản phẩm sai, hậu quả kinh doanh; hỏi một chi tiết là root cause, error, defect hay failure.
 
-**Câu 9** (FL-1.2.3, K2)
+**Câu 9** · K2 · FL-1.2.3
 
-A business analyst who was assigned to three projects at the same time misread the pricing policy. She wrote in the requirements specification that free shipping applies to orders "over 500,000 VND" instead of "from 500,000 VND". The developer implemented the requirement exactly as written. During acceptance testing, an order of exactly 500,000 VND was charged a shipping fee.
+A business analyst who was assigned to three projects at the same time misread the pricing policy. She wrote in the requirements specification that free shipping applies to orders "over 500,000 VND" instead of "from 500,000 VND". The developer implemented the requirement exactly as written. During acceptance testing, an order of exactly 500,000 VND was charged a shipping fee.<br>
+*Một business analyst được giao ba dự án cùng lúc đã đọc nhầm chính sách giá. Cô ấy ghi trong requirements specification rằng miễn phí giao hàng áp dụng cho đơn hàng "trên 500.000 VND" thay vì "từ 500.000 VND". Developer hiện thực requirement đúng như đã ghi. Trong acceptance testing, một đơn hàng đúng 500.000 VND bị tính phí giao hàng.*
 
-Which of the following is a defect?
+Which of the following is a defect?<br>
+*Điều nào sau đây là một defect?*
 
-a) The assignment of the business analyst to three projects at the same time
+a) The assignment of the business analyst to three projects at the same time<br>
+*Việc business analyst được giao ba dự án cùng lúc*
 
-b) The shipping fee being charged for the order of exactly 500,000 VND
+b) The shipping fee being charged for the order of exactly 500,000 VND<br>
+*Việc tính phí giao hàng cho đơn hàng đúng 500.000 VND*
 
-c) The business analyst misreading the pricing policy
+c) The business analyst misreading the pricing policy<br>
+*Việc business analyst đọc nhầm chính sách giá*
 
-d) The statement "over 500,000 VND" in the requirements specification
+d) The statement "over 500,000 VND" in the requirements specification<br>
+*Câu "trên 500.000 VND" trong requirements specification*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Đáp án: d**
+<details><summary>Đáp án / Answer</summary>
 
-- Vì sao đúng: defect là khiếm khuyết nằm trong work product; câu chữ sai trong requirements specification là defect trong tài liệu (syllabus 1.2.3). Code làm đúng theo tài liệu sai nên cũng chứa defect (defect ở work product sớm kéo theo defect ở work product sau), nhưng phương án này không có trong lựa chọn.
-- a) sai: làm cùng lúc ba dự án là tình huống dẫn tới error, tức root cause.
-- b) sai: thu phí ship khi chạy hệ thống là hiện tượng quan sát được, tức failure.
-- c) sai: đọc nhầm chính sách là hành động sai của con người, tức error.
-- Mẹo: hỏi "cái sai này có thể mở file ra chỉ vào được không?"; chỉ vào được → defect.
+**Đáp án: d** · K2 · FL-1.2.3
 
+d) is correct: a defect is an imperfection in a work product; the wrong wording in the requirements specification is a defect in a document (syllabus 1.2.3). The code that follows the wrong document also contains a defect (a defect in an early work product leads to defects in later ones), but that option is not offered.<br>
+*d) đúng: defect là khiếm khuyết nằm trong work product; câu chữ sai trong requirements specification là defect trong tài liệu (syllabus 1.2.3). Code làm đúng theo tài liệu sai nên cũng chứa defect (defect ở work product sớm kéo theo defect ở work product sau), nhưng phương án này không có trong lựa chọn.*
+
+a) is wrong: working on three projects at once is the situation that led to the error, that is, the root cause.<br>
+*a) sai: làm cùng lúc ba dự án là tình huống dẫn tới error, tức root cause.*
+
+b) is wrong: charging the shipping fee while the system runs is an observable event, that is, a failure.<br>
+*b) sai: thu phí ship khi chạy hệ thống là hiện tượng quan sát được, tức failure.*
+
+c) is wrong: misreading the policy is a human action that went wrong, that is, an error.<br>
+*c) sai: đọc nhầm chính sách là hành động sai của con người, tức error.*
+
+Tip: ask "can I open a file and point at this mistake?"; if you can point at it → defect.<br>
+*Mẹo: hỏi "cái sai này có thể mở file ra chỉ vào được không?"; chỉ vào được → defect.*
+
+Nguồn: CTFL v4.0.1, mục 1.2.3
 </details>
 
-**Câu 10** (FL-1.2.3, K2)
+**Câu 10** · K2 · FL-1.2.3
 
-Which of the following statements about errors, defects, failures and root causes is TRUE?
+Which of the following statements about errors, defects, failures and root causes is TRUE?<br>
+*Phát biểu nào sau đây về error, defect, failure và root cause là ĐÚNG?*
 
-a) Every defect in the code will result in a failure when the code is executed
+a) Every defect in the code will result in a failure when the code is executed<br>
+*Mọi defect trong code đều sẽ gây ra failure khi code được thực thi*
 
-b) A defect in a requirements specification, if undetected, can lead to defects in work products created later, such as the code
+b) A defect in a requirements specification, if undetected, can lead to defects in work products created later, such as the code<br>
+*Một defect trong requirements specification, nếu không được phát hiện, có thể dẫn tới defect trong các work product tạo ra sau đó, như code*
 
-c) Failures can only be caused by defects that were introduced by human errors
+c) Failures can only be caused by defects that were introduced by human errors<br>
+*Failure chỉ có thể do các defect mà error của con người tạo ra*
 
-d) Root cause analysis is performed to identify the person who made the error
+d) Root cause analysis is performed to identify the person who made the error<br>
+*Root cause analysis được thực hiện để xác định người đã gây ra error*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Đáp án: b**
+<details><summary>Đáp án / Answer</summary>
 
-- Vì sao đúng: syllabus 1.2.3 nói defect trong work product sinh ra sớm trong SDLC, nếu không được phát hiện, thường dẫn tới work product sai ở giai đoạn sau.
-- a) sai: có defect luôn gây failure, có defect chỉ gây failure trong điều kiện riêng, có defect không bao giờ gây failure.
-- c) sai: failure còn có thể do điều kiện môi trường như bức xạ, từ trường.
-- d) sai: root cause là lý do gốc (vd tình huống dẫn tới error); RCA nhằm ngăn hoặc giảm failure, defect tương tự, không nhằm tìm người để quy lỗi.
-- Mẹo: phương án có "every", "only", "always" ở chủ đề này thường sai.
+**Đáp án: b** · K2 · FL-1.2.3
 
+b) is correct: syllabus 1.2.3 says a defect in a work product produced early in the SDLC, if undetected, often leads to defective work products later.<br>
+*b) đúng: syllabus 1.2.3 nói defect trong work product sinh ra sớm trong SDLC, nếu không được phát hiện, thường dẫn tới work product sai ở giai đoạn sau.*
+
+a) is wrong: some defects always cause failures, some cause failures only in specific circumstances, and some never cause failures.<br>
+*a) sai: có defect luôn gây failure, có defect chỉ gây failure trong điều kiện riêng, có defect không bao giờ gây failure.*
+
+c) is wrong: failures can also be caused by environmental conditions such as radiation or electromagnetic fields.<br>
+*c) sai: failure còn có thể do điều kiện môi trường như bức xạ, từ trường.*
+
+d) is wrong: a root cause is the fundamental reason (for example the situation that led to the error); root cause analysis aims to prevent or reduce similar failures or defects, not to find a person to blame.<br>
+*d) sai: root cause là lý do gốc (vd tình huống dẫn tới error); RCA nhằm ngăn hoặc giảm failure, defect tương tự, không nhằm tìm người để quy lỗi.*
+
+Tip: options with "every", "only", "always" on this topic are usually wrong.<br>
+*Mẹo: phương án có "every", "only", "always" ở chủ đề này thường sai.*
+
+Nguồn: CTFL v4.0.1, mục 1.2.3
 </details>
 
 ### FL-1.3.1 (K2) Explain the seven testing principles — 7 nguyên tắc kiểm thử
@@ -603,16 +780,16 @@ d) Root cause analysis is performed to identify the person who made the error
 | 6 | Testing is context dependent | Không có cách test duy nhất áp dụng cho mọi nơi | App game và phần mềm máy thở không thể test cùng một cách | "different contexts", "no single approach" |
 | 7 | Absence-of-defects fallacy | Ngộ nhận khi nghĩ verification bảo đảm hệ thống thành công; test hết yêu cầu, sửa hết defect vẫn có thể làm ra hệ thống không đáp ứng nhu cầu người dùng; cần cả validation | App đặt xe đúng 100 % spec nhưng quy trình rườm rà, người dùng bỏ sang app khác | "users' needs", "all defects fixed but" |
 
-**Thực tế làm thế nào** (kinh nghiệm, không phải đáp án thi)
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** cách làm ở dự án thật
+>
+> - Định kỳ dọn bộ regression: bỏ case trùng, thêm case cho bug vừa lọt, đổi test data (chống tests wear out).
+> - Dùng thống kê defect theo module trong bug tracker để chọn chỗ test kỹ (defects cluster together).
+> - Tên cũ của nguyên tắc 5: tài liệu cũ hay gọi là "pesticide paradox". Đã kiểm: syllabus v4.0.1 không dùng chữ này mà gọi "Tests wear out", vẫn dẫn nguồn Beizer 1990. Tên "pesticide paradox" còn gặp nhiều trong tài liệu và bộ câu hỏi luyện cũ, vd bài của ASTQB (https://astqb.org/istqb-foundation-level-seven-testing-principles/). Kết luận: hai tên chỉ cùng một nguyên tắc; đi thi chọn "Tests wear out".
 
-- Định kỳ dọn bộ regression: bỏ case trùng, thêm case cho bug vừa lọt, đổi test data (chống tests wear out).
-- Dùng thống kê defect theo module trong bug tracker để chọn chỗ test kỹ (defects cluster together).
-- Tên cũ của nguyên tắc 5: tài liệu cũ hay gọi là "pesticide paradox". Đã kiểm: syllabus v4.0.1 không dùng chữ này mà gọi "Tests wear out", vẫn dẫn nguồn Beizer 1990. Tên "pesticide paradox" còn gặp nhiều trong tài liệu và bộ câu hỏi luyện cũ, vd bài của ASTQB (https://astqb.org/istqb-foundation-level-seven-testing-principles/). Kết luận: hai tên chỉ cùng một nguyên tắc; đi thi chọn "Tests wear out".
-
-**Thực tế hay gặp**
-
-- Báo cáo "đã test 100 %, không còn bug" gửi khách hàng: vi phạm nguyên tắc 1.
-- Đội chỉ test theo spec, không ai thử như người dùng thật: rơi vào absence-of-defects fallacy.
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** tình huống hay gặp ở dự án
+>
+> - Báo cáo "đã test 100 %, không còn bug" gửi khách hàng: vi phạm nguyên tắc 1.
+> - Đội chỉ test theo spec, không ai thử như người dùng thật: rơi vào absence-of-defects fallacy.
 
 **Lưu ý khi thi**
 
@@ -628,56 +805,91 @@ d) Root cause analysis is performed to identify the person who made the error
 
 - **Đề mẫu chính thức**: A câu 3, B câu 3, C câu 3, D câu 3 (có ở cả 4 đề); dạng hay gặp: cho tình huống rồi hỏi nguyên tắc nào giải thích, hoặc cho nguyên tắc rồi hỏi cách áp dụng đúng.
 
-**Câu 11** (FL-1.3.1, K2)
+**Câu 11** · K2 · FL-1.3.1
 
-Which of the following statements about the testing principles is TRUE?
+Which of the following statements about the testing principles is TRUE?<br>
+*Phát biểu nào sau đây về các nguyên tắc kiểm thử (testing principles) là ĐÚNG?*
 
-a) Because exhaustive testing is impossible, testing can prove the absence of defects only for the most critical components
+a) Because exhaustive testing is impossible, testing can prove the absence of defects only for the most critical components<br>
+*Vì exhaustive testing là không thể, testing chỉ chứng minh được không còn defect ở các component quan trọng nhất*
 
-b) Because tests wear out, automated regression tests should never be repeated without being modified
+b) Because tests wear out, automated regression tests should never be repeated without being modified<br>
+*Vì test bị mòn (tests wear out), các automated regression test không bao giờ nên được lặp lại mà không sửa đổi*
 
-c) Because defects cluster together, predicted and observed defect clusters are an important input for risk-based testing
+c) Because defects cluster together, predicted and observed defect clusters are an important input for risk-based testing<br>
+*Vì defect tập trung thành cụm (defects cluster together), các cụm defect dự đoán và quan sát được là đầu vào quan trọng cho risk-based testing*
 
-d) Because early testing saves time and money, dynamic testing should always start before static testing
+d) Because early testing saves time and money, dynamic testing should always start before static testing<br>
+*Vì test sớm tiết kiệm thời gian và tiền bạc, dynamic testing luôn nên bắt đầu trước static testing*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Đáp án: c**
+<details><summary>Đáp án / Answer</summary>
 
-- Vì sao đúng: syllabus 1.3 (nguyên tắc 4) nói cụm defect dự đoán và cụm defect quan sát được khi test hoặc vận hành là đầu vào quan trọng cho risk-based testing.
-- a) sai: testing không chứng minh được không còn defect ở bất kỳ component nào (nguyên tắc 1); nguyên tắc 2 dẫn tới việc tập trung nỗ lực bằng technique, prioritization, risk-based testing.
-- b) sai: syllabus nói lặp lại cùng test có thể có lợi, vd automated regression testing.
-- d) sai: nguyên tắc 3 yêu cầu bắt đầu **cả** static và dynamic testing càng sớm càng tốt; không có thứ tự "dynamic trước static".
-- Mẹo: mỗi phương án ghép "nguyên tắc + hệ quả"; kiểm hệ quả có đúng syllabus không, đừng chỉ nhìn tên nguyên tắc.
+**Đáp án: c** · K2 · FL-1.3.1
 
+c) is correct: syllabus 1.3 (principle 4) says predicted defect clusters and defect clusters observed in testing or operation are an important input for risk-based testing.<br>
+*c) đúng: syllabus 1.3 (nguyên tắc 4) nói cụm defect dự đoán và cụm defect quan sát được khi test hoặc vận hành là đầu vào quan trọng cho risk-based testing.*
+
+a) is wrong: testing cannot prove the absence of defects in any component (principle 1); principle 2 leads to focusing the effort through test techniques, prioritization and risk-based testing.<br>
+*a) sai: testing không chứng minh được không còn defect ở bất kỳ component nào (nguyên tắc 1); nguyên tắc 2 dẫn tới việc tập trung nỗ lực bằng technique, prioritization, risk-based testing.*
+
+b) is wrong: the syllabus says repeating the same tests can be beneficial, for example automated regression testing.<br>
+*b) sai: syllabus nói lặp lại cùng test có thể có lợi, vd automated regression testing.*
+
+d) is wrong: principle 3 calls for starting **both** static and dynamic testing as early as possible; there is no "dynamic before static" order.<br>
+*d) sai: nguyên tắc 3 yêu cầu bắt đầu **cả** static và dynamic testing càng sớm càng tốt; không có thứ tự "dynamic trước static".*
+
+Tip: each option pairs "principle + consequence"; check whether the consequence matches the syllabus, do not look only at the principle's name.<br>
+*Mẹo: mỗi phương án ghép "nguyên tắc + hệ quả"; kiểm hệ quả có đúng syllabus không, đừng chỉ nhìn tên nguyên tắc.*
+
+Nguồn: CTFL v4.0.1, mục 1.3
 </details>
 
-**Câu 12** (FL-1.3.1, K2)
+**Câu 12** · K2 · FL-1.3.1
 
-A ticket booking system passed all system tests. All defects found were fixed, and the system conforms fully to its specified requirements. After go-live, most customers abandon the booking process because it requires many more steps than competitors' applications.
+A ticket booking system passed all system tests. All defects found were fixed, and the system conforms fully to its specified requirements. After go-live, most customers abandon the booking process because it requires many more steps than competitors' applications.<br>
+*Một hệ thống đặt vé đã pass mọi system test. Mọi defect tìm thấy đều đã được sửa, và hệ thống tuân thủ đầy đủ các requirement đã đặc tả. Sau khi go-live, phần lớn khách hàng bỏ dở việc đặt vé vì quy trình cần nhiều bước hơn hẳn ứng dụng của đối thủ.*
 
-Which testing principle does this situation illustrate BEST?
+Which testing principle does this situation illustrate BEST?<br>
+*Tình huống này minh họa ĐÚNG NHẤT nguyên tắc kiểm thử nào?*
 
-a) Absence-of-defects fallacy
+a) Absence-of-defects fallacy<br>
+*Absence-of-defects fallacy*
 
-b) Testing shows the presence, not the absence of defects
+b) Testing shows the presence, not the absence of defects<br>
+*Testing shows the presence, not the absence of defects*
 
-c) Testing is context dependent
+c) Testing is context dependent<br>
+*Testing is context dependent*
 
-d) Exhaustive testing is impossible
+d) Exhaustive testing is impossible<br>
+*Exhaustive testing is impossible*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Đáp án: a**
+<details><summary>Đáp án / Answer</summary>
 
-- Vì sao đúng: hệ thống được verify đầy đủ, sửa hết defect, nhưng vẫn không đáp ứng nhu cầu người dùng và kém hơn đối thủ; đó đúng là absence-of-defects fallacy, cần thêm validation (syllabus 1.3, nguyên tắc 7).
-- b) sai: nguyên tắc 1 nói về defect có thể còn sót mà chưa tìm ra; tình huống không nói có defect sót, vấn đề nằm ở chỗ yêu cầu không khớp nhu cầu.
-- c) sai: tình huống không so sánh cách test giữa các context khác nhau.
-- d) sai: tình huống không nói về số lượng input hay tổ hợp không test hết.
-- Mẹo: "conforms to requirements / all defects fixed" + "users unhappy / competitors" → nguyên tắc 7.
+**Đáp án: a** · K2 · FL-1.3.1
 
+a) is correct: the system was fully verified and all defects were fixed, but it still does not meet the users' needs and is worse than competitors; that is exactly the absence-of-defects fallacy, and validation is also needed (syllabus 1.3, principle 7).<br>
+*a) đúng: hệ thống được verify đầy đủ, sửa hết defect, nhưng vẫn không đáp ứng nhu cầu người dùng và kém hơn đối thủ; đó đúng là absence-of-defects fallacy, cần thêm validation (syllabus 1.3, nguyên tắc 7).*
+
+b) is wrong: principle 1 is about defects that may remain undiscovered; the scenario does not mention remaining defects, the problem is that the requirements do not match the needs.<br>
+*b) sai: nguyên tắc 1 nói về defect có thể còn sót mà chưa tìm ra; tình huống không nói có defect sót, vấn đề nằm ở chỗ yêu cầu không khớp nhu cầu.*
+
+c) is wrong: the scenario does not compare how testing is done in different contexts.<br>
+*c) sai: tình huống không so sánh cách test giữa các context khác nhau.*
+
+d) is wrong: the scenario says nothing about the number of inputs or combinations that cannot all be tested.<br>
+*d) sai: tình huống không nói về số lượng input hay tổ hợp không test hết.*
+
+Tip: "conforms to requirements / all defects fixed" + "users unhappy / competitors" → principle 7.<br>
+*Mẹo: "conforms to requirements / all defects fixed" + "users unhappy / competitors" → nguyên tắc 7.*
+
+Nguồn: CTFL v4.0.1, mục 1.3
 </details>
 
 ### FL-1.4.1 (K2) Explain the different test activities and related tasks — Hoạt động test và nhiệm vụ
@@ -731,15 +943,15 @@ Các hoạt động nhìn như tuần tự nhưng thường lặp hoặc song so
   - execution: chạy, thấy trả tiền bằng thẻ Visa bị trừ hai lần, ghi defect report;
   - completion: báo cáo cuối sprint, chuyển defect chưa sửa thành backlog item, ghi bài học.
 
-**Thực tế làm thế nào** (kinh nghiệm, không phải đáp án thi)
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** cách làm ở dự án thật
+>
+> - Trong Scrum, analysis và design diễn ra ở refinement; implementation và execution trong sprint; completion gắn với sprint review, retrospective.
+> - Với automation, implementation chính là viết script, chuẩn bị fixture, dựng môi trường CI.
 
-- Trong Scrum, analysis và design diễn ra ở refinement; implementation và execution trong sprint; completion gắn với sprint review, retrospective.
-- Với automation, implementation chính là viết script, chuẩn bị fixture, dựng môi trường CI.
-
-**Thực tế hay gặp**
-
-- Bỏ qua analysis, nhảy thẳng viết test case từ màn hình, dẫn tới thiếu coverage cho rule nghiệp vụ.
-- Bỏ test completion: không ai lưu testware, môi trường test để mặc, sprint sau làm lại từ đầu.
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** tình huống hay gặp ở dự án
+>
+> - Bỏ qua analysis, nhảy thẳng viết test case từ màn hình, dẫn tới thiếu coverage cho rule nghiệp vụ.
+> - Bỏ test completion: không ai lưu testware, môi trường test để mặc, sprint sau làm lại từ đầu.
 
 **Lưu ý khi thi**
 
@@ -753,70 +965,127 @@ Các hoạt động nhìn như tuần tự nhưng thường lặp hoặc song so
 
 - **Đề mẫu chính thức**: A câu 4, B câu 4, C câu 4, D câu 4 (có ở cả 4 đề); dạng hay gặp: cho một nhiệm vụ hỏi thuộc hoạt động nào, hoặc ghép 4 nhiệm vụ với 4 hoạt động.
 
-**Câu 13** (FL-1.4.1, K2)
+**Câu 13** · K2 · FL-1.4.1
 
-A team is testing a new loan calculation feature.
+A team is testing a new loan calculation feature.<br>
+*Một nhóm đang test một tính năng tính khoản vay mới.*
 
-Which of the following tasks is part of test implementation?
+Which of the following tasks is part of test implementation?<br>
+*Việc nào sau đây thuộc test implementation?*
 
-a) Defining the test data requirements for the boundary values of the loan amount
+a) Defining the test data requirements for the boundary values of the loan amount<br>
+*Định nghĩa test data requirements cho các giá trị biên của số tiền vay*
 
-b) Building the test environment and verifying that it is set up correctly
+b) Building the test environment and verifying that it is set up correctly<br>
+*Dựng test environment và kiểm tra rằng nó được thiết lập đúng*
 
-c) Evaluating the user stories to assess their testability
+c) Evaluating the user stories to assess their testability<br>
+*Đánh giá các user story để xem xét testability của chúng*
 
-d) Comparing the actual results with the expected results and logging the test results
+d) Comparing the actual results with the expected results and logging the test results<br>
+*So sánh kết quả thực tế với kết quả mong đợi và ghi lại kết quả test*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Đáp án: b**
+<details><summary>Đáp án / Answer</summary>
 
-- Vì sao đúng: syllabus 1.4.1 xếp việc dựng test environment và kiểm nó được thiết lập đúng vào test implementation.
-- a) sai: định nghĩa test data **requirements** thuộc test design; tạo test data thật mới thuộc implementation.
-- c) sai: đánh giá test basis để tìm defect và đánh giá testability thuộc test analysis.
-- d) sai: so actual với expected và ghi log thuộc test execution.
-- Mẹo: design "thiết kế môi trường", implementation "dựng và kiểm môi trường"; chữ "requirements" kéo về design.
+**Đáp án: b** · K2 · FL-1.4.1
 
+b) is correct: syllabus 1.4.1 places building the test environment and verifying that it is set up correctly in test implementation.<br>
+*b) đúng: syllabus 1.4.1 xếp việc dựng test environment và kiểm nó được thiết lập đúng vào test implementation.*
+
+a) is wrong: defining test data **requirements** belongs to test design; creating the actual test data belongs to implementation.<br>
+*a) sai: định nghĩa test data **requirements** thuộc test design; tạo test data thật mới thuộc implementation.*
+
+c) is wrong: evaluating the test basis to find defects and assess testability belongs to test analysis.<br>
+*c) sai: đánh giá test basis để tìm defect và đánh giá testability thuộc test analysis.*
+
+d) is wrong: comparing actual with expected results and logging belongs to test execution.<br>
+*d) sai: so actual với expected và ghi log thuộc test execution.*
+
+Tip: design is "designing the environment", implementation is "building and checking the environment"; the word "requirements" points to design.<br>
+*Mẹo: design "thiết kế môi trường", implementation "dựng và kiểm môi trường"; chữ "requirements" kéo về design.*
+
+Nguồn: CTFL v4.0.1, mục 1.4.1
 </details>
 
-**Câu 14** (FL-1.4.1, K2)
+**Câu 14** · K2 · FL-1.4.1
 
-Which tasks (1-4) belong to which test activities (A-D)?
+Which tasks (1-4) belong to which test activities (A-D)?<br>
+*Các việc (1-4) nào thuộc các hoạt động test (A-D) nào?*
 
-1. Identifying coverage items that guide the specification of test case inputs
-2. Archiving testware that may be useful in future iterations
-3. Defining and prioritizing test conditions, taking the related risks into account
-4. Checking actual test progress against the test plan
+1. Identifying coverage items that guide the specification of test case inputs<br>
+   *Xác định các coverage item dẫn hướng việc đặc tả input cho test case*
 
-A. Test analysis
-B. Test design
-C. Test monitoring
-D. Test completion
+2. Archiving testware that may be useful in future iterations<br>
+   *Lưu trữ testware có thể hữu ích cho các iteration sau*
 
-a) 1A, 2D, 3B, 4C
+3. Defining and prioritizing test conditions, taking the related risks into account<br>
+   *Định nghĩa và ưu tiên các test condition, có tính đến các rủi ro liên quan*
 
-b) 1B, 2C, 3A, 4D
+4. Checking actual test progress against the test plan<br>
+   *Kiểm tra tiến độ test thực tế so với test plan*
 
-c) 1A, 2C, 3B, 4D
+A. Test analysis<br>
+*A. Test analysis*
 
-d) 1B, 2D, 3A, 4C
+B. Test design<br>
+*B. Test design*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+C. Test monitoring<br>
+*C. Test monitoring*
 
-**Đáp án: d**
+D. Test completion<br>
+*D. Test completion*
 
-- Vì sao đúng (syllabus 1.4.1):
-  - 1 → test design: xác định coverage item để dẫn hướng input của test case.
-  - 2 → test completion: nhận diện và lưu trữ, bàn giao testware có ích về sau.
-  - 3 → test analysis: định nghĩa và ưu tiên test condition theo rủi ro.
-  - 4 → test monitoring: so tiến độ thực tế với kế hoạch.
-- a) sai: đảo 1 và 3; coverage item thuộc design, test condition thuộc analysis.
-- b) sai: lưu trữ testware không phải monitoring; so tiến độ không phải completion.
-- c) sai: sai cả bốn cặp.
-- Mẹo: với câu ghép, chốt trước 1–2 cặp chắc chắn nhất (ở đây 3A và 4C) rồi loại phương án; thường chỉ còn một.
+a) 1A, 2D, 3B, 4C<br>
+*1A, 2D, 3B, 4C*
 
+b) 1B, 2C, 3A, 4D<br>
+*1B, 2C, 3A, 4D*
+
+c) 1A, 2C, 3B, 4D<br>
+*1A, 2C, 3B, 4D*
+
+d) 1B, 2D, 3A, 4C<br>
+*1B, 2D, 3A, 4C*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: d** · K2 · FL-1.4.1
+
+d) is correct (syllabus 1.4.1):<br>
+*d) đúng (syllabus 1.4.1):*
+
+1 → test design: identifying coverage items that guide the test case inputs.<br>
+*1 → test design: xác định coverage item để dẫn hướng input của test case.*
+
+2 → test completion: identifying and archiving or handing over testware that may be useful later.<br>
+*2 → test completion: nhận diện và lưu trữ, bàn giao testware có ích về sau.*
+
+3 → test analysis: defining and prioritizing test conditions based on risk.<br>
+*3 → test analysis: định nghĩa và ưu tiên test condition theo rủi ro.*
+
+4 → test monitoring: comparing actual progress against the plan.<br>
+*4 → test monitoring: so tiến độ thực tế với kế hoạch.*
+
+a) is wrong: it swaps 1 and 3; coverage items belong to design, test conditions to analysis.<br>
+*a) sai: đảo 1 và 3; coverage item thuộc design, test condition thuộc analysis.*
+
+b) is wrong: archiving testware is not monitoring; checking progress is not completion.<br>
+*b) sai: lưu trữ testware không phải monitoring; so tiến độ không phải completion.*
+
+c) is wrong: it gets all four pairs wrong.<br>
+*c) sai: sai cả bốn cặp.*
+
+Tip: in a matching question, lock in the 1–2 surest pairs first (here 3A and 4C), then eliminate options; usually only one remains.<br>
+*Mẹo: với câu ghép, chốt trước 1–2 cặp chắc chắn nhất (ở đây 3A và 4C) rồi loại phương án; thường chỉ còn một.*
+
+Nguồn: CTFL v4.0.1, mục 1.4.1
 </details>
 
 ### FL-1.4.2 (K2) Explain the impact of context on the test process — Ảnh hưởng của context
@@ -865,14 +1134,14 @@ flowchart LR
 | Coverage yêu cầu | Vừa phải, tập trung luồng chính | Cao, có tiêu chí đo được |
 | Automation | Chủ yếu ở API | Regression lớn, chạy định kỳ |
 
-**Thực tế làm thế nào** (kinh nghiệm, không phải đáp án thi)
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** cách làm ở dự án thật
+>
+> - Khi vào dự án mới, hỏi trước: ngành gì, có quy định gì, đội có ai, công cụ gì, deadline thế nào; rồi mới chọn cách test.
+> - Mang nguyên quy trình của dự án cũ sang dự án mới thường thất bại vì context khác.
 
-- Khi vào dự án mới, hỏi trước: ngành gì, có quy định gì, đội có ai, công cụ gì, deadline thế nào; rồi mới chọn cách test.
-- Mang nguyên quy trình của dự án cũ sang dự án mới thường thất bại vì context khác.
-
-**Thực tế hay gặp**
-
-- Áp test plan dày 50 trang của dự án waterfall vào đội Scrum 5 người: không ai đọc, không cập nhật.
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** tình huống hay gặp ở dự án
+>
+> - Áp test plan dày 50 trang của dự án waterfall vào đội Scrum 5 người: không ai đọc, không cập nhật.
 
 **Lưu ý khi thi**
 
@@ -884,56 +1153,91 @@ flowchart LR
 
 - **Đề mẫu chính thức**: A câu 5, B câu 5; dạng hay gặp: cho danh sách yếu tố, chọn yếu tố có ảnh hưởng ĐÁNG KỂ / MOST likely tới cách test; từ khóa "SIGNIFICANT influence", "MOST likely to impact".
 
-**Câu 15** (FL-1.4.2, K2)
+**Câu 15** · K2 · FL-1.4.2
 
-Which of the following factors is MOST likely to influence the required level of test coverage for a test object?
+Which of the following factors is MOST likely to influence the required level of test coverage for a test object?<br>
+*Yếu tố nào sau đây có NHIỀU KHẢ NĂNG NHẤT ảnh hưởng tới mức test coverage cần đạt cho một test object?*
 
-a) The previous experience of the marketing team with similar products
+a) The previous experience of the marketing team with similar products<br>
+*Kinh nghiệm trước đây của đội marketing với các sản phẩm tương tự*
 
-b) The ongoing renovation of the office where the testers work
+b) The ongoing renovation of the office where the testers work<br>
+*Việc văn phòng nơi tester làm việc đang được sửa chữa*
 
-c) The test object is part of a medical device that is subject to specific legal regulations
+c) The test object is part of a medical device that is subject to specific legal regulations<br>
+*Test object là một phần của thiết bị y tế chịu các quy định pháp lý riêng*
 
-d) The number of test cases executed in a previous, unrelated project
+d) The number of test cases executed in a previous, unrelated project<br>
+*Số test case đã chạy trong một dự án trước đó không liên quan*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Đáp án: c**
+<details><summary>Đáp án / Answer</summary>
 
-- Vì sao đúng: business domain (độ quan trọng của test object, quy định pháp lý riêng) là yếu tố context trong syllabus 1.4.2, và mức coverage yêu cầu là một trong những thứ chịu tác động.
-- a) sai: kinh nghiệm của đội marketing không thuộc team members làm test hay stakeholder có yêu cầu với testing.
-- b) sai: không thuộc nhóm yếu tố nào của 1.4.2 và không liên quan tới mức coverage.
-- d) sai: số liệu của dự án không liên quan không phản ánh rủi ro hay yêu cầu của test object hiện tại.
-- Mẹo: hỏi "yếu tố này có nằm trong 8 nhóm của 1.4.2 và gắn với dự án đang test không?"; không thì loại.
+**Đáp án: c** · K2 · FL-1.4.2
 
+c) is correct: the business domain (criticality of the test object, specific legal regulations) is a context factor in syllabus 1.4.2, and the required level of coverage is one of the things it affects.<br>
+*c) đúng: business domain (độ quan trọng của test object, quy định pháp lý riêng) là yếu tố context trong syllabus 1.4.2, và mức coverage yêu cầu là một trong những thứ chịu tác động.*
+
+a) is wrong: the marketing team's experience is not about the team members doing the testing or stakeholders with requirements for testing.<br>
+*a) sai: kinh nghiệm của đội marketing không thuộc team members làm test hay stakeholder có yêu cầu với testing.*
+
+b) is wrong: it belongs to none of the factor groups in 1.4.2 and is unrelated to the coverage level.<br>
+*b) sai: không thuộc nhóm yếu tố nào của 1.4.2 và không liên quan tới mức coverage.*
+
+d) is wrong: figures from an unrelated project do not reflect the risks or requirements of the current test object.<br>
+*d) sai: số liệu của dự án không liên quan không phản ánh rủi ro hay yêu cầu của test object hiện tại.*
+
+Tip: ask "is this factor in one of the 8 groups of 1.4.2, and is it tied to the project under test?"; if not, eliminate it.<br>
+*Mẹo: hỏi "yếu tố này có nằm trong 8 nhóm của 1.4.2 và gắn với dự án đang test không?"; không thì loại.*
+
+Nguồn: CTFL v4.0.1, mục 1.4.2
 </details>
 
-**Câu 16** (FL-1.4.2, K2)
+**Câu 16** · K2 · FL-1.4.2
 
-A test team moves from developing a social media application with a short time to market to developing a core banking system that is subject to strict regulation.
+A test team moves from developing a social media application with a short time to market to developing a core banking system that is subject to strict regulation.<br>
+*Một nhóm test chuyển từ phát triển ứng dụng mạng xã hội có time to market ngắn sang phát triển hệ thống core banking chịu quy định chặt chẽ.*
 
-Which change in the test process is MOST likely?
+Which change in the test process is MOST likely?<br>
+*Thay đổi nào trong test process có NHIỀU KHẢ NĂNG NHẤT?*
 
-a) Less detailed testware, because regulators prefer brief documentation
+a) Less detailed testware, because regulators prefer brief documentation<br>
+*Testware ít chi tiết hơn, vì cơ quan quản lý ưa tài liệu ngắn gọn*
 
-b) A higher required level of coverage and more detailed, traceable testware
+b) A higher required level of coverage and more detailed, traceable testware<br>
+*Mức coverage yêu cầu cao hơn và testware chi tiết hơn, truy vết được*
 
-c) Elimination of test automation, because regulated systems must be tested manually
+c) Elimination of test automation, because regulated systems must be tested manually<br>
+*Bỏ test automation, vì hệ thống chịu quy định phải được test thủ công*
 
-d) No change, because the test process does not depend on the business domain
+d) No change, because the test process does not depend on the business domain<br>
+*Không thay đổi gì, vì test process không phụ thuộc vào business domain*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Đáp án: b**
+<details><summary>Đáp án / Answer</summary>
 
-- Vì sao đúng: business domain đổi (độ quan trọng cao, quy định pháp lý) tác động tới mức coverage yêu cầu và độ chi tiết testware (syllabus 1.4.2); traceability tốt còn hỗ trợ audit (mục 1.4.4).
-- a) sai: hướng ngược lại; context có quy định chặt thường cần testware chi tiết hơn.
-- c) sai: syllabus không nói hệ thống có quy định phải test thủ công; context ảnh hưởng **mức độ** automation, không loại bỏ nó.
-- d) sai: mâu thuẫn trực tiếp với 1.4.2 và nguyên tắc 6 "testing is context dependent".
-- Mẹo: phương án "no change" hoặc "eliminate" ở câu context gần như luôn sai.
+**Đáp án: b** · K2 · FL-1.4.2
 
+b) is correct: a change of business domain (high criticality, legal regulation) affects the required level of coverage and the level of detail of testware (syllabus 1.4.2); good traceability also supports audits (section 1.4.4).<br>
+*b) đúng: business domain đổi (độ quan trọng cao, quy định pháp lý) tác động tới mức coverage yêu cầu và độ chi tiết testware (syllabus 1.4.2); traceability tốt còn hỗ trợ audit (mục 1.4.4).*
+
+a) is wrong: it goes the opposite way; a strictly regulated context usually needs more detailed testware.<br>
+*a) sai: hướng ngược lại; context có quy định chặt thường cần testware chi tiết hơn.*
+
+c) is wrong: the syllabus does not say regulated systems must be tested manually; context affects the **level** of automation, it does not eliminate it.<br>
+*c) sai: syllabus không nói hệ thống có quy định phải test thủ công; context ảnh hưởng **mức độ** automation, không loại bỏ nó.*
+
+d) is wrong: it directly contradicts 1.4.2 and principle 6 "testing is context dependent".<br>
+*d) sai: mâu thuẫn trực tiếp với 1.4.2 và nguyên tắc 6 "testing is context dependent".*
+
+Tip: options with "no change" or "eliminate" in a context question are almost always wrong.<br>
+*Mẹo: phương án "no change" hoặc "eliminate" ở câu context gần như luôn sai.*
+
+Nguồn: CTFL v4.0.1, mục 1.4.2
 </details>
 
 ### FL-1.4.3 (K2) Differentiate the testware that supports the test activities — Testware theo hoạt động
@@ -969,14 +1273,14 @@ d) No change, because the test process does not depend on the business domain
 - Script chạy tuần tự TC1 → TC5 là test procedure / test script (implementation).
 - Log chạy CI ngày 10 là test log (execution).
 
-**Thực tế làm thế nào** (kinh nghiệm, không phải đáp án thi)
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** cách làm ở dự án thật
+>
+> - Test case, test suite lưu trong công cụ quản lý test (TestRail, Xray, Zephyr) hoặc ngay trong repo code nếu là automation.
+> - Test plan trong Agile thường là một trang Confluence ngắn; risk register có khi chỉ là một bảng.
 
-- Test case, test suite lưu trong công cụ quản lý test (TestRail, Xray, Zephyr) hoặc ngay trong repo code nếu là automation.
-- Test plan trong Agile thường là một trang Confluence ngắn; risk register có khi chỉ là một bảng.
-
-**Thực tế hay gặp**
-
-- Testware không được quản lý phiên bản: test case cũ không khớp tính năng mới, script tự động hỏng không ai biết.
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** tình huống hay gặp ở dự án
+>
+> - Testware không được quản lý phiên bản: test case cũ không khớp tính năng mới, script tự động hỏng không ai biết.
 
 **Lưu ý khi thi**
 
@@ -989,58 +1293,91 @@ d) No change, because the test process does not depend on the business domain
 
 - **Đề mẫu chính thức**: C câu 5, D câu 5, A câu bổ sung A4; dạng hay gặp: ghép 4 testware với 4 hoạt động, chọn testware sinh ra từ một hoạt động (có thể "Select TWO"), hoặc cho một test charter hỏi hoạt động nào tạo ra.
 
-**Câu 17** (FL-1.4.3, K2)
+**Câu 17** · K2 · FL-1.4.3
 
-Which of the following work products is produced during test design?
+Which of the following work products is produced during test design?<br>
+*Work product nào sau đây được tạo ra trong test design?*
 
-a) Test environment requirements
+a) Test environment requirements<br>
+*Test environment requirements*
 
-b) Test execution schedule
+b) Test execution schedule<br>
+*Test execution schedule*
 
-c) Prioritized test conditions
+c) Prioritized test conditions<br>
+*Các test condition đã được ưu tiên*
 
-d) Test logs
+d) Test logs<br>
+*Test log*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Đáp án: a**
+<details><summary>Đáp án / Answer</summary>
 
-- Vì sao đúng: syllabus 1.4.3 liệt kê test environment requirements là work product của test design (cùng test case, test charter, coverage item, test data requirements).
-- b) sai: test execution schedule thuộc test implementation.
-- c) sai: test condition (có ưu tiên) thuộc test analysis.
-- d) sai: test log thuộc test execution.
-- Mẹo: chữ "requirements" trong tên testware (data / environment requirements) → design.
+**Đáp án: a** · K2 · FL-1.4.3
 
+a) is correct: syllabus 1.4.3 lists test environment requirements as a test design work product (together with test cases, test charters, coverage items and test data requirements).<br>
+*a) đúng: syllabus 1.4.3 liệt kê test environment requirements là work product của test design (cùng test case, test charter, coverage item, test data requirements).*
+
+b) is wrong: the test execution schedule belongs to test implementation.<br>
+*b) sai: test execution schedule thuộc test implementation.*
+
+c) is wrong: (prioritized) test conditions belong to test analysis.<br>
+*c) sai: test condition (có ưu tiên) thuộc test analysis.*
+
+d) is wrong: test logs belong to test execution.<br>
+*d) sai: test log thuộc test execution.*
+
+Tip: the word "requirements" in a testware name (data / environment requirements) → design.<br>
+*Mẹo: chữ "requirements" trong tên testware (data / environment requirements) → design.*
+
+Nguồn: CTFL v4.0.1, mục 1.4.3
 </details>
 
-**Câu 18** (FL-1.4.3, K2)
+**Câu 18** · K2 · FL-1.4.3
 
-Which TWO of the following work products are typically produced during test implementation?
+Which TWO of the following work products are typically produced during test implementation?<br>
+*HAI work product nào sau đây thường được tạo ra trong test implementation?*
 
-a) Coverage items derived using equivalence partitioning
+a) Coverage items derived using equivalence partitioning<br>
+*Các coverage item lấy ra bằng equivalence partitioning*
 
-b) Stubs and drivers needed to run the component integration tests
+b) Stubs and drivers needed to run the component integration tests<br>
+*Stub và driver cần để chạy các component integration test*
 
-c) A risk register with the likelihood and impact of each risk
+c) A risk register with the likelihood and impact of each risk<br>
+*Một risk register ghi likelihood và impact của từng rủi ro*
 
-d) Manual and automated test scripts
+d) Manual and automated test scripts<br>
+*Test script thủ công và tự động*
 
-e) Documented lessons learned from the release
+e) Documented lessons learned from the release<br>
+*Bài học kinh nghiệm (lessons learned) từ bản phát hành đã được ghi lại*
 
-Select TWO options.
+Select TWO options.<br>
+*Chọn HAI đáp án.*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+<details><summary>Đáp án / Answer</summary>
 
-**Đáp án: b, d**
+**Đáp án: b, d** · K2 · FL-1.4.3
 
-- Vì sao đúng: syllabus 1.4.3 xếp test environment item (vd stub, driver, simulator, service virtualization) và test script thủ công, tự động vào work product của test implementation.
-- a) sai: coverage item thuộc test design.
-- c) sai: risk register thuộc test planning.
-- e) sai: lessons learned thuộc test completion.
-- Mẹo: implementation = "mọi thứ cần có trong tay để bấm chạy": script, data, suite, schedule, môi trường.
+b) and d) are correct: syllabus 1.4.3 places test environment elements (for example stubs, drivers, simulators, service virtualization) and manual and automated test scripts among the work products of test implementation.<br>
+*b) và d) đúng: syllabus 1.4.3 xếp test environment item (vd stub, driver, simulator, service virtualization) và test script thủ công, tự động vào work product của test implementation.*
 
+a) is wrong: coverage items belong to test design.<br>
+*a) sai: coverage item thuộc test design.*
+
+c) is wrong: the risk register belongs to test planning.<br>
+*c) sai: risk register thuộc test planning.*
+
+e) is wrong: lessons learned belong to test completion.<br>
+*e) sai: lessons learned thuộc test completion.*
+
+Tip: implementation = "everything you need in hand to press run": scripts, data, suites, schedule, environment.<br>
+*Mẹo: implementation = "mọi thứ cần có trong tay để bấm chạy": script, data, suite, schedule, môi trường.*
+
+Nguồn: CTFL v4.0.1, mục 1.4.3
 </details>
 
 ### FL-1.4.4 (K2) Explain the value of maintaining traceability — Giá trị của traceability
@@ -1085,14 +1422,14 @@ flowchart LR
 
 - Nhìn bảng biết ngay: REQ-03 chưa được bao phủ; REQ-02 chưa đạt; khi REQ-01 đổi thì cần chạy lại TC-01, TC-02.
 
-**Thực tế làm thế nào** (kinh nghiệm, không phải đáp án thi)
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** cách làm ở dự án thật
+>
+> - Gắn test case với user story bằng link trong Jira / Xray, hoặc tag ID requirement vào tên test automation (vd `@REQ-02`).
+> - Trước khi release, lọc requirement chưa có test hoặc test còn fail để báo rủi ro.
 
-- Gắn test case với user story bằng link trong Jira / Xray, hoặc tag ID requirement vào tên test automation (vd `@REQ-02`).
-- Trước khi release, lọc requirement chưa có test hoặc test còn fail để báo rủi ro.
-
-**Thực tế hay gặp**
-
-- RTM chỉ làm một lần lúc đầu dự án rồi bỏ, requirement thay đổi nhưng ma trận không cập nhật.
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** tình huống hay gặp ở dự án
+>
+> - RTM chỉ làm một lần lúc đầu dự án rồi bỏ, requirement thay đổi nhưng ma trận không cập nhật.
 
 **Lưu ý khi thi**
 
@@ -1105,56 +1442,91 @@ flowchart LR
 
 - **Đề mẫu chính thức**: B câu 6, A câu bổ sung A5; dạng hay gặp: chọn ví dụ đúng / tốt nhất về giá trị của traceability; nhiễu là trace để đánh giá người, hoặc trace thiếu (chỉ một phần risk).
 
-**Câu 19** (FL-1.4.4, K2)
+**Câu 19** · K2 · FL-1.4.4
 
-Late in a release, the product owner changes the rule for calculating loyalty points. The team maintains traceability between user stories, test cases, test results and defects.
+Late in a release, the product owner changes the rule for calculating loyalty points. The team maintains traceability between user stories, test cases, test results and defects.<br>
+*Ở giai đoạn cuối của một release, product owner đổi quy tắc tính điểm thưởng (loyalty points). Nhóm duy trì traceability giữa user story, test case, kết quả test và defect.*
 
-Which of the following BEST describes how traceability helps the team in this situation?
+Which of the following BEST describes how traceability helps the team in this situation?<br>
+*Điều nào sau đây mô tả ĐÚNG NHẤT cách traceability giúp nhóm trong tình huống này?*
 
-a) It guarantees that the change will not introduce new defects
+a) It guarantees that the change will not introduce new defects<br>
+*Nó bảo đảm rằng thay đổi sẽ không gây ra defect mới*
 
-b) It shows which tester designed each test case, so that this tester can update the tests
+b) It shows which tester designed each test case, so that this tester can update the tests<br>
+*Nó cho biết tester nào đã thiết kế từng test case, để tester đó cập nhật test*
 
-c) It allows the team to determine the impact of the change, e.g., which test cases are linked to the changed user story and need to be updated and re-run
+c) It allows the team to determine the impact of the change, e.g., which test cases are linked to the changed user story and need to be updated and re-run<br>
+*Nó cho phép nhóm xác định tác động (impact) của thay đổi, ví dụ test case nào gắn với user story bị đổi và cần được cập nhật, chạy lại*
 
-d) It removes the need for regression testing, because only the test cases linked to the changed user story can be affected
+d) It removes the need for regression testing, because only the test cases linked to the changed user story can be affected<br>
+*Nó loại bỏ nhu cầu regression testing, vì chỉ các test case gắn với user story bị đổi mới có thể bị ảnh hưởng*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Đáp án: c**
+<details><summary>Đáp án / Answer</summary>
 
-- Vì sao đúng: syllabus 1.4.4 nói traceability tốt giúp xác định impact của thay đổi.
-- a) sai: không công cụ, kỹ thuật nào bảo đảm không có defect mới (nguyên tắc 1).
-- b) sai: syllabus không nêu mục đích trace tới người làm; giá trị của traceability nằm ở coverage, risk, impact, audit, báo cáo.
-- d) sai: thay đổi có thể gây hậu quả ở component khác, hệ thống khác (mục 2.2.3); traceability hỗ trợ chọn phạm vi regression chứ không thay thế regression.
-- Mẹo: "guarantee", "removes the need" là từ tuyệt đối, thường là nhiễu.
+**Đáp án: c** · K2 · FL-1.4.4
 
+c) is correct: syllabus 1.4.4 says good traceability makes it possible to determine the impact of changes.<br>
+*c) đúng: syllabus 1.4.4 nói traceability tốt giúp xác định impact của thay đổi.*
+
+a) is wrong: no tool or technique guarantees that there are no new defects (principle 1).<br>
+*a) sai: không công cụ, kỹ thuật nào bảo đảm không có defect mới (nguyên tắc 1).*
+
+b) is wrong: the syllabus does not name tracing to the author as a purpose; the value of traceability lies in coverage, risk, impact, audits and reporting.<br>
+*b) sai: syllabus không nêu mục đích trace tới người làm; giá trị của traceability nằm ở coverage, risk, impact, audit, báo cáo.*
+
+d) is wrong: a change can have consequences in other components or systems (section 2.2.3); traceability helps choose the regression scope, it does not replace regression testing.<br>
+*d) sai: thay đổi có thể gây hậu quả ở component khác, hệ thống khác (mục 2.2.3); traceability hỗ trợ chọn phạm vi regression chứ không thay thế regression.*
+
+Tip: "guarantee", "removes the need" are absolute words and are usually distractors.<br>
+*Mẹo: "guarantee", "removes the need" là từ tuyệt đối, thường là nhiễu.*
+
+Nguồn: CTFL v4.0.1, mục 1.4.4
 </details>
 
-**Câu 20** (FL-1.4.4, K2)
+**Câu 20** · K2 · FL-1.4.4
 
-Which of the following is NOT a benefit of good traceability according to the syllabus?
+Which of the following is NOT a benefit of good traceability according to the syllabus?<br>
+*Theo syllabus, điều nào sau đây KHÔNG phải là lợi ích của traceability tốt?*
 
-a) It supports the evaluation of coverage, so coverage criteria can be used as key performance indicators
+a) It supports the evaluation of coverage, so coverage criteria can be used as key performance indicators<br>
+*Nó hỗ trợ đánh giá coverage, nhờ đó coverage criteria có thể được dùng làm chỉ số hiệu suất chính (KPI)*
 
-b) It enables the test manager to evaluate the individual performance of each tester
+b) It enables the test manager to evaluate the individual performance of each tester<br>
+*Nó giúp test manager đánh giá hiệu suất cá nhân của từng tester*
 
-c) It facilitates audits and helps meet IT governance criteria
+c) It facilitates audits and helps meet IT governance criteria<br>
+*Nó tạo thuận lợi cho audit và giúp đáp ứng các tiêu chí IT governance*
 
-d) It makes test progress reports more understandable by including the status of test basis elements
+d) It makes test progress reports more understandable by including the status of test basis elements<br>
+*Nó làm báo cáo tiến độ test dễ hiểu hơn nhờ đưa vào trạng thái của các phần tử test basis*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Đáp án: b**
+<details><summary>Đáp án / Answer</summary>
 
-- Vì sao đúng (là phương án KHÔNG phải lợi ích): syllabus 1.4.4 không nêu việc đánh giá cá nhân tester; đây là cách dùng sai của traceability.
-- a) là lợi ích: traceability chính xác hỗ trợ đánh giá coverage; coverage criteria có thể làm KPI.
-- c) là lợi ích: hỗ trợ audit, đáp ứng tiêu chí IT governance.
-- d) là lợi ích: báo cáo dễ hiểu hơn nhờ trạng thái từng phần tử test basis.
-- Mẹo: câu "NOT" thì đánh dấu đúng / sai cho từng phương án theo syllabus; phương án duy nhất không có trong syllabus là đáp án.
+**Đáp án: b** · K2 · FL-1.4.4
 
+b) is correct (it is the option that is NOT a benefit): syllabus 1.4.4 does not mention evaluating individual testers; this is a misuse of traceability.<br>
+*b) đúng (là phương án KHÔNG phải lợi ích): syllabus 1.4.4 không nêu việc đánh giá cá nhân tester; đây là cách dùng sai của traceability.*
+
+a) is a benefit: accurate traceability supports coverage evaluation; coverage criteria can serve as KPIs.<br>
+*a) là lợi ích: traceability chính xác hỗ trợ đánh giá coverage; coverage criteria có thể làm KPI.*
+
+c) is a benefit: it supports audits and meeting IT governance criteria.<br>
+*c) là lợi ích: hỗ trợ audit, đáp ứng tiêu chí IT governance.*
+
+d) is a benefit: reports become easier to understand thanks to the status of each test basis element.<br>
+*d) là lợi ích: báo cáo dễ hiểu hơn nhờ trạng thái từng phần tử test basis.*
+
+Tip: in a "NOT" question, mark each option true / false against the syllabus; the only option not in the syllabus is the answer.<br>
+*Mẹo: câu "NOT" thì đánh dấu đúng / sai cho từng phương án theo syllabus; phương án duy nhất không có trong syllabus là đáp án.*
+
+Nguồn: CTFL v4.0.1, mục 1.4.4
 </details>
 
 ### FL-1.4.5 (K2) Compare the different roles in testing — Các vai trò trong testing
@@ -1197,14 +1569,14 @@ flowchart LR
 - Đội Scrum 6 người: tester trong đội viết test case, chạy test (testing role) và tự cập nhật tiến độ test trong sprint (một phần test management do đội làm).
 - Test manager cấp phòng ban xây test strategy chung cho 5 đội Scrum (việc xuyên nhiều đội).
 
-**Thực tế làm thế nào** (kinh nghiệm, không phải đáp án thi)
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** cách làm ở dự án thật
+>
+> - Ở đội nhỏ, senior tester thường kiêm luôn test lead: vừa viết test, vừa lập kế hoạch, báo cáo.
+> - Nhiều công ty không có chức danh test manager; Scrum Master hoặc dev lead lo phần theo dõi tiến độ test.
 
-- Ở đội nhỏ, senior tester thường kiêm luôn test lead: vừa viết test, vừa lập kế hoạch, báo cáo.
-- Nhiều công ty không có chức danh test manager; Scrum Master hoặc dev lead lo phần theo dõi tiến độ test.
-
-**Thực tế hay gặp**
-
-- Không ai nhận vai trò test management: không có exit criteria, không ai viết báo cáo cuối, release theo cảm tính.
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** tình huống hay gặp ở dự án
+>
+> - Không ai nhận vai trò test management: không có exit criteria, không ai viết báo cáo cuối, release theo cảm tính.
 
 **Lưu ý khi thi**
 
@@ -1217,54 +1589,88 @@ flowchart LR
 
 - **Đề mẫu chính thức**: A câu 6, C câu 6, D câu 6; dạng hay gặp: chọn nhiệm vụ thuộc một vai trò (có thể "Select TWO"), hoặc chọn phát biểu đúng về vai trò, nhất là trong Agile.
 
-**Câu 21** (FL-1.4.5, K2)
+**Câu 21** · K2 · FL-1.4.5
 
-Which of the following tasks is MOST likely performed by someone in the test management role?
+Which of the following tasks is MOST likely performed by someone in the test management role?<br>
+*Việc nào sau đây có NHIỀU KHẢ NĂNG NHẤT do người giữ vai trò test management thực hiện?*
 
-a) Creating the test data needed for the test cases
+a) Creating the test data needed for the test cases<br>
+*Tạo test data cần cho các test case*
 
-b) Deriving test cases from the prioritized test conditions
+b) Deriving test cases from the prioritized test conditions<br>
+*Lấy test case ra từ các test condition đã được ưu tiên*
 
-c) Running the automated test scripts and logging the results
+c) Running the automated test scripts and logging the results<br>
+*Chạy các automated test script và ghi lại kết quả*
 
-d) Deciding on corrective actions when test progress deviates from the plan
+d) Deciding on corrective actions when test progress deviates from the plan<br>
+*Quyết định hành động khắc phục khi tiến độ test lệch khỏi kế hoạch*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Đáp án: d**
+<details><summary>Đáp án / Answer</summary>
 
-- Vì sao đúng: quyết định hành động khi tiến độ lệch kế hoạch là test control; test management role tập trung vào planning, monitoring, control, completion (syllabus 1.4.5, 1.4.1).
-- a) sai: tạo test data là test implementation → testing role.
-- b) sai: ra test case từ test condition là test design → testing role.
-- c) sai: chạy script và ghi log là test execution → testing role.
-- Mẹo: xác định nhiệm vụ thuộc hoạt động nào trước, rồi tra cặp 4–4.
+**Đáp án: d** · K2 · FL-1.4.5
 
+d) is correct: deciding on actions when progress deviates from the plan is test control; the test management role focuses on planning, monitoring, control and completion (syllabus 1.4.5, 1.4.1).<br>
+*d) đúng: quyết định hành động khi tiến độ lệch kế hoạch là test control; test management role tập trung vào planning, monitoring, control, completion (syllabus 1.4.5, 1.4.1).*
+
+a) is wrong: creating test data is test implementation → testing role.<br>
+*a) sai: tạo test data là test implementation → testing role.*
+
+b) is wrong: deriving test cases from test conditions is test design → testing role.<br>
+*b) sai: ra test case từ test condition là test design → testing role.*
+
+c) is wrong: running scripts and logging is test execution → testing role.<br>
+*c) sai: chạy script và ghi log là test execution → testing role.*
+
+Tip: first decide which activity the task belongs to, then use the 4–4 split.<br>
+*Mẹo: xác định nhiệm vụ thuộc hoạt động nào trước, rồi tra cặp 4–4.*
+
+Nguồn: CTFL v4.0.1, mục 1.4.5
 </details>
 
-**Câu 22** (FL-1.4.5, K2)
+**Câu 22** · K2 · FL-1.4.5
 
-Which of the following statements about roles in testing is TRUE?
+Which of the following statements about roles in testing is TRUE?<br>
+*Phát biểu nào sau đây về các vai trò trong testing là ĐÚNG?*
 
-a) In Agile software development, some test management tasks may be handled by the Agile team itself
+a) In Agile software development, some test management tasks may be handled by the Agile team itself<br>
+*Trong phát triển phần mềm Agile, một số việc test management có thể do chính Agile team đảm nhận*
 
-b) The test management role can only be performed by a person with the job title "test manager"
+b) The test management role can only be performed by a person with the job title "test manager"<br>
+*Vai trò test management chỉ có thể do người có chức danh "test manager" đảm nhận*
 
-c) One person cannot take on both the testing role and the test management role at the same time
+c) One person cannot take on both the testing role and the test management role at the same time<br>
+*Một người không thể đồng thời giữ cả vai trò testing và vai trò test management*
 
-d) The testing role is mainly focused on test planning and test completion
+d) The testing role is mainly focused on test planning and test completion<br>
+*Vai trò testing chủ yếu tập trung vào test planning và test completion*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Đáp án: a**
+<details><summary>Đáp án / Answer</summary>
 
-- Vì sao đúng: syllabus 1.4.5 nêu trong Agile, một số việc test management có thể do Agile team đảm nhận; việc xuyên nhiều đội do test manager ngoài đội làm.
-- b) sai: test management role có thể do team leader, test manager, development manager… đảm nhận.
-- c) sai: syllabus nói một người có thể giữ cả hai vai trò cùng lúc.
-- d) sai: planning và completion thuộc test management role; testing role tập trung analysis, design, implementation, execution.
-- Mẹo: "only", "cannot" về vai trò là dấu hiệu nhầm vai trò với chức danh.
+**Đáp án: a** · K2 · FL-1.4.5
 
+a) is correct: syllabus 1.4.5 states that in Agile some test management tasks may be handled by the Agile team; tasks that span several teams are done by test managers outside the team.<br>
+*a) đúng: syllabus 1.4.5 nêu trong Agile, một số việc test management có thể do Agile team đảm nhận; việc xuyên nhiều đội do test manager ngoài đội làm.*
+
+b) is wrong: the test management role can be taken by a team leader, a test manager, a development manager, and so on.<br>
+*b) sai: test management role có thể do team leader, test manager, development manager… đảm nhận.*
+
+c) is wrong: the syllabus says one person may take on both roles at the same time.<br>
+*c) sai: syllabus nói một người có thể giữ cả hai vai trò cùng lúc.*
+
+d) is wrong: planning and completion belong to the test management role; the testing role focuses on analysis, design, implementation and execution.<br>
+*d) sai: planning và completion thuộc test management role; testing role tập trung analysis, design, implementation, execution.*
+
+Tip: "only", "cannot" about roles signal confusing a role with a job title.<br>
+*Mẹo: "only", "cannot" về vai trò là dấu hiệu nhầm vai trò với chức danh.*
+
+Nguồn: CTFL v4.0.1, mục 1.4.5
 </details>
 
 ### FL-1.5.1 (K2) Give examples of the generic skills required for testing — Kỹ năng chung của tester
@@ -1296,14 +1702,14 @@ d) The testing role is mainly focused on test planning and test completion
 - Tester từng làm kế toán test phần mềm kế toán: domain knowledge giúp nhận ra quy tắc hạch toán sai.
 - Viết bug report "Màn hình X hiển thị số dư âm khi…" thay vì "Code của anh A lại sai": giao tiếp xây dựng.
 
-**Thực tế làm thế nào** (kinh nghiệm, không phải đáp án thi)
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** cách làm ở dự án thật
+>
+> - Học nghiệp vụ trước khi test (đọc quy định, hỏi BA) thường giúp tìm bug quan trọng hơn là học thêm công cụ.
+> - Viết bug report trung lập: bước tái hiện, kết quả thực tế, kết quả mong đợi, bằng chứng; không đổ lỗi.
 
-- Học nghiệp vụ trước khi test (đọc quy định, hỏi BA) thường giúp tìm bug quan trọng hơn là học thêm công cụ.
-- Viết bug report trung lập: bước tái hiện, kết quả thực tế, kết quả mong đợi, bằng chứng; không đổ lỗi.
-
-**Thực tế hay gặp**
-
-- Tester báo lỗi kiểu "lại sai nữa à" trên kênh chung, dev phản ứng, quan hệ đội căng thẳng.
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** tình huống hay gặp ở dự án
+>
+> - Tester báo lỗi kiểu "lại sai nữa à" trên kênh chung, dev phản ứng, quan hệ đội căng thẳng.
 
 **Lưu ý khi thi**
 
@@ -1315,54 +1721,88 @@ d) The testing role is mainly focused on test planning and test completion
 
 - **Đề mẫu chính thức**: A câu 7, B câu 7; dạng hay gặp: cho danh sách i–v chọn kỹ năng quan trọng nhất, hoặc chọn ví dụ tester dùng kỹ năng chung; nhiễu là việc của vai trò khác và quan hệ cá nhân.
 
-**Câu 23** (FL-1.5.1, K2)
+**Câu 23** · K2 · FL-1.5.1
 
-Which of the following is the BEST example of a tester applying a generic skill required for testing?
+Which of the following is the BEST example of a tester applying a generic skill required for testing?<br>
+*Điều nào sau đây là ví dụ TỐT NHẤT về việc tester vận dụng một kỹ năng chung cần cho testing (generic skill)?*
 
-a) A tester goes to the same gym as the lead developer, so the developer accepts the tester's defect reports more easily
+a) A tester goes to the same gym as the lead developer, so the developer accepts the tester's defect reports more easily<br>
+*Một tester tập cùng phòng gym với lead developer, nên developer dễ chấp nhận defect report của tester hơn*
 
-b) A tester takes over the product owner's responsibility of creating the product vision
+b) A tester takes over the product owner's responsibility of creating the product vision<br>
+*Một tester đảm nhận trách nhiệm của product owner là tạo product vision*
 
-c) A tester who previously worked as an insurance claims handler uses this experience to understand claim rules and discuss them with business representatives
+c) A tester who previously worked as an insurance claims handler uses this experience to understand claim rules and discuss them with business representatives<br>
+*Một tester từng làm nhân viên giải quyết hồ sơ bồi thường bảo hiểm dùng kinh nghiệm đó để hiểu các quy tắc bồi thường và trao đổi với đại diện nghiệp vụ*
 
-d) A tester stops reporting minor defects to avoid being seen as the bearer of bad news
+d) A tester stops reporting minor defects to avoid being seen as the bearer of bad news<br>
+*Một tester ngừng báo các defect nhỏ để tránh bị xem là người mang tin xấu*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Đáp án: c**
+<details><summary>Đáp án / Answer</summary>
 
-- Vì sao đúng: domain knowledge giúp hiểu và trao đổi với người dùng cuối, đại diện nghiệp vụ (syllabus 1.5.1).
-- a) sai: quan hệ cá nhân không phải kỹ năng chung của tester; defect report cần được chấp nhận vì nội dung, không vì quen biết.
-- b) sai: tạo product vision là việc của vai trò khác (product owner), không phải kỹ năng của tester.
-- d) sai: ngược với tinh thần syllabus; tester cần **truyền đạt** defect một cách xây dựng, không giấu defect.
-- Mẹo: kỹ năng đúng phải phục vụ việc test; loại phương án mượn việc của vai trò khác hoặc dựa vào quan hệ riêng.
+**Đáp án: c** · K2 · FL-1.5.1
 
+c) is correct: domain knowledge helps to understand and communicate with end users and business representatives (syllabus 1.5.1).<br>
+*c) đúng: domain knowledge giúp hiểu và trao đổi với người dùng cuối, đại diện nghiệp vụ (syllabus 1.5.1).*
+
+a) is wrong: personal relationships are not a generic tester skill; a defect report should be accepted for its content, not because of acquaintance.<br>
+*a) sai: quan hệ cá nhân không phải kỹ năng chung của tester; defect report cần được chấp nhận vì nội dung, không vì quen biết.*
+
+b) is wrong: creating the product vision is the job of another role (the product owner), not a tester skill.<br>
+*b) sai: tạo product vision là việc của vai trò khác (product owner), không phải kỹ năng của tester.*
+
+d) is wrong: it goes against the syllabus; testers need to **communicate** defects constructively, not hide them.<br>
+*d) sai: ngược với tinh thần syllabus; tester cần **truyền đạt** defect một cách xây dựng, không giấu defect.*
+
+Tip: a correct skill must serve testing; eliminate options that borrow another role's job or rely on personal ties.<br>
+*Mẹo: kỹ năng đúng phải phục vụ việc test; loại phương án mượn việc của vai trò khác hoặc dựa vào quan hệ riêng.*
+
+Nguồn: CTFL v4.0.1, mục 1.5.1
 </details>
 
-**Câu 24** (FL-1.5.1, K2)
+**Câu 24** · K2 · FL-1.5.1
 
-Which of the following BEST explains why communication skills are crucial for testers?
+Which of the following BEST explains why communication skills are crucial for testers?<br>
+*Điều nào sau đây giải thích ĐÚNG NHẤT vì sao kỹ năng giao tiếp rất quan trọng đối với tester?*
 
-a) Testers are responsible for writing all of the project documentation
+a) Testers are responsible for writing all of the project documentation<br>
+*Tester chịu trách nhiệm viết toàn bộ tài liệu của dự án*
 
-b) Reported test results can be taken as criticism of the product and of the person who built it, and confirmation bias can make such news hard to accept
+b) Reported test results can be taken as criticism of the product and of the person who built it, and confirmation bias can make such news hard to accept<br>
+*Kết quả test được báo cáo có thể bị xem là chỉ trích sản phẩm và người làm ra nó, và confirmation bias có thể khiến tin này khó được chấp nhận*
 
-c) Testers must convince the developers to fix defects in the order preferred by the testers
+c) Testers must convince the developers to fix defects in the order preferred by the testers<br>
+*Tester phải thuyết phục developer sửa defect theo thứ tự tester muốn*
 
-d) Good verbal communication allows testers to avoid writing defect reports
+d) Good verbal communication allows testers to avoid writing defect reports<br>
+*Giao tiếp bằng lời tốt giúp tester không cần viết defect report*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Đáp án: b**
+<details><summary>Đáp án / Answer</summary>
 
-- Vì sao đúng: syllabus 1.5.1 giải thích tester thường mang tin xấu; kết quả test có thể bị xem là chỉ trích sản phẩm và tác giả; confirmation bias làm người ta khó chấp nhận thông tin trái với niềm tin; vì vậy kỹ năng giao tiếp rất quan trọng.
-- a) sai: syllabus không giao toàn bộ tài liệu dự án cho tester.
-- c) sai: thứ tự sửa defect không do tester quyết theo ý thích; giao tiếp nhằm trao đổi và báo cáo defect hiệu quả.
-- d) sai: giao tiếp tốt không thay thế defect report (mục 5.5).
-- Mẹo: câu "why communication" → tìm phương án nhắc "bad news", "criticism", "confirmation bias".
+**Đáp án: b** · K2 · FL-1.5.1
 
+b) is correct: syllabus 1.5.1 explains that testers are often the bearers of bad news; test results may be seen as criticism of the product and its author; confirmation bias makes it hard to accept information that contradicts existing beliefs; therefore communication skills are crucial.<br>
+*b) đúng: syllabus 1.5.1 giải thích tester thường mang tin xấu; kết quả test có thể bị xem là chỉ trích sản phẩm và tác giả; confirmation bias làm người ta khó chấp nhận thông tin trái với niềm tin; vì vậy kỹ năng giao tiếp rất quan trọng.*
+
+a) is wrong: the syllabus does not assign all project documentation to testers.<br>
+*a) sai: syllabus không giao toàn bộ tài liệu dự án cho tester.*
+
+c) is wrong: the order of fixing defects is not decided by the tester's preference; communication aims at discussing and reporting defects effectively.<br>
+*c) sai: thứ tự sửa defect không do tester quyết theo ý thích; giao tiếp nhằm trao đổi và báo cáo defect hiệu quả.*
+
+d) is wrong: good communication does not replace defect reports (section 5.5).<br>
+*d) sai: giao tiếp tốt không thay thế defect report (mục 5.5).*
+
+Tip: a "why communication" question → look for the option with "bad news", "criticism", "confirmation bias".<br>
+*Mẹo: câu "why communication" → tìm phương án nhắc "bad news", "criticism", "confirmation bias".*
+
+Nguồn: CTFL v4.0.1, mục 1.5.1
 </details>
 
 ### FL-1.5.2 (K1) Recall the advantages of the whole team approach — Lợi ích của whole team approach
@@ -1392,14 +1832,14 @@ d) Good verbal communication allows testers to avoid writing defect reports
 - Trong sprint, dev viết unit test, tester cùng PO viết acceptance criteria theo dạng ví dụ, cả đội cùng xem bug là việc chung.
 - Khi tester nghỉ, dev có kỹ năng vẫn chạy được bộ regression.
 
-**Thực tế làm thế nào** (kinh nghiệm, không phải đáp án thi)
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** cách làm ở dự án thật
+>
+> - Dùng "three amigos" (PO, dev, tester) khi refinement để cùng hiểu story.
+> - Definition of done ghi rõ test là trách nhiệm của cả đội.
 
-- Dùng "three amigos" (PO, dev, tester) khi refinement để cùng hiểu story (kinh nghiệm, ngoài mục 1.5.2).
-- Definition of done ghi rõ test là trách nhiệm của cả đội.
-
-**Thực tế hay gặp**
-
-- "Cả đội chịu trách nhiệm chất lượng" bị hiểu thành "không ai chịu trách nhiệm"; bug lọt ra không ai nhận.
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** tình huống hay gặp ở dự án
+>
+> - "Cả đội chịu trách nhiệm chất lượng" bị hiểu thành "không ai chịu trách nhiệm"; bug lọt ra không ai nhận.
 
 **Lưu ý khi thi**
 
@@ -1413,54 +1853,88 @@ d) Good verbal communication allows testers to avoid writing defect reports
 
 - **Đề mẫu chính thức**: A câu 8, B câu 8, C câu 7, D câu 7 (có ở cả 4 đề); dạng hay gặp: "Which is an advantage of the whole team approach?" hoặc whole team thể hiện thế nào trong quan hệ tester với nghiệp vụ / developer.
 
-**Câu 25** (FL-1.5.2, K1)
+**Câu 25** · K1 · FL-1.5.2
 
-What is an advantage of applying the whole team approach?
+What is an advantage of applying the whole team approach?<br>
+*Một lợi ích của việc áp dụng whole team approach là gì?*
 
-a) Testers no longer need specific testing knowledge, because everybody in the team tests
+a) Testers no longer need specific testing knowledge, because everybody in the team tests<br>
+*Tester không còn cần kiến thức test chuyên biệt, vì mọi người trong nhóm đều test*
 
-b) It provides the high level of test independence that is needed for safety-critical systems
+b) It provides the high level of test independence that is needed for safety-critical systems<br>
+*Nó mang lại mức độc lập kiểm thử cao cần cho các hệ thống an toàn trọng yếu (safety-critical)*
 
-c) It reduces the need for communication, because any team member can perform any task alone
+c) It reduces the need for communication, because any team member can perform any task alone<br>
+*Nó giảm nhu cầu giao tiếp, vì bất kỳ thành viên nào cũng có thể tự làm bất kỳ việc gì*
 
-d) It creates synergy, because the different skills of the team members are combined for the benefit of the project
+d) It creates synergy, because the different skills of the team members are combined for the benefit of the project<br>
+*Nó tạo ra sức mạnh cộng hưởng (synergy), vì các kỹ năng khác nhau của thành viên được kết hợp vì lợi ích của dự án*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Đáp án: d**
+<details><summary>Đáp án / Answer</summary>
 
-- Vì sao đúng: syllabus 1.5.2 nêu whole team approach tạo synergy nhờ tận dụng các bộ kỹ năng khác nhau trong đội.
-- a) sai: tester vẫn cần testing knowledge và còn truyền kiến thức test cho người khác.
-- b) sai: ngược lại; syllabus nói với safety-critical, whole team approach có thể không phù hợp vì cần mức độc lập cao.
-- c) sai: whole team approach tăng giao tiếp và cộng tác, không giảm.
-- Mẹo: ba từ khóa lợi ích là "team dynamics", "communication and collaboration", "synergy".
+**Đáp án: d** · K1 · FL-1.5.2
 
+d) is correct: syllabus 1.5.2 states that the whole team approach creates synergy by using the different skill sets within the team.<br>
+*d) đúng: syllabus 1.5.2 nêu whole team approach tạo synergy nhờ tận dụng các bộ kỹ năng khác nhau trong đội.*
+
+a) is wrong: testers still need testing knowledge and also share testing knowledge with others.<br>
+*a) sai: tester vẫn cần testing knowledge và còn truyền kiến thức test cho người khác.*
+
+b) is wrong: it is the opposite; the syllabus says that for safety-critical systems the whole team approach may not be appropriate because a high level of independence is needed.<br>
+*b) sai: ngược lại; syllabus nói với safety-critical, whole team approach có thể không phù hợp vì cần mức độc lập cao.*
+
+c) is wrong: the whole team approach increases communication and collaboration, it does not reduce them.<br>
+*c) sai: whole team approach tăng giao tiếp và cộng tác, không giảm.*
+
+Tip: the three benefit keywords are "team dynamics", "communication and collaboration", "synergy".<br>
+*Mẹo: ba từ khóa lợi ích là "team dynamics", "communication and collaboration", "synergy".*
+
+Nguồn: CTFL v4.0.1, mục 1.5.2
 </details>
 
-**Câu 26** (FL-1.5.2, K1)
+**Câu 26** · K1 · FL-1.5.2
 
-Which of the following statements about the whole team approach is TRUE?
+Which of the following statements about the whole team approach is TRUE?<br>
+*Phát biểu nào sau đây về whole team approach là ĐÚNG?*
 
-a) Only the testers in the team are responsible for quality
+a) Only the testers in the team are responsible for quality<br>
+*Chỉ các tester trong nhóm chịu trách nhiệm về chất lượng*
 
-b) Business representatives are kept outside the team to keep the team small
+b) Business representatives are kept outside the team to keep the team small<br>
+*Đại diện nghiệp vụ được để ngoài nhóm để giữ nhóm nhỏ gọn*
 
-c) Any team member who has the required knowledge and skills may carry out any task
+c) Any team member who has the required knowledge and skills may carry out any task<br>
+*Bất kỳ thành viên nào có kiến thức và kỹ năng cần thiết đều có thể thực hiện bất kỳ việc nào*
 
-d) Team members should work in separate locations to avoid sharing the same biases
+d) Team members should work in separate locations to avoid sharing the same biases<br>
+*Các thành viên nên làm việc ở các địa điểm riêng để tránh có chung thiên kiến (bias)*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Đáp án: c**
+<details><summary>Đáp án / Answer</summary>
 
-- Vì sao đúng: syllabus 1.5.2 nói trong whole team approach, bất kỳ thành viên nào có kiến thức, kỹ năng cần thiết đều có thể làm bất kỳ nhiệm vụ nào.
-- a) sai: mọi người cùng chịu trách nhiệm về chất lượng.
-- b) sai: tester cộng tác với đại diện nghiệp vụ để giúp họ tạo acceptance test; nghiệp vụ là một phần của cách làm này.
-- d) sai: các thành viên dùng chung không gian làm việc (thật hoặc ảo) để dễ giao tiếp.
-- Mẹo: nhớ điều kiện "có kiến thức, kỹ năng cần thiết"; nếu phương án bỏ điều kiện này ("anyone, any role, any time") thì là bẫy.
+**Đáp án: c** · K1 · FL-1.5.2
 
+c) is correct: syllabus 1.5.2 says that in the whole team approach any team member with the necessary knowledge and skills can perform any task.<br>
+*c) đúng: syllabus 1.5.2 nói trong whole team approach, bất kỳ thành viên nào có kiến thức, kỹ năng cần thiết đều có thể làm bất kỳ nhiệm vụ nào.*
+
+a) is wrong: everyone is responsible for quality.<br>
+*a) sai: mọi người cùng chịu trách nhiệm về chất lượng.*
+
+b) is wrong: testers work with business representatives to help them create acceptance tests; the business side is part of this approach.<br>
+*b) sai: tester cộng tác với đại diện nghiệp vụ để giúp họ tạo acceptance test; nghiệp vụ là một phần của cách làm này.*
+
+d) is wrong: team members share the same workspace (physical or virtual) to make communication easier.<br>
+*d) sai: các thành viên dùng chung không gian làm việc (thật hoặc ảo) để dễ giao tiếp.*
+
+Tip: remember the condition "with the necessary knowledge and skills"; if an option drops it ("anyone, any role, any time"), it is a trap.<br>
+*Mẹo: nhớ điều kiện "có kiến thức, kỹ năng cần thiết"; nếu phương án bỏ điều kiện này ("anyone, any role, any time") thì là bẫy.*
+
+Nguồn: CTFL v4.0.1, mục 1.5.2
 </details>
 
 ### FL-1.5.3 (K2) Distinguish the benefits and drawbacks of independence of testing — Lợi và hại của tính độc lập
@@ -1494,15 +1968,15 @@ flowchart LR
 - Ngân hàng thuê công ty ngoài kiểm thử bảo mật (độc lập rất cao): tìm lỗ hổng mà đội nội bộ quen mắt bỏ qua.
 - Nhưng đội ngoài không nắm nghiệp vụ, mọi trao đổi qua email, mất 2 tuần mới chốt được bug: đó là mặt hạn chế.
 
-**Thực tế làm thế nào** (kinh nghiệm, không phải đáp án thi)
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** cách làm ở dự án thật
+>
+> - Tester trong đội Scrum (độc lập một phần) kết hợp UAT do người dùng nghiệp vụ làm và pentest do bên ngoài làm.
+> - Dù độc lập, vẫn mời tester vào daily, refinement để tránh cô lập.
 
-- Tester trong đội Scrum (độc lập một phần) kết hợp UAT do người dùng nghiệp vụ làm và pentest do bên ngoài làm.
-- Dù độc lập, vẫn mời tester vào daily, refinement để tránh cô lập.
-
-**Thực tế hay gặp**
-
-- Đội test tách riêng, chỉ nhận build cuối, bị đổ lỗi "test chậm nên release trễ".
-- Dev đẩy code chưa tự test vì "đã có QA lo".
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** tình huống hay gặp ở dự án
+>
+> - Đội test tách riêng, chỉ nhận build cuối, bị đổ lỗi "test chậm nên release trễ".
+> - Dev đẩy code chưa tự test vì "đã có QA lo".
 
 **Lưu ý khi thi**
 
@@ -1515,54 +1989,89 @@ flowchart LR
 
 - **Đề mẫu chính thức**: C câu 8, D câu 8, A câu bổ sung A6; dạng hay gặp: chọn phát biểu ghép đúng một lợi ích với một hạn chế, phân loại danh sách mục thành lợi ích / hạn chế, hoặc chọn lợi ích tốt nhất.
 
-**Câu 27** (FL-1.5.3, K2)
+**Câu 27** · K2 · FL-1.5.3
 
-Which of the following is a benefit of independence of testing?
+Which of the following is a benefit of independence of testing?<br>
+*Điều nào sau đây là một lợi ích của tính độc lập trong kiểm thử (independence of testing)?*
 
-a) Independent testers can verify, challenge or disprove assumptions made by stakeholders during the specification and implementation of the system
+a) Independent testers can verify, challenge or disprove assumptions made by stakeholders during the specification and implementation of the system<br>
+*Tester độc lập có thể kiểm tra, chất vấn hoặc bác bỏ các giả định của stakeholder khi đặc tả và hiện thực hệ thống*
 
-b) Developers can hand over the responsibility for quality to the independent test team
+b) Developers can hand over the responsibility for quality to the independent test team<br>
+*Developer có thể giao trách nhiệm về chất lượng cho nhóm test độc lập*
 
-c) Independent testers work in isolation, so they are not distracted by the development team
+c) Independent testers work in isolation, so they are not distracted by the development team<br>
+*Tester độc lập làm việc tách biệt, nên không bị nhóm phát triển làm phân tán*
 
-d) Independent testing removes the need for developers to test their own code
+d) Independent testing removes the need for developers to test their own code<br>
+*Kiểm thử độc lập loại bỏ nhu cầu developer tự test code của mình*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Đáp án: a**
+<details><summary>Đáp án / Answer</summary>
 
-- Vì sao đúng: syllabus 1.5.3 nêu tester độc lập có thể kiểm tra, chất vấn hoặc bác bỏ giả định của stakeholder khi đặc tả và hiện thực hệ thống.
-- b) sai: developer mất ý thức trách nhiệm chất lượng là **hạn chế**, không phải lợi ích.
-- c) sai: cô lập khỏi đội phát triển là hạn chế (thiếu cộng tác, khó giao tiếp); bẫy "đóng gói hạn chế thành ưu điểm".
-- d) sai: độc lập không thay thế sự quen thuộc; developer vẫn tìm được nhiều defect trong code của mình, và syllabus khuyên kết hợp nhiều mức độc lập.
-- Mẹo: lợi ích luôn xoay quanh "different biases / perspectives" và "challenge assumptions".
+**Đáp án: a** · K2 · FL-1.5.3
 
+a) is correct: syllabus 1.5.3 states that independent testers can verify, challenge or disprove assumptions made by stakeholders during the specification and implementation of the system.<br>
+*a) đúng: syllabus 1.5.3 nêu tester độc lập có thể kiểm tra, chất vấn hoặc bác bỏ giả định của stakeholder khi đặc tả và hiện thực hệ thống.*
+
+b) is wrong: developers losing a sense of responsibility for quality is a **drawback**, not a benefit.<br>
+*b) sai: developer mất ý thức trách nhiệm chất lượng là **hạn chế**, không phải lợi ích.*
+
+c) is wrong: isolation from the development team is a drawback (lack of collaboration, communication problems); this is the "drawback dressed up as a benefit" trap.<br>
+*c) sai: cô lập khỏi đội phát triển là hạn chế (thiếu cộng tác, khó giao tiếp); bẫy "đóng gói hạn chế thành ưu điểm".*
+
+d) is wrong: independence does not replace familiarity; developers can still find many defects in their own code, and the syllabus recommends combining several levels of independence.<br>
+*d) sai: độc lập không thay thế sự quen thuộc; developer vẫn tìm được nhiều defect trong code của mình, và syllabus khuyên kết hợp nhiều mức độc lập.*
+
+Tip: benefits always revolve around "different biases / perspectives" and "challenge assumptions".<br>
+*Mẹo: lợi ích luôn xoay quanh "different biases / perspectives" và "challenge assumptions".*
+
+Nguồn: CTFL v4.0.1, mục 1.5.3
 </details>
 
-**Câu 28** (FL-1.5.3, K2)
+**Câu 28** · K2 · FL-1.5.3
 
-A bank outsources the system testing of its new loan system to an external testing company.
+A bank outsources the system testing of its new loan system to an external testing company.<br>
+*Một ngân hàng thuê một công ty kiểm thử bên ngoài thực hiện system testing cho hệ thống cho vay mới.*
 
-Which of the following is MOST likely a drawback of this decision?
+Which of the following is MOST likely a drawback of this decision?<br>
+*Điều nào sau đây có NHIỀU KHẢ NĂNG NHẤT là một hạn chế của quyết định này?*
 
-a) The external testers recognize kinds of failures that the developers did not anticipate
+a) The external testers recognize kinds of failures that the developers did not anticipate<br>
+*Các tester bên ngoài nhận ra những loại failure mà developer không lường trước*
 
-b) The external testers question assumptions written in the loan specifications
+b) The external testers question assumptions written in the loan specifications<br>
+*Các tester bên ngoài chất vấn các giả định được ghi trong đặc tả cho vay*
 
-c) The level of independence is lower than if the developers tested their own code
+c) The level of independence is lower than if the developers tested their own code<br>
+*Mức độc lập thấp hơn so với khi developer tự test code của mình*
 
-d) The developers start submitting code with less testing of their own, assuming the external testers will find the defects
+d) The developers start submitting code with less testing of their own, assuming the external testers will find the defects<br>
+*Developer bắt đầu nộp code mà tự test ít hơn, vì cho rằng tester bên ngoài sẽ tìm ra defect*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Đáp án: d**
+<details><summary>Đáp án / Answer</summary>
 
-- Vì sao đúng: syllabus 1.5.3 nêu một hạn chế của độc lập là developer có thể mất ý thức trách nhiệm về chất lượng.
-- a) sai: đây là lợi ích (bias, nền tảng khác nên nhận ra loại failure khác).
-- b) sai: đây là lợi ích (chất vấn giả định của stakeholder).
-- c) sai: tester ngoài tổ chức có mức độc lập rất cao, cao hơn hẳn tác giả tự test (không độc lập).
-- Mẹo: câu hỏi "drawback" thường đặt hai lợi ích làm nhiễu; phân loại từng phương án vào cột lợi ích / hạn chế trước khi chọn.
+**Đáp án: d** · K2 · FL-1.5.3
 
+d) is correct: syllabus 1.5.3 states that one drawback of independence is that developers may lose a sense of responsibility for quality.<br>
+*d) đúng: syllabus 1.5.3 nêu một hạn chế của độc lập là developer có thể mất ý thức trách nhiệm về chất lượng.*
+
+a) is wrong: this is a benefit (different biases and backgrounds make them recognize different kinds of failures).<br>
+*a) sai: đây là lợi ích (bias, nền tảng khác nên nhận ra loại failure khác).*
+
+b) is wrong: this is a benefit (challenging stakeholders' assumptions).<br>
+*b) sai: đây là lợi ích (chất vấn giả định của stakeholder).*
+
+c) is wrong: testers from outside the organization have a very high level of independence, far higher than authors testing their own work (no independence).<br>
+*c) sai: tester ngoài tổ chức có mức độc lập rất cao, cao hơn hẳn tác giả tự test (không độc lập).*
+
+Tip: a "drawback" question often uses two benefits as distractors; sort each option into a benefit / drawback column before choosing.<br>
+*Mẹo: câu hỏi "drawback" thường đặt hai lợi ích làm nhiễu; phân loại từng phương án vào cột lợi ích / hạn chế trước khi chọn.*
+
+Nguồn: CTFL v4.0.1, mục 1.5.3
 </details>

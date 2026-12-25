@@ -2,8 +2,11 @@
 
 Giáo án buổi 3: học SDLC ảnh hưởng tới test thế nào, thực hành tốt, test-first, DevOps, shift left, retrospective, rồi test level, test type, confirmation / regression và maintenance testing.
 
-- **Learning objective**: FL-2.1.1 → FL-2.3.1 (10 LO: K1 2 · K2 8)
-- **Thời lượng**: ≈ 120 phút
+- **Chứng chỉ**: CTFL v4.0.1
+- **Chương**: 2
+- **LO**: FL-2.1.1 → FL-2.3.1 (10 LO: K1 2 · K2 8)
+- **Loại**: lý thuyết
+- **Thời gian**: ≈ 120 phút
 - **Số câu trong đề**: chương 2 có 6 câu (K1 2 · K2 4); trong đề mẫu A–D là câu 9–14, FL-2.1.2 và FL-2.1.3 có ở cả 4 đề, FL-2.1.6 ở 3 đề (A, C, D)
 - **Chuẩn bị**: [lý thuyết chương 2](../ly-thuyet/ch02-kiem-thu-trong-sdlc.md) · [sổ tay lỗi sai](../so-tay-loi-sai.md) · [lỗi hay sai mục 4–5](../kinh-nghiem/loi-hay-sai.md#4-confirmation-testing-và-regression-testing)
 
@@ -70,7 +73,7 @@ Học xong bạn làm được:
 |---|---|---|
 | Test level và test type | Cả 4 type áp dụng được ở mọi level, chỉ khác trọng tâm | FL-2.2.2 |
 | Confirmation testing | Xác nhận defect gốc đã sửa xong: chạy lại test từng fail, thêm test cho phần phải đổi; gấp thì chỉ chạy lại bước tái hiện failure | FL-2.2.3 |
-| Regression testing | Xác nhận thay đổi (kể cả bản sửa) không gây hậu quả xấu ở chỗ khác: cùng component, component khác, hệ thống kết nối, cả môi trường; làm impact analysis trước; ứng viên mạnh cho automation | FL-2.2.3 |
+| Regression testing | Xác nhận thay đổi (kể cả bản sửa) không gây hậu quả xấu ở chỗ khác: cùng component, component khác, hệ thống kết nối, cả môi trường; làm impact analysis trước; rất hợp để automation | FL-2.2.3 |
 | Maintenance testing | Test thay đổi trên hệ thống **đang vận hành**: kiểm thay đổi thành công và regression ở phần không đổi | FL-2.3.1 |
 | Phạm vi maintenance testing | Phụ thuộc mức risk của thay đổi, kích thước hệ thống, kích thước thay đổi | FL-2.3.1 |
 | 3 nhóm trigger | Modification (enhancement, sửa lỗi, hot fix) · upgrade / migration môi trường vận hành (kể cả chuyển đổi dữ liệu) · retirement (lưu trữ dữ liệu, khôi phục) | FL-2.3.1 |
@@ -201,7 +204,7 @@ Theo syllabus CTFL v4.0.1 mục 2.2.3, sau mỗi thay đổi (thêm tính năng 
 |---|---|---|
 | Ý chính | Xác nhận defect gốc đã được sửa | Xác nhận thay đổi, kể cả bản sửa đã qua confirmation testing, không gây hậu quả xấu |
 | Vấn đề nằm ở | Phần code đã đổi để sửa defect | Phần không đổi: cùng component, component khác trong hệ thống, hệ thống kết nối, cả môi trường |
-| Cách xử lý / dùng khi nào theo syllabus | Tùy risk: chạy lại mọi test từng fail vì defect đó, có thể thêm test mới cho phần code phải đổi khi sửa | Nên làm impact analysis trước để biết phạm vi; ứng viên mạnh cho automation, nên đưa vào CI |
+| Cách xử lý / dùng khi nào theo syllabus | Tùy risk: chạy lại mọi test từng fail vì defect đó, có thể thêm test mới cho phần code phải đổi khi sửa | Nên làm impact analysis trước để biết phạm vi; rất hợp để automation, nên đưa vào CI |
 | Ngoại lệ / lưu ý syllabus nêu | Thiếu thời gian, tiền: có thể chỉ chạy lại các bước tái hiện failure và kiểm failure không còn | Bộ regression chạy nhiều lần và số test thường tăng mỗi iteration, release; automation nên bắt đầu sớm |
 | Nguồn gốc / ví dụ syllabus dẫn | Cần ở mọi test level nếu có sửa defect ở level đó | Cần ở mọi test level nếu có thay đổi ở level đó |
 
@@ -250,171 +253,436 @@ Nguồn: Syllabus CTFL v4.0.1, mục 2.2.2, 2.3; đề mẫu D câu 13, D câu 1
 
 10 câu (K1 2 · K2 8), bấm 12 phút. Mỗi LO một câu, nên tỉ lệ K1 thấp hơn đề thật một chút.
 
-**Câu 1**
+**Câu 1** · K2 · FL-2.1.1
 
-A company runs one project using the V-model and another project using Scrum.
+A company runs one project using the V-model and another project using Scrum.<br>
+*Một công ty chạy một dự án theo V-model và một dự án khác theo Scrum.*
 
-Which of the following is NOT expected to differ between the two projects because of the chosen SDLC?
+Which of the following is NOT expected to differ between the two projects because of the chosen SDLC?<br>
+*Điều nào sau đây KHÔNG được kỳ vọng là khác nhau giữa hai dự án do SDLC được chọn?*
 
-a) The extent of test automation
+a) The extent of test automation<br>
+*Mức độ test automation*
 
-b) The level of detail of the test documentation
+b) The level of detail of the test documentation<br>
+*Mức chi tiết của tài liệu test*
 
-c) The role and responsibilities of the testers
+c) The role and responsibilities of the testers<br>
+*Vai trò và trách nhiệm của tester*
 
-d) The validity of the seven testing principles
+d) The validity of the seven testing principles<br>
+*Giá trị áp dụng của bảy nguyên tắc kiểm thử*
 
-Select ONE option.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Câu 2**
+<details><summary>Đáp án / Answer</summary>
 
-A business analyst is writing the requirements specification of a parking garage access system.
+**Đáp án: d** · K2 · FL-2.1.1
 
-When should the testers start reviewing this specification, in line with the good testing practices that apply to every SDLC?
+d) is correct: the 7 principles are general guidelines that apply to all testing (syllabus 1.3) and do not depend on the SDLC; syllabus 2.1.1 does not list them among the things affected by the SDLC.<br>
+*d) đúng: 7 nguyên tắc là hướng dẫn chung áp dụng cho mọi việc test (syllabus 1.3), không phụ thuộc SDLC; syllabus 2.1.1 không liệt kê chúng trong những thứ bị SDLC ảnh hưởng.*
 
-a) Once the specification has been formally approved by all stakeholders
+a), b), c) are wrong: the extent of automation, the level of detail of test documentation, and the role and responsibilities of testers are all in the list of things affected by the SDLC (2.1.1).<br>
+*a), b), c) sai: mức automation, mức chi tiết tài liệu test, vai trò và trách nhiệm của tester đều có trong danh sách bị SDLC ảnh hưởng (2.1.1).*
 
-b) As soon as a draft of the specification is available
+Nguồn: CTFL v4.0.1, mục 2.1.1
+</details>
 
-c) When system test execution starts, so that the review matches the delivered build
+**Câu 2** · K1 · FL-2.1.2
 
-d) After the component tests have been completed
+A business analyst is writing the requirements specification of a parking garage access system.<br>
+*Một business analyst đang viết requirements specification của một hệ thống kiểm soát ra vào bãi đỗ xe.*
 
-Select ONE option.
+When should the testers start reviewing this specification, in line with the good testing practices that apply to every SDLC?<br>
+*Theo các thực hành kiểm thử tốt áp dụng cho mọi SDLC, khi nào tester nên bắt đầu review bản đặc tả này?*
 
-**Câu 3**
+a) Once the specification has been formally approved by all stakeholders<br>
+*Khi bản đặc tả đã được mọi stakeholder phê duyệt chính thức*
 
-Which test-first approach directs the coding through test cases instead of extensive software design?
+b) As soon as a draft of the specification is available<br>
+*Ngay khi có bản nháp của bản đặc tả*
 
-a) Acceptance test-driven development (ATDD)
+c) When system test execution starts, so that the review matches the delivered build<br>
+*Khi bắt đầu thực thi system test, để việc review khớp với build được giao*
 
-b) Behavior-driven development (BDD)
+d) After the component tests have been completed<br>
+*Sau khi component test đã hoàn tất*
 
-c) Test-driven development (TDD)
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-d) Domain-driven design (DDD)
+<details><summary>Đáp án / Answer</summary>
 
-Select ONE option.
+**Đáp án: b** · K1 · FL-2.1.2
 
-**Câu 4**
+b) is correct: syllabus 2.1.2 states the good practice: testers take part in reviewing work products as soon as drafts are available, to detect defects early and support shift left.<br>
+*b) đúng: syllabus 2.1.2 nêu thực hành tốt: tester tham gia review work product ngay khi có bản nháp, để phát hiện defect sớm, hỗ trợ shift left.*
 
-After a DevOps delivery pipeline was introduced for an online radio service, the response time of every build is measured automatically and shown on the team dashboard.
+a) is wrong: waiting for the formally approved version is later than the good practice requires.<br>
+*a) sai: chờ bản đã duyệt chính thức là muộn hơn thực hành tốt yêu cầu.*
 
-Which benefit of DevOps for testing does this illustrate BEST?
+c) is wrong: reviewing a specification is static testing and can be done very early; there is no need to wait for a build.<br>
+*c) sai: review đặc tả là static testing, làm được từ rất sớm, không cần chờ build.*
 
-a) Non-functional characteristics, such as performance, become more visible
+d) is wrong: it is also an unnecessary wait; in addition, test analysis and design for a level should start during the corresponding development phase.<br>
+*d) sai: cũng là chờ muộn không cần thiết; ngoài ra test analysis và design của một level nên bắt đầu ngay trong pha phát triển tương ứng.*
 
-b) Less repetitive manual testing is needed
+Nguồn: CTFL v4.0.1, mục 2.1.2
+</details>
 
-c) Code is submitted to the pipeline together with its component tests
+**Câu 3** · K1 · FL-2.1.3
 
-d) Automated processes keep the test environments stable
+Which test-first approach directs the coding through test cases instead of extensive software design?<br>
+*Cách tiếp cận test-first nào dẫn dắt việc viết code bằng test case thay vì bằng thiết kế phần mềm chi tiết?*
 
-Select ONE option.
+a) Acceptance test-driven development (ATDD)<br>
+*Acceptance test-driven development (ATDD)*
 
-**Câu 5**
+b) Behavior-driven development (BDD)<br>
+*Behavior-driven development (BDD)*
 
-The project manager of a sports league scheduling system says: "Now that we apply shift left, we can drop most of our system testing."
+c) Test-driven development (TDD)<br>
+*Test-driven development (TDD)*
 
-Which response is consistent with the syllabus?
+d) Domain-driven design (DDD)<br>
+*Domain-driven design (DDD)*
 
-a) This is correct, because defects found earlier will no longer appear at the system level
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-b) This is not correct, because shift left means testing earlier, but it does not mean that testing later in the SDLC should be neglected
+<details><summary>Đáp án / Answer</summary>
 
-c) This is correct, as long as continuous integration and continuous delivery are used
+**Đáp án: c** · K1 · FL-2.1.3
 
-d) This is not correct, because shift left applies only to static testing
+c) is correct: syllabus 2.1.3 describes TDD as directing the coding through test cases instead of extensive software design, in a cycle of write test → write code → refactor.<br>
+*c) đúng: syllabus 2.1.3 mô tả TDD là dẫn dắt việc code bằng test case thay cho design dài, theo chu trình viết test → viết code → refactor.*
 
-Select ONE option.
+a) is wrong: ATDD derives tests from acceptance criteria as part of the system design process.<br>
+*a) sai: ATDD sinh test từ acceptance criteria trong quá trình thiết kế hệ thống.*
 
-**Câu 6**
+b) is wrong: BDD describes behavior in natural language, usually Given / When / Then.<br>
+*b) sai: BDD mô tả hành vi bằng ngôn ngữ tự nhiên, thường Given / When / Then.*
 
-In a retrospective of a pet adoption portal team, the testers explain that vague acceptance criteria caused many misunderstandings and rework. The business analysts agree to add concrete examples to every acceptance criterion from the next iteration on.
+d) is wrong: DDD is in the list of development approaches in section 2.1, but it is not one of the test-first approaches of 2.1.3.<br>
+*d) sai: DDD có trong danh sách phương pháp phát triển ở mục 2.1 nhưng không phải cách test-first của 2.1.3.*
 
-Which typical benefit of retrospectives for testing does this outcome illustrate BEST?
+Nguồn: CTFL v4.0.1, mục 2.1.3
+</details>
 
-a) Increased quality of testware
+**Câu 4** · K2 · FL-2.1.4
 
-b) Evaluation of the individual team members
+After a DevOps delivery pipeline was introduced for an online radio service, the response time of every build is measured automatically and shown on the team dashboard.<br>
+*Sau khi đưa vào một delivery pipeline DevOps cho một dịch vụ radio trực tuyến, thời gian phản hồi của mỗi build được đo tự động và hiển thị trên dashboard của nhóm.*
 
-c) Better prioritization of the product backlog
+Which benefit of DevOps for testing does this illustrate BEST?<br>
+*Tình huống này minh họa ĐÚNG NHẤT lợi ích nào của DevOps đối với testing?*
 
-d) Improved quality of the test basis
+a) Non-functional characteristics, such as performance, become more visible<br>
+*Các đặc tính non-functional, như hiệu năng, được nhìn thấy rõ hơn*
 
-Select ONE option.
+b) Less repetitive manual testing is needed<br>
+*Cần ít test thủ công lặp lại hơn*
 
-**Câu 7**
+c) Code is submitted to the pipeline together with its component tests<br>
+*Code được nộp vào pipeline cùng với component test của nó*
 
-Two kinds of tests are planned for a library lending system:
+d) Automated processes keep the test environments stable<br>
+*Các quy trình tự động giữ cho test environment ổn định*
 
-1. Before committing, the developer of the fine calculation module checks that the module computes the correct fine for each number of overdue days; a stub replaces the database
-2. Librarians, who will use the system every day, check whether it supports their daily loan and return work well enough to be deployed
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-Which test levels do these tests BEST correspond to?
+<details><summary>Đáp án / Answer</summary>
 
-a) 1: component integration testing; 2: system testing
+**Đáp án: a** · K2 · FL-2.1.4
 
-b) 1: component testing; 2: system integration testing
+a) is correct: response time is a non-functional characteristic (performance efficiency); syllabus 2.1.4 states that DevOps increases the visibility of non-functional characteristics.<br>
+*a) đúng: response time là đặc tính non-functional (performance efficiency); syllabus 2.1.4 nêu DevOps làm tăng khả năng nhìn thấy đặc tính non-functional.*
 
-c) 1: component testing; 2: acceptance testing
+b) is wrong: it is a real benefit, but the scenario says nothing about reducing manual testing.<br>
+*b) sai: đây là lợi ích có thật nhưng tình huống không nói về việc bớt test thủ công.*
 
-d) 1: component integration testing; 2: acceptance testing
+c) is wrong: the scenario does not say developers submit code with component tests.<br>
+*c) sai: tình huống không nói developer nộp code kèm component test.*
 
-Select ONE option.
+d) is wrong: the scenario says nothing about the test environment.<br>
+*d) sai: tình huống không nói về test environment.*
 
-**Câu 8**
+Tip: an "illustrate BEST" question has several options that are correct knowledge; choose the one that matches the details of the scenario.<br>
+*Mẹo: câu "illustrate BEST" có nhiều lựa chọn đúng kiến thức; chọn cái khớp chi tiết tình huống.*
 
-Testers of an order processing system derive tests from the data flows between the order, stock and invoice modules, with the goal of covering each data flow to an acceptable level.
+Nguồn: CTFL v4.0.1, mục 2.1.4
+</details>
 
-Which test type is this?
+**Câu 5** · K2 · FL-2.1.5
 
-a) Black-box testing
+The project manager of a sports league scheduling system says: "Now that we apply shift left, we can drop most of our system testing."<br>
+*Project manager của một hệ thống xếp lịch giải đấu thể thao nói: "Giờ chúng ta đã áp dụng shift left, chúng ta có thể bỏ phần lớn system testing."*
 
-b) White-box testing
+Which response is consistent with the syllabus?<br>
+*Câu trả lời nào nhất quán với syllabus?*
 
-c) Non-functional testing
+a) This is correct, because defects found earlier will no longer appear at the system level<br>
+*Đúng, vì các defect tìm thấy sớm hơn sẽ không còn xuất hiện ở mức system*
 
-d) System integration testing
+b) This is not correct, because shift left means testing earlier, but it does not mean that testing later in the SDLC should be neglected<br>
+*Không đúng, vì shift left nghĩa là test sớm hơn, nhưng không có nghĩa là việc test ở giai đoạn sau trong SDLC bị bỏ bê*
 
-Select ONE option.
+c) This is correct, as long as continuous integration and continuous delivery are used<br>
+*Đúng, miễn là có dùng continuous integration và continuous delivery*
 
-**Câu 9**
+d) This is not correct, because shift left applies only to static testing<br>
+*Không đúng, vì shift left chỉ áp dụng cho static testing*
 
-Midway through the development of a greenhouse control system, the database server used by the system is upgraded to a new version. The application code is not changed.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-Which testing is MOST appropriate?
+<details><summary>Đáp án / Answer</summary>
 
-a) Regression testing, with its extent determined by an impact analysis
+**Đáp án: b** · K2 · FL-2.1.5
 
-b) Confirmation testing of all tests that failed before the upgrade
+b) is correct: syllabus 2.1.5 says shift left means testing earlier, but it does not mean that testing later in the lifecycle should be neglected.<br>
+*b) đúng: syllabus 2.1.5 nói shift left là test sớm hơn nhưng không có nghĩa bỏ bê việc test ở giai đoạn sau.*
 
-c) No testing, because the application code has not changed
+a) is wrong: early testing reduces the defects that slip through, but it does not guarantee that no defects remain (principle 1); system testing still has its own objectives.<br>
+*a) sai: test sớm giảm defect lọt xuống sau nhưng không bảo đảm hết defect (nguyên tắc 1); system testing vẫn có objective riêng.*
 
-d) Maintenance testing, because the database is part of the operational environment
+c) is wrong: CI/CD is one way to apply shift left; it does not allow system testing to be dropped.<br>
+*c) sai: CI/CD là một cách làm shift left, không cho phép bỏ system testing.*
 
-Select ONE option.
+d) is wrong: shift left also includes early dynamic testing, for example writing tests before code and non-functional tests from the component level.<br>
+*d) sai: shift left gồm cả dynamic testing sớm, vd viết test trước code, non-functional test từ component level.*
 
-**Câu 10**
+Nguồn: CTFL v4.0.1, mục 2.1.5
+</details>
 
-The team of an operational public transport card system plans maintenance testing for a change to the fare rules.
+**Câu 6** · K2 · FL-2.1.6
 
-Which TWO factors does the scope of maintenance testing typically depend on?
+In a retrospective of a pet adoption portal team, the testers explain that vague acceptance criteria caused many misunderstandings and rework. The business analysts agree to add concrete examples to every acceptance criterion from the next iteration on.<br>
+*Trong retrospective của nhóm làm cổng nhận nuôi thú cưng, các tester giải thích rằng acceptance criteria mơ hồ đã gây nhiều hiểu lầm và phải làm lại. Các business analyst đồng ý thêm ví dụ cụ thể vào mọi acceptance criterion từ iteration tiếp theo.*
 
-a) The degree of risk of the change
+Which typical benefit of retrospectives for testing does this outcome illustrate BEST?<br>
+*Kết quả này minh họa ĐÚNG NHẤT lợi ích điển hình nào của retrospective đối với testing?*
 
-b) The number of testers who tested the original release
+a) Increased quality of testware<br>
+*Chất lượng testware được nâng cao*
 
-c) The SDLC used for the original development
+b) Evaluation of the individual team members<br>
+*Đánh giá từng thành viên trong nhóm*
 
-d) The size of the change
+c) Better prioritization of the product backlog<br>
+*Sắp xếp ưu tiên product backlog tốt hơn*
 
-e) The age of the test automation tool
+d) Improved quality of the test basis<br>
+*Chất lượng test basis được cải thiện*
 
-Select TWO options.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: d** · K2 · FL-2.1.6
+
+d) is correct: acceptance criteria are test basis; syllabus 2.1.6 names the benefit "improved quality of the test basis" when deficiencies in the scope and quality of requirements are addressed through retrospectives.<br>
+*d) đúng: acceptance criteria là test basis; syllabus 2.1.6 nêu lợi ích "test basis tốt hơn" khi thiếu sót về phạm vi và chất lượng của requirement được xử lý nhờ retro.*
+
+a) is wrong: better testware comes from reviewing the test process and testware together; the scenario improves the input documents of testing, not the testware.<br>
+*a) sai: testware tốt hơn là khi cùng review test process, testware; tình huống cải thiện tài liệu đầu vào của test chứ không phải testware.*
+
+b) is wrong: retrospectives are not for evaluating individuals; the syllabus names no such benefit.<br>
+*b) sai: retro không nhằm đánh giá cá nhân; syllabus không nêu lợi ích này.*
+
+c) is wrong: backlog prioritization is not in the list of retrospective benefits; it belongs to planning.<br>
+*c) sai: sắp ưu tiên backlog không có trong danh sách lợi ích của retro, đó là việc của buổi lập kế hoạch.*
+
+Also from syllabus 2.1.6: retrospective results are recorded, usually in the test completion report, and the recommended improvements must be followed up.<br>
+*Thêm từ syllabus 2.1.6: kết quả retro được ghi lại, thường vào test completion report, và cải tiến đề xuất phải được theo dõi thực hiện.*
+
+Nguồn: CTFL v4.0.1, mục 2.1.6
+</details>
+
+**Câu 7** · K2 · FL-2.2.1
+
+Two kinds of tests are planned for a library lending system:<br>
+*Hai loại test được lên kế hoạch cho một hệ thống cho mượn sách thư viện:*
+
+1. Before committing, the developer of the fine calculation module checks that the module computes the correct fine for each number of overdue days; a stub replaces the database<br>
+   *Trước khi commit, developer của module tính tiền phạt kiểm tra rằng module tính đúng tiền phạt cho từng số ngày quá hạn; một stub thay cho database*
+
+2. Librarians, who will use the system every day, check whether it supports their daily loan and return work well enough to be deployed<br>
+   *Các thủ thư, những người sẽ dùng hệ thống hằng ngày, kiểm tra xem nó có hỗ trợ đủ tốt công việc cho mượn và nhận trả hằng ngày của họ để có thể triển khai hay không*
+
+Which test levels do these tests BEST correspond to?<br>
+*Các test này tương ứng ĐÚNG NHẤT với những test level nào?*
+
+a) 1: component integration testing; 2: system testing<br>
+*1: component integration testing; 2: system testing*
+
+b) 1: component testing; 2: system integration testing<br>
+*1: component testing; 2: system integration testing*
+
+c) 1: component testing; 2: acceptance testing<br>
+*1: component testing; 2: acceptance testing*
+
+d) 1: component integration testing; 2: acceptance testing<br>
+*1: component integration testing; 2: acceptance testing*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: c** · K2 · FL-2.2.1
+
+c) is correct (syllabus 2.2.1): test 1 checks a single component in isolation, done by the developer, with a stub replacing the rest → component testing; test 2 is done by the intended users, aims at validation and shows readiness for deployment → acceptance testing.<br>
+*c) đúng (syllabus 2.2.1): test 1 kiểm một component riêng lẻ, do developer làm, có stub thay phần còn lại → component testing; test 2 do chính người dùng dự định (intended users) làm, nhằm validation và chứng minh sẵn sàng triển khai → acceptance testing.*
+
+a) is wrong: test 1 does not test interfaces between components; test 2 is not system testing because its objective is validation by the intended users, not checking the behavior of the whole system against the specification.<br>
+*a) sai: test 1 không kiểm interface giữa các component; test 2 không phải system testing vì mục tiêu là validation do người dùng dự định làm, không phải kiểm hành vi của cả hệ thống theo đặc tả.*
+
+b) is wrong: test 2 does not test interfaces with external systems or services.<br>
+*b) sai: test 2 không kiểm interface với hệ thống hay dịch vụ bên ngoài.*
+
+d) is wrong: test 1 runs one module with a stub; it does not test interactions between components.<br>
+*d) sai: test 1 chạy một module với stub, không kiểm tương tác giữa các component.*
+
+Attributes that distinguish test levels according to 2.2.1: test object, test objectives, test basis, defects and failures, approach and responsibilities.<br>
+*Thuộc tính phân biệt test level theo 2.2.1: test object, test objective, test basis, defect và failure, approach và trách nhiệm.*
+
+Nguồn: CTFL v4.0.1, mục 2.2.1
+</details>
+
+**Câu 8** · K2 · FL-2.2.2
+
+Testers of an order processing system derive tests from the data flows between the order, stock and invoice modules, with the goal of covering each data flow to an acceptable level.<br>
+*Các tester của một hệ thống xử lý đơn hàng lấy test từ các luồng dữ liệu (data flow) giữa các module đơn hàng, kho và hóa đơn, với mục tiêu bao phủ từng luồng dữ liệu tới mức chấp nhận được.*
+
+Which test type is this?<br>
+*Đây là test type nào?*
+
+a) Black-box testing<br>
+*Black-box testing*
+
+b) White-box testing<br>
+*White-box testing*
+
+c) Non-functional testing<br>
+*Non-functional testing*
+
+d) System integration testing<br>
+*System integration testing*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: b** · K2 · FL-2.2.2
+
+b) is correct: syllabus 2.2.2 says white-box testing is based on the internal structure, including code, architecture, work flows and data flows, with the objective of covering the structure to an acceptable level.<br>
+*b) đúng: syllabus 2.2.2 nói white-box testing dựa trên cấu trúc bên trong, gồm cả code, kiến trúc, work flow và data flow, với mục tiêu phủ cấu trúc tới mức chấp nhận được.*
+
+a) is wrong: black-box testing is based on specifications, not on structure.<br>
+*a) sai: black-box dựa trên đặc tả, không dựa cấu trúc.*
+
+c) is wrong: the scenario does not measure "how well" characteristics.<br>
+*c) sai: tình huống không đo đặc tính "tốt đến đâu".*
+
+d) is wrong: system integration testing is a test level, not a test type; the data flows here are between modules inside the system.<br>
+*d) sai: system integration testing là test level, không phải test type; data flow ở đây là giữa các module bên trong hệ thống.*
+
+Nguồn: CTFL v4.0.1, mục 2.2.2
+</details>
+
+**Câu 9** · K2 · FL-2.2.3
+
+Midway through the development of a greenhouse control system, the database server used by the system is upgraded to a new version. The application code is not changed.<br>
+*Giữa chừng quá trình phát triển một hệ thống điều khiển nhà kính, database server mà hệ thống dùng được nâng cấp lên phiên bản mới. Code ứng dụng không thay đổi.*
+
+Which testing is MOST appropriate?<br>
+*Việc test nào là PHÙ HỢP NHẤT?*
+
+a) Regression testing, with its extent determined by an impact analysis<br>
+*Regression testing, với phạm vi được xác định bằng impact analysis*
+
+b) Confirmation testing of all tests that failed before the upgrade<br>
+*Confirmation testing mọi test đã fail trước khi nâng cấp*
+
+c) No testing, because the application code has not changed<br>
+*Không test gì, vì code ứng dụng không thay đổi*
+
+d) Maintenance testing, because the database is part of the operational environment<br>
+*Maintenance testing, vì database là một phần của môi trường vận hành*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: a** · K2 · FL-2.2.3
+
+a) is correct: syllabus 2.2.3 says regression testing is not limited to the test object and can also involve the environment, and an impact analysis should be done first to determine the regression scope.<br>
+*a) đúng: syllabus 2.2.3 nói regression testing không chỉ giới hạn ở test object mà có thể liên quan tới môi trường, và nên làm impact analysis trước để biết phạm vi regression.*
+
+b) is wrong: confirmation testing confirms that defects were fixed; no defect was fixed here.<br>
+*b) sai: confirmation testing xác nhận defect đã sửa; không có defect nào được sửa ở đây.*
+
+c) is wrong: an environment change can have adverse consequences even if the code does not change.<br>
+*c) sai: thay đổi môi trường có thể gây hậu quả xấu dù code không đổi.*
+
+d) is wrong: maintenance testing applies to systems in operation (2.3); this system is still under development.<br>
+*d) sai: maintenance testing áp dụng cho hệ thống đang vận hành (2.3); hệ thống này còn đang phát triển.*
+
+Nguồn: CTFL v4.0.1, mục 2.2.3
+</details>
+
+**Câu 10** · K2 · FL-2.3.1
+
+The team of an operational public transport card system plans maintenance testing for a change to the fare rules.<br>
+*Nhóm của một hệ thống thẻ giao thông công cộng đang vận hành lên kế hoạch maintenance testing cho một thay đổi về quy tắc tính giá vé.*
+
+Which TWO factors does the scope of maintenance testing typically depend on?<br>
+*Phạm vi của maintenance testing thường phụ thuộc vào HAI yếu tố nào?*
+
+a) The degree of risk of the change<br>
+*Mức độ rủi ro của thay đổi*
+
+b) The number of testers who tested the original release<br>
+*Số tester đã test bản phát hành ban đầu*
+
+c) The SDLC used for the original development<br>
+*SDLC dùng cho lần phát triển ban đầu*
+
+d) The size of the change<br>
+*Kích thước của thay đổi*
+
+e) The age of the test automation tool<br>
+*Tuổi của công cụ test automation*
+
+Select TWO options.<br>
+*Chọn HAI đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: a, d** · K2 · FL-2.3.1
+
+a) and d) are correct: syllabus 2.3 says the scope of maintenance testing typically depends on the degree of risk of the change, the size of the existing system and the size of the change.<br>
+*a) và d) đúng: syllabus 2.3 nói phạm vi maintenance testing thường phụ thuộc mức risk của thay đổi, kích thước hệ thống hiện có và kích thước thay đổi.*
+
+b) is wrong: the number of testers of the first release is not in the list.<br>
+*b) sai: số tester của bản phát hành đầu không có trong danh sách.*
+
+c) is wrong: the SDLC used for the original development is not a factor that determines the scope of maintenance testing according to 2.3.<br>
+*c) sai: SDLC dùng khi phát triển ban đầu không phải yếu tố quyết định phạm vi maintenance testing theo 2.3.*
+
+e) is wrong: the age of the tool is not in the list.<br>
+*e) sai: tuổi của tool không có trong danh sách.*
+
+Nguồn: CTFL v4.0.1, mục 2.3
+</details>
+
+<details><summary>Bảng đáp án / Answer key</summary>
 
 | Câu | Đáp án | LO |
 |---|---|---|
@@ -428,77 +696,6 @@ Select TWO options.
 | 8 | b | FL-2.2.2 (K2) |
 | 9 | a | FL-2.2.3 (K2) |
 | 10 | a, d | FL-2.3.1 (K2) |
-
-**Câu 1: d**
-
-- Vì sao đúng: 7 nguyên tắc là hướng dẫn chung áp dụng cho mọi việc test (syllabus 1.3), không phụ thuộc SDLC; syllabus 2.1.1 không liệt kê chúng trong những thứ bị SDLC ảnh hưởng.
-- a), b), c) sai: mức automation, mức chi tiết tài liệu test, vai trò và trách nhiệm của tester đều có trong danh sách bị SDLC ảnh hưởng (2.1.1).
-
-**Câu 2: b**
-
-- Vì sao đúng: syllabus 2.1.2 nêu thực hành tốt: tester tham gia review work product ngay khi có bản nháp, để phát hiện defect sớm, hỗ trợ shift left.
-- a) sai: chờ bản đã duyệt chính thức là muộn hơn thực hành tốt yêu cầu.
-- c) sai: review đặc tả là static testing, làm được từ rất sớm, không cần chờ build.
-- d) sai: cũng là chờ muộn không cần thiết; ngoài ra test analysis và design của một level nên bắt đầu ngay trong pha phát triển tương ứng.
-
-**Câu 3: c**
-
-- Vì sao đúng: syllabus 2.1.3 mô tả TDD là dẫn dắt việc code bằng test case thay cho design dài, theo chu trình viết test → viết code → refactor.
-- a) sai: ATDD sinh test từ acceptance criteria trong quá trình thiết kế hệ thống.
-- b) sai: BDD mô tả hành vi bằng ngôn ngữ tự nhiên, thường Given / When / Then.
-- d) sai: DDD có trong danh sách phương pháp phát triển ở mục 2.1 nhưng không phải cách test-first của 2.1.3.
-
-**Câu 4: a**
-
-- Vì sao đúng: response time là đặc tính non-functional (performance efficiency); syllabus 2.1.4 nêu DevOps làm tăng khả năng nhìn thấy đặc tính non-functional.
-- b) sai: đây là lợi ích có thật nhưng tình huống không nói về việc bớt test thủ công.
-- c) sai: tình huống không nói developer nộp code kèm component test.
-- d) sai: tình huống không nói về test environment.
-- Mẹo: câu "illustrate BEST" có nhiều lựa chọn đúng kiến thức; chọn cái khớp chi tiết tình huống.
-
-**Câu 5: b**
-
-- Vì sao đúng: syllabus 2.1.5 nói shift left là test sớm hơn nhưng không có nghĩa bỏ bê việc test ở giai đoạn sau.
-- a) sai: test sớm giảm defect lọt xuống sau nhưng không bảo đảm hết defect (nguyên tắc 1); system testing vẫn có objective riêng.
-- c) sai: CI/CD là một cách làm shift left, không cho phép bỏ system testing.
-- d) sai: shift left gồm cả dynamic testing sớm, vd viết test trước code, non-functional test từ component level.
-
-**Câu 6: d**
-
-- Vì sao đúng: acceptance criteria là test basis; syllabus 2.1.6 nêu lợi ích "test basis tốt hơn" khi thiếu sót về phạm vi và chất lượng của requirement được xử lý nhờ retro.
-- a) sai: testware tốt hơn là khi cùng review test process, testware; tình huống cải thiện tài liệu đầu vào của test chứ không phải testware.
-- b) sai: retro không nhằm đánh giá cá nhân; syllabus không nêu lợi ích này.
-- c) sai: sắp ưu tiên backlog không có trong danh sách lợi ích của retro, đó là việc của buổi lập kế hoạch.
-- Thêm từ syllabus 2.1.6: kết quả retro được ghi lại, thường vào test completion report, và cải tiến đề xuất phải được theo dõi thực hiện.
-
-**Câu 7: c**
-
-- Vì sao đúng (syllabus 2.2.1): test 1 kiểm một component riêng lẻ, do developer làm, có stub thay phần còn lại → component testing; test 2 do chính người dùng dự định (intended users) làm, nhằm validation và chứng minh sẵn sàng triển khai → acceptance testing.
-- a) sai: test 1 không kiểm interface giữa các component; test 2 không phải system testing vì mục tiêu là validation do người dùng dự định làm, không phải kiểm hành vi của cả hệ thống theo đặc tả.
-- b) sai: test 2 không kiểm interface với hệ thống hay dịch vụ bên ngoài.
-- d) sai: test 1 chạy một module với stub, không kiểm tương tác giữa các component.
-- Thuộc tính phân biệt test level theo 2.2.1: test object, test objective, test basis, defect và failure, approach và trách nhiệm.
-
-**Câu 8: b**
-
-- Vì sao đúng: syllabus 2.2.2 nói white-box testing dựa trên cấu trúc bên trong, gồm cả code, kiến trúc, work flow và data flow, với mục tiêu phủ cấu trúc tới mức chấp nhận được.
-- a) sai: black-box dựa trên đặc tả, không dựa cấu trúc.
-- c) sai: tình huống không đo đặc tính "tốt đến đâu".
-- d) sai: system integration testing là test level, không phải test type; data flow ở đây là giữa các module bên trong hệ thống.
-
-**Câu 9: a**
-
-- Vì sao đúng: syllabus 2.2.3 nói regression testing không chỉ giới hạn ở test object mà có thể liên quan tới môi trường, và nên làm impact analysis trước để biết phạm vi regression.
-- b) sai: confirmation testing xác nhận defect đã sửa; không có defect nào được sửa ở đây.
-- c) sai: thay đổi môi trường có thể gây hậu quả xấu dù code không đổi.
-- d) sai: maintenance testing áp dụng cho hệ thống đang vận hành (2.3); hệ thống này còn đang phát triển.
-
-**Câu 10: a, d**
-
-- Vì sao đúng: syllabus 2.3 nói phạm vi maintenance testing thường phụ thuộc mức risk của thay đổi, kích thước hệ thống hiện có và kích thước thay đổi.
-- b) sai: số tester của bản phát hành đầu không có trong danh sách.
-- c) sai: SDLC dùng khi phát triển ban đầu không phải yếu tố quyết định phạm vi maintenance testing theo 2.3.
-- e) sai: tuổi của tool không có trong danh sách.
 
 </details>
 

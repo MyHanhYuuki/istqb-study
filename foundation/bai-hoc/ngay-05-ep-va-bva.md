@@ -2,8 +2,11 @@
 
 Giáo án buổi 5: phân biệt ba nhóm kỹ thuật test, rồi luyện tay hai kỹ thuật black-box ra đề nhiều nhất là equivalence partitioning và boundary value analysis.
 
-- **Learning objective**: FL-4.1.1 (K2), FL-4.2.1 (K3), FL-4.2.2 (K3)
-- **Thời lượng**: ≈ 120 phút
+- **Chứng chỉ**: CTFL v4.0.1
+- **Chương**: 4
+- **LO**: FL-4.1.1 (K2), FL-4.2.1 (K3), FL-4.2.2 (K3)
+- **Loại**: lý thuyết
+- **Thời gian**: ≈ 120 phút
 - **Số câu trong đề liên quan**: 3 / 40 (1 K2 + 2 K3); ở cả 4 đề mẫu A–D là câu 19, 20, 21
 - **Chuẩn bị**: [lý thuyết chương 4](../ly-thuyet/ch04-phan-tich-va-thiet-ke-test.md), [công thức EP](../on-tap-nhanh/cong-thuc.md#1-equivalence-partitioning-ep), [công thức BVA](../on-tap-nhanh/cong-thuc.md#2-boundary-value-analysis-bva), giấy nháp để vẽ trục số
 
@@ -151,7 +154,8 @@ Theo syllabus CTFL v4.0.1 mục 4.2.1, hai tiêu chí trả lời hai câu hỏi
 - Đề nói "each partition from each set", "each value of each parameter at least once" → **Each Choice**.
 - Đề nói "combinations of partitions" → không phải Each Choice.
 - **Bẫy:** đề mẫu A câu 20 có ràng buộc "tầng trệt mới có vườn"; số test tối thiểu lớn hơn số partition của tập lớn nhất nhưng nhỏ hơn số mọi tổ hợp.
-- **Bẫy (kinh nghiệm):** khi có ràng buộc, xếp trước giá trị chỉ đi được với một giá trị của tham số kia, rồi mới ghép các giá trị còn lại.
+
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** Bẫy: khi có ràng buộc, xếp trước giá trị chỉ đi được với một giá trị của tham số kia, rồi mới ghép các giá trị còn lại.
 
 Nguồn: Syllabus CTFL v4.0.1, mục 4.2.1; đề mẫu A câu 20.
 
@@ -273,7 +277,8 @@ Bước 7, thêm invalid partition để Each Choice phủ cả 8 partition (5 t
 - TC5: Thường, 0 phút → P1, báo "Thời gian không hợp lệ".
 - TC6: Thường, 1500 phút → P5, báo "Tối đa 24 giờ".
 - TC1–TC6: 8 / 8 = **100 %**; nếu chỉ có TC1–TC4: 6 / 8 = **75 %**.
-- Mỗi test chỉ chứa một giá trị invalid, để lỗi đầu tiên không che lỗi thứ hai (kinh nghiệm, không phải đáp án thi).
+
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** Mỗi test chỉ chứa một giá trị invalid, để lỗi đầu tiên không che lỗi thứ hai.
 
 ### Bài 2: BVA 2-value và 3-value (FL-4.2.2)
 
@@ -331,113 +336,301 @@ Bước 6, minh họa vì sao 3-value chặt hơn: dev cài nhầm điều kiệ
 
 Làm trong 15 phút, không xem lời giải. Tỉ lệ: 2 câu K2 (FL-4.1.1), 8 câu K3 (FL-4.2.1, FL-4.2.2), giống trọng tâm câu 19–21 của đề thật.
 
-**Câu 1**
+**Câu 1** · K2 · FL-4.1.1
 
-A tester is designing tests for an electricity billing component. Which of the following is an example of applying a white-box test technique?
+A tester is designing tests for an electricity billing component. Which of the following is an example of applying a white-box test technique?<br>
+*Một tester đang thiết kế test cho một component tính tiền điện. Điều nào sau đây là ví dụ về việc áp dụng một kỹ thuật test white-box?*
 
-a) Selecting one monthly consumption value from each price band described in the tariff specification
+a) Selecting one monthly consumption value from each price band described in the tariff specification<br>
+*Chọn một giá trị tiêu thụ hằng tháng từ mỗi bậc giá được mô tả trong đặc tả biểu giá*
 
-b) Testing consumption values on and next to each price band limit stated in the specification
+b) Testing consumption values on and next to each price band limit stated in the specification<br>
+*Test các giá trị tiêu thụ nằm đúng và sát mỗi giới hạn bậc giá ghi trong đặc tả*
 
-c) Designing tests so that every decision outcome in the code that calculates the bill is exercised at least once
+c) Designing tests so that every decision outcome in the code that calculates the bill is exercised at least once<br>
+*Thiết kế test sao cho mọi kết quả quyết định trong đoạn code tính hóa đơn đều được thực thi ít nhất một lần*
 
-d) Trying consumption values that caused billing failures in a similar product of another energy company
+d) Trying consumption values that caused billing failures in a similar product of another energy company<br>
+*Thử các giá trị tiêu thụ đã gây failure tính tiền trong một sản phẩm tương tự của một công ty năng lượng khác*
 
-Select ONE option.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Câu 2**
+<details><summary>Đáp án / Answer</summary>
 
-Which of the following is the BEST reason for using experience-based test techniques in addition to black-box and white-box test techniques?
+**Đáp án: c** · K2 · FL-4.1.1
 
-a) They can detect defects that may be missed by black-box and white-box test techniques
+c) is correct: tests designed from the internal structure (the decision outcomes in the code) are white-box, specifically branch testing.<br>
+*c) đúng: test được thiết kế từ cấu trúc bên trong (các kết quả quyết định trong code) là white-box, cụ thể là branch testing.*
 
-b) They provide an objective measurement of the code coverage achieved by the tests
+a) is wrong: choosing one value for each price band in the specification is equivalence partitioning, a black-box technique.<br>
+*a) sai: chọn một giá trị cho mỗi bậc giá trong đặc tả là equivalence partitioning, thuộc black-box.*
 
-c) Their effectiveness is independent of the skills of the individual tester
+b) is wrong: values on and next to the price band limits in the specification are boundary value analysis, a black-box technique.<br>
+*b) sai: giá trị trên và sát giới hạn bậc giá trong đặc tả là boundary value analysis, thuộc black-box.*
 
-d) They are the only test techniques that can be applied before the code is available
+d) is wrong: basing tests on failures seen in a similar product is error guessing, an experience-based technique.<br>
+*d) sai: dựa trên failure đã gặp ở sản phẩm tương tự là error guessing, thuộc experience-based.*
 
-Select ONE option.
+Nguồn: CTFL v4.0.1, mục 4.1
+</details>
 
-**Câu 3**
+**Câu 2** · K2 · FL-4.1.1
 
-A fitness club app calculates the monthly fee from the member's age, entered as a whole number of years:
+Which of the following is the BEST reason for using experience-based test techniques in addition to black-box and white-box test techniques?<br>
+*Điều nào sau đây là lý do TỐT NHẤT để dùng kỹ thuật test dựa trên kinh nghiệm bên cạnh kỹ thuật test black-box và white-box?*
 
-- Under 16: the registration is rejected
-- 16 to 25: youth fee
-- 26 to 59: standard fee
-- 60 to 120: senior fee
-- Above 120: rejected as invalid input
+a) They can detect defects that may be missed by black-box and white-box test techniques<br>
+*Chúng có thể phát hiện defect mà kỹ thuật black-box và white-box có thể bỏ sót*
 
-Tests with the ages 16, 25, 40, 59 and 130 have been executed.
+b) They provide an objective measurement of the code coverage achieved by the tests<br>
+*Chúng cho một số đo khách quan về code coverage mà các test đạt được*
 
-What equivalence partition coverage do these tests achieve, considering all valid and invalid partitions?
+c) Their effectiveness is independent of the skills of the individual tester<br>
+*Hiệu quả của chúng không phụ thuộc vào kỹ năng của từng tester*
 
-a) 40%
+d) They are the only test techniques that can be applied before the code is available<br>
+*Chúng là kỹ thuật test duy nhất áp dụng được trước khi có code*
 
-b) 50%
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-c) 60%
+<details><summary>Đáp án / Answer</summary>
 
-d) 67%
+**Đáp án: a** · K2 · FL-4.1.1
 
-Select ONE option.
+a) is correct: experience-based techniques can find defects that black-box and white-box techniques may miss, which is why the syllabus calls them complementary.<br>
+*a) đúng: experience-based tìm được defect mà black-box và white-box có thể bỏ sót, vì vậy syllabus gọi nhóm này là bổ sung (complementary).*
 
-**Câu 4**
+b) is wrong: an objective measurement of code coverage is the value of white-box testing (4.3.3).<br>
+*b) sai: đo coverage khách quan của code là giá trị của white-box (4.3.3).*
 
-A coffee kiosk lets customers order a drink using three inputs:
+c) is wrong: on the contrary, the effectiveness of experience-based techniques depends heavily on the tester's skills.<br>
+*c) sai: ngược lại, hiệu quả của experience-based phụ thuộc nhiều vào kỹ năng tester.*
 
-- Size: Small, Medium, Large
-- Milk: None, Dairy, Oat, Soy
-- Temperature: Hot, Iced
+d) is wrong: black-box techniques can also be applied before the code exists, as soon as there is a specification.<br>
+*d) sai: black-box cũng áp dụng được trước khi có code, ngay khi có đặc tả.*
 
-All these values are valid. However, plant-based milk (Oat, Soy) is offered only for Small drinks, and Iced drinks are offered only in Medium and Large sizes.
+Nguồn: CTFL v4.0.1, mục 4.1
+</details>
 
-What is the MINIMUM number of test cases needed to achieve 100% Each Choice coverage?
+**Câu 3** · K3 · FL-4.2.1
 
-a) 3
+A fitness club app calculates the monthly fee from the member's age, entered as a whole number of years:<br>
+*Một app câu lạc bộ thể hình tính phí hằng tháng theo tuổi của hội viên, nhập dưới dạng số năm nguyên:*
 
-b) 4
+- Under 16: the registration is rejected<br>
+  *Dưới 16: đăng ký bị từ chối*
 
-c) 5
+- 16 to 25: youth fee<br>
+  *16 đến 25: phí thanh niên*
 
-d) 24
+- 26 to 59: standard fee<br>
+  *26 đến 59: phí tiêu chuẩn*
 
-Select ONE option.
+- 60 to 120: senior fee<br>
+  *60 đến 120: phí cao tuổi*
 
-**Câu 5**
+- Above 120: rejected as invalid input<br>
+  *Trên 120: bị từ chối vì input không hợp lệ*
 
-A water utility app classifies the monthly water consumption, entered as a whole number of cubic metres:
+Tests with the ages 16, 25, 40, 59 and 130 have been executed.<br>
+*Các test với tuổi 16, 25, 40, 59 và 130 đã được thực thi.*
 
-- Negative values: rejected
-- 0 to 10: tier 1
-- 11 to 30: tier 2
-- 31 or more: tier 3
+What equivalence partition coverage do these tests achieve, considering all valid and invalid partitions?<br>
+*Các test này đạt equivalence partition coverage bao nhiêu, xét mọi partition hợp lệ và không hợp lệ?*
 
-Tests with the values 5, 12 and 29 have been executed.
+a) 40%<br>
+*40%*
 
-Which TWO additional values would EACH increase the equivalence partition coverage?
+b) 50%<br>
+*50%*
 
-a) 0
+c) 60%<br>
+*60%*
 
-b) 10
+d) 67%<br>
+*67%*
 
-c) 30
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-d) -1
+<details><summary>Đáp án / Answer</summary>
 
-e) 45
+**Đáp án: c** · K3 · FL-4.2.1
 
-Select TWO options.
+Partitions: P1 < 16 (invalid) · P2 16–25 · P3 26–59 · P4 60–120 · P5 > 120 (invalid) → 5 coverage items.<br>
+*Partition: P1 < 16 (invalid) · P2 16–25 · P3 26–59 · P4 60–120 · P5 > 120 (invalid) → 5 coverage item.*
 
-**Câu 6**
+Placing the tests: 16, 25 → P2; 40, 59 → P3; 130 → P5.<br>
+*Xếp test: 16, 25 → P2; 40, 59 → P3; 130 → P5.*
 
-The online booking form of a pet clinic has two inputs:
+Coverage = 3 / 5 = **60 %**; P1 and P4 are missing.<br>
+*Coverage = 3 / 5 = **60 %**; thiếu P1 và P4.*
 
-- Pet weight, in whole kilograms: 0 or less is rejected; 1 to 10 is small; 11 to 40 is medium; 41 or more is large
-- Visit type: Check-up, Vaccination, Surgery
+a) is wrong: 2 / 5 = 40 % counts only valid partitions in the numerator (P2, P3) and forgets that the invalid partition P5 was covered.<br>
+*a) sai: 2 / 5 = 40 % là chỉ đếm valid partition ở tử số (P2, P3) mà quên P5 là invalid partition đã được chạm.*
 
-The following test cases have been executed:
+b) is wrong: 2 / 4 = 50 % drops the partition > 120 from the problem; it is in the specification, so it is a coverage item.<br>
+*b) sai: 2 / 4 = 50 % là bỏ partition > 120 ra khỏi bài; partition này có trong đặc tả nên là coverage item.*
+
+d) is wrong: 2 / 3 = 67 % counts only valid partitions, while the question asks for both valid and invalid.<br>
+*d) sai: 2 / 3 = 67 % là chỉ tính valid partition, trong khi đề hỏi cả valid và invalid.*
+
+Nguồn: CTFL v4.0.1, mục 4.2.1
+</details>
+
+**Câu 4** · K3 · FL-4.2.1
+
+A coffee kiosk lets customers order a drink using three inputs:<br>
+*Một ki-ốt cà phê cho khách đặt đồ uống bằng ba input:*
+
+- Size: Small, Medium, Large<br>
+  *Cỡ: Small, Medium, Large*
+
+- Milk: None, Dairy, Oat, Soy<br>
+  *Sữa: None, Dairy, Oat, Soy*
+
+- Temperature: Hot, Iced<br>
+  *Nhiệt độ: Hot, Iced*
+
+All these values are valid. However, plant-based milk (Oat, Soy) is offered only for Small drinks, and Iced drinks are offered only in Medium and Large sizes.<br>
+*Mọi giá trị này đều hợp lệ. Tuy nhiên, sữa thực vật (Oat, Soy) chỉ có cho đồ uống cỡ Small, và đồ uống Iced chỉ có ở cỡ Medium và Large.*
+
+What is the MINIMUM number of test cases needed to achieve 100% Each Choice coverage?<br>
+*Số test case TỐI THIỂU cần để đạt 100% Each Choice coverage là bao nhiêu?*
+
+a) 3<br>
+*3*
+
+b) 4<br>
+*4*
+
+c) 5<br>
+*5*
+
+d) 24<br>
+*24*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: b** · K3 · FL-4.2.1
+
+Lower bound: the "Milk" set has 4 partitions, and each test has only one kind of milk → at least 4 tests are needed.<br>
+*Cận dưới: tập "Milk" có 4 partition, mỗi test chỉ có một loại sữa → cần ít nhất 4 test.*
+
+Place the "picky" values first:<br>
+*Xếp giá trị "kén" trước:*
+
+Oat and Soy go only with Small, and Small has no Iced → (Small, Oat, Hot), (Small, Soy, Hot).<br>
+*Oat và Soy chỉ đi với Small, mà Small không có Iced → (Small, Oat, Hot), (Small, Soy, Hot).*
+
+Iced goes only with Medium or Large → (Medium, None, Iced).<br>
+*Iced chỉ đi với Medium hoặc Large → (Medium, None, Iced).*
+
+Large is still missing → (Large, Dairy, Hot).<br>
+*Large chưa có → (Large, Dairy, Hot).*
+
+4 tests cover all 3 + 4 + 2 = 9 partitions → **4**.<br>
+*4 test phủ đủ 3 + 4 + 2 = 9 partition → **4**.*
+
+a) is wrong: 3 is the number of partitions of the "Size" set, not of the largest set.<br>
+*a) sai: 3 là số partition của tập "Size", không phải tập lớn nhất.*
+
+c) is wrong: 5 adds a separate test for Iced; Iced can be combined into the Medium test.<br>
+*c) sai: 5 là cộng thêm một test riêng cho Iced; Iced ghép được vào test của Medium.*
+
+d) is wrong: 24 = 3 × 4 × 2 is all combinations; Each Choice does not consider combinations.<br>
+*d) sai: 24 = 3 × 4 × 2 là mọi tổ hợp; Each Choice không xét tổ hợp.*
+
+Nguồn: CTFL v4.0.1, mục 4.2.1
+</details>
+
+**Câu 5** · K3 · FL-4.2.1
+
+A water utility app classifies the monthly water consumption, entered as a whole number of cubic metres:<br>
+*Một app công ty cấp nước phân loại lượng nước tiêu thụ hằng tháng, nhập dưới dạng số mét khối nguyên:*
+
+- Negative values: rejected<br>
+  *Giá trị âm: bị từ chối*
+
+- 0 to 10: tier 1<br>
+  *0 đến 10: bậc 1*
+
+- 11 to 30: tier 2<br>
+  *11 đến 30: bậc 2*
+
+- 31 or more: tier 3<br>
+  *31 trở lên: bậc 3*
+
+Tests with the values 5, 12 and 29 have been executed.<br>
+*Các test với giá trị 5, 12 và 29 đã được thực thi.*
+
+Which TWO additional values would EACH increase the equivalence partition coverage?<br>
+*HAI giá trị bổ sung nào mà MỖI giá trị đều làm tăng equivalence partition coverage?*
+
+a) 0<br>
+*0*
+
+b) 10<br>
+*10*
+
+c) 30<br>
+*30*
+
+d) -1<br>
+*-1*
+
+e) 45<br>
+*45*
+
+Select TWO options.<br>
+*Chọn HAI đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: d, e** · K3 · FL-4.2.1
+
+Partitions: < 0 (invalid) · 0–10 · 11–30 · ≥ 31 → 4 coverage items.<br>
+*Partition: < 0 (invalid) · 0–10 · 11–30 · ≥ 31 → 4 coverage item.*
+
+Covered: 5 → 0–10; 12, 29 → 11–30 → 2 / 4 = 50 %.<br>
+*Đã chạm: 5 → 0–10; 12, 29 → 11–30 → 2 / 4 = 50 %.*
+
+d) -1 covers the invalid partition < 0 → coverage increases.<br>
+*d) -1 chạm invalid partition < 0 → tăng coverage.*
+
+e) 45 covers the partition ≥ 31 → coverage increases.<br>
+*e) 45 chạm partition ≥ 31 → tăng coverage.*
+
+a) and b) are wrong: 0 and 10 are in the same partition 0–10 as 5, even though they are boundary values.<br>
+*a) và b) sai: 0 và 10 cùng partition 0–10 với 5, dù là giá trị biên.*
+
+c) is wrong: 30 is in the same partition 11–30 as 12 and 29.<br>
+*c) sai: 30 cùng partition 11–30 với 12 và 29.*
+
+Trap: boundary values are tempting, but EP only cares about **new** partitions.<br>
+*Bẫy: giá trị biên hấp dẫn nhưng EP chỉ quan tâm partition **mới**.*
+
+Nguồn: CTFL v4.0.1, mục 4.2.1
+</details>
+
+**Câu 6** · K3 · FL-4.2.1
+
+The online booking form of a pet clinic has two inputs:<br>
+*Form đặt lịch trực tuyến của một phòng khám thú cưng có hai input:*
+
+- Pet weight, in whole kilograms: 0 or less is rejected; 1 to 10 is small; 11 to 40 is medium; 41 or more is large<br>
+  *Cân nặng thú cưng, tính bằng kilogam nguyên: từ 0 trở xuống bị từ chối; 1 đến 10 là nhỏ; 11 đến 40 là trung bình; 41 trở lên là lớn*
+
+- Visit type: Check-up, Vaccination, Surgery<br>
+  *Loại khám: Check-up, Vaccination, Surgery*
+
+The following test cases have been executed:<br>
+*Các test case sau đã được thực thi:*
 
 | Test case | Pet weight | Visit type |
 |---|---|---|
@@ -446,102 +639,278 @@ The following test cases have been executed:
 | TC3 | 40 | Vaccination |
 | TC4 | 8 | Vaccination |
 
-What Each Choice coverage do these test cases achieve, considering all identified partitions (valid and invalid)?
+What Each Choice coverage do these test cases achieve, considering all identified partitions (valid and invalid)?<br>
+*Các test case này đạt Each Choice coverage bao nhiêu, xét mọi partition đã xác định (hợp lệ và không hợp lệ)?*
 
-a) 44%
+a) 44%<br>
+*44%*
 
-b) 50%
+b) 50%<br>
+*50%*
 
-c) 57%
+c) 57%<br>
+*57%*
 
-d) 67%
+d) 67%<br>
+*67%*
 
-Select ONE option.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Câu 7**
+<details><summary>Đáp án / Answer</summary>
 
-A smart irrigation controller reads the soil moisture as a whole percentage from 0 to 100; no other values can occur:
+**Đáp án: c** · K3 · FL-4.2.1
 
-- 0 to 24: "Dry", watering starts
-- 25 to 60: "OK"
-- 61 to 100: "Wet", watering is skipped
+Partitions: Weight {≤ 0 invalid, 1–10, 11–40, ≥ 41} and Visit type {Check-up, Vaccination, Surgery} → 7 coverage items.<br>
+*Partition: Weight {≤ 0 invalid, 1–10, 11–40, ≥ 41} và Visit type {Check-up, Vaccination, Surgery} → 7 coverage item.*
 
-Tests with the moisture values 1, 24, 25, 59, 60 and 100 have been executed.
+Covered: 1–10 (5, 8), 11–40 (12, 40), Check-up, Vaccination → 4 / 7 = **57 %**.<br>
+*Đã chạm: 1–10 (5, 8), 11–40 (12, 40), Check-up, Vaccination → 4 / 7 = **57 %**.*
 
-What 2-value boundary value coverage do these tests achieve?
+Missing: weight ≤ 0, weight ≥ 41, Surgery.<br>
+*Còn thiếu: weight ≤ 0, weight ≥ 41, Surgery.*
 
-a) 50%
+a) is wrong: 4 / 9 = 44 % counts combinations (3 × 3 valid combinations); Each Choice does not consider combinations.<br>
+*a) sai: 4 / 9 = 44 % là tính theo tổ hợp (3 × 3 tổ hợp valid); Each Choice không xét tổ hợp.*
 
-b) 67%
+b) is wrong: 2 / 4 = 50 % counts only the Weight parameter and forgets the partition set of Visit type.<br>
+*b) sai: 2 / 4 = 50 % là chỉ tính tham số Weight, quên tập partition của Visit type.*
 
-c) 75%
+d) is wrong: 4 / 6 = 67 % drops the invalid partition from the denominator.<br>
+*d) sai: 4 / 6 = 67 % là bỏ invalid partition khỏi mẫu số.*
 
-d) 83%
+Nguồn: CTFL v4.0.1, mục 4.2.1
+</details>
 
-Select ONE option.
+**Câu 7** · K3 · FL-4.2.2
 
-**Câu 8**
+A smart irrigation controller reads the soil moisture as a whole percentage from 0 to 100; no other values can occur:<br>
+*Một bộ điều khiển tưới thông minh đọc độ ẩm đất dạng phần trăm nguyên từ 0 tới 100; không thể có giá trị khác:*
 
-An online box office sells tickets for groups. The group size is entered as a whole number, and any integer can be entered:
+- 0 to 24: "Dry", watering starts<br>
+  *0 đến 24: "Dry", bắt đầu tưới*
 
-- 0 or less: rejected
-- 1 to 9: regular price
-- 10 to 25: group discount
-- 26 or more: rejected online; the customer must contact the sales office
+- 25 to 60: "OK"<br>
+  *25 đến 60: "OK"*
 
-Tests with the group sizes 1, 9, 10 and 25 have been executed.
+- 61 to 100: "Wet", watering is skipped<br>
+  *61 đến 100: "Wet", bỏ qua lần tưới*
 
-How many ADDITIONAL test values are needed to achieve 100% 3-value boundary value coverage?
+Tests with the moisture values 1, 24, 25, 59, 60 and 100 have been executed.<br>
+*Các test với độ ẩm 1, 24, 25, 59, 60 và 100 đã được thực thi.*
 
-a) 2
+What 2-value boundary value coverage do these tests achieve?<br>
+*Các test này đạt 2-value boundary value coverage bao nhiêu?*
 
-b) 8
+a) 50%<br>
+*50%*
 
-c) 12
+b) 67%<br>
+*67%*
 
-d) 14
+c) 75%<br>
+*75%*
 
-Select ONE option.
+d) 83%<br>
+*83%*
 
-**Câu 9**
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-A fuel pump accepts the requested amount of fuel in litres with one decimal place (the smallest step is 0.1). The amount cannot be negative:
+<details><summary>Đáp án / Answer</summary>
 
-- 0.0: the transaction is cancelled
-- 0.1 to 5.0: a small-amount fee is charged
-- 5.1 to 80.0: normal price
-- Above 80.0: rejected
+**Đáp án: b** · K3 · FL-4.2.2
 
-Which of the following is the MINIMAL set of amounts that achieves 100% 2-value boundary value coverage?
+Partitions: {0..24} · {25..60} · {61..100}; the domain is only 0 to 100.<br>
+*Partition: {0..24} · {25..60} · {61..100}; miền giá trị chỉ từ 0 tới 100.*
 
-a) 0.0, 0.1, 5.0, 5.1, 80.0, 80.1
+Boundary values: 0, 24, 25, 60, 61, 100 → 6 coverage items.<br>
+*Boundary value: 0, 24, 25, 60, 61, 100 → 6 coverage item.*
 
-b) 0.1, 5.0, 5.1, 80.0
+Covered: 24, 25, 60, 100 → 4 / 6 = **67 %**; 1 and 59 are not boundaries.<br>
+*Đã chạm: 24, 25, 60, 100 → 4 / 6 = **67 %**; 1 và 59 không phải biên.*
 
-c) 0, 1, 5, 6, 80, 81
+a) is wrong: 4 / 8 = 50 % adds -1 and 101 to the denominator, although these two values cannot occur.<br>
+*a) sai: 4 / 8 = 50 % là thêm -1 và 101 vào mẫu số, trong khi hai giá trị này không thể xảy ra.*
 
-d) 0.0, 0.1, 0.2, 4.9, 5.0, 5.1, 5.2, 79.9, 80.0, 80.1, 80.2
+c) is wrong: 3 / 4 = 75 % drops the boundaries 0 and 100 at the edges of the domain; they are the min of the first partition and the max of the last one, so they are still boundary values.<br>
+*c) sai: 3 / 4 = 75 % là bỏ biên 0 và 100 ở mép miền giá trị; đây là min của partition đầu và max của partition cuối, vẫn là boundary value.*
 
-Select ONE option.
+d) is wrong: 5 / 6 = 83 % misreads the "OK" partition as 25–59 and treats 59 as a boundary.<br>
+*d) sai: 5 / 6 = 83 % là đọc nhầm partition "OK" thành 25–59, coi 59 là biên.*
 
-**Câu 10**
+Nguồn: CTFL v4.0.1, mục 4.2.2
+</details>
 
-The cooling fan of a server must switch on when the CPU temperature, measured in whole °C, is 85 or higher; below 85 the fan stays off. The developer implemented the condition as "temperature = 85" instead of "temperature ≥ 85".
+**Câu 8** · K3 · FL-4.2.2
 
-Which test value, derived from 3-value boundary value analysis but NOT from 2-value boundary value analysis, will detect this defect?
+An online box office sells tickets for groups. The group size is entered as a whole number, and any integer can be entered:<br>
+*Một phòng vé trực tuyến bán vé theo nhóm. Số người trong nhóm được nhập dưới dạng số nguyên, và nhập được mọi số nguyên:*
 
-a) 83
+- 0 or less: rejected<br>
+  *Từ 0 trở xuống: bị từ chối*
 
-b) 84
+- 1 to 9: regular price<br>
+  *1 đến 9: giá thường*
 
-c) 85
+- 10 to 25: group discount<br>
+  *10 đến 25: giảm giá theo nhóm*
 
-d) 86
+- 26 or more: rejected online; the customer must contact the sales office<br>
+  *26 trở lên: bị từ chối khi đặt trực tuyến; khách phải liên hệ phòng bán vé*
 
-Select ONE option.
+Tests with the group sizes 1, 9, 10 and 25 have been executed.<br>
+*Các test với số người 1, 9, 10 và 25 đã được thực thi.*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+How many ADDITIONAL test values are needed to achieve 100% 3-value boundary value coverage?<br>
+*Cần THÊM bao nhiêu giá trị test để đạt 100% 3-value boundary value coverage?*
+
+a) 2<br>
+*2*
+
+b) 8<br>
+*8*
+
+c) 12<br>
+*12*
+
+d) 14<br>
+*14*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: b** · K3 · FL-4.2.2
+
+Partitions: ≤ 0 · 1–9 · 10–25 · ≥ 26; boundary values: 0, 1, 9, 10, 25, 26.<br>
+*Partition: ≤ 0 · 1–9 · 10–25 · ≥ 26; boundary value: 0, 1, 9, 10, 25, 26.*
+
+3-value for each boundary: 0 {-1, 0, 1} · 1 {0, 1, 2} · 9 {8, 9, 10} · 10 {9, 10, 11} · 25 {24, 25, 26} · 26 {25, 26, 27}.<br>
+*3-value theo từng biên: 0 {-1, 0, 1} · 1 {0, 1, 2} · 9 {8, 9, 10} · 10 {9, 10, 11} · 25 {24, 25, 26} · 26 {25, 26, 27}.*
+
+Without duplicates: {-1, 0, 1, 2, 8, 9, 10, 11, 24, 25, 26, 27} → 12 coverage items.<br>
+*Bỏ trùng: {-1, 0, 1, 2, 8, 9, 10, 11, 24, 25, 26, 27} → 12 coverage item.*
+
+1, 9, 10, 25 are already tested → -1, 0, 2, 8, 11, 24, 26, 27 are needed → **8** values.<br>
+*Đã có 1, 9, 10, 25 → cần thêm -1, 0, 2, 8, 11, 24, 26, 27 → **8** giá trị.*
+
+a) is wrong: 2 (adding 0 and 26) is only enough for 2-value BVA.<br>
+*a) sai: 2 (thêm 0 và 26) chỉ đủ cho 2-value.*
+
+c) is wrong: 12 is the total number of coverage items; it forgets to subtract the 4 values already tested.<br>
+*c) sai: 12 là tổng coverage item, quên trừ 4 giá trị đã test.*
+
+d) is wrong: 14 = 6 × 3 − 4 forgets to remove duplicates between adjacent boundaries.<br>
+*d) sai: 14 = 6 × 3 − 4 là quên bỏ trùng giữa các biên kề nhau.*
+
+Nguồn: CTFL v4.0.1, mục 4.2.2
+</details>
+
+**Câu 9** · K3 · FL-4.2.2
+
+A fuel pump accepts the requested amount of fuel in litres with one decimal place (the smallest step is 0.1). The amount cannot be negative:<br>
+*Một trụ bơm nhiên liệu nhận lượng nhiên liệu yêu cầu tính bằng lít với một chữ số thập phân (bước nhỏ nhất là 0.1). Lượng nhiên liệu không thể âm:*
+
+- 0.0: the transaction is cancelled<br>
+  *0.0: giao dịch bị hủy*
+
+- 0.1 to 5.0: a small-amount fee is charged<br>
+  *0.1 đến 5.0: tính phí lượng nhỏ*
+
+- 5.1 to 80.0: normal price<br>
+  *5.1 đến 80.0: giá thường*
+
+- Above 80.0: rejected<br>
+  *Trên 80.0: bị từ chối*
+
+Which of the following is the MINIMAL set of amounts that achieves 100% 2-value boundary value coverage?<br>
+*Bộ giá trị TỐI THIỂU nào sau đây đạt 100% 2-value boundary value coverage?*
+
+a) 0.0, 0.1, 5.0, 5.1, 80.0, 80.1<br>
+*0.0, 0.1, 5.0, 5.1, 80.0, 80.1*
+
+b) 0.1, 5.0, 5.1, 80.0<br>
+*0.1, 5.0, 5.1, 80.0*
+
+c) 0, 1, 5, 6, 80, 81<br>
+*0, 1, 5, 6, 80, 81*
+
+d) 0.0, 0.1, 0.2, 4.9, 5.0, 5.1, 5.2, 79.9, 80.0, 80.1, 80.2<br>
+*0.0, 0.1, 0.2, 4.9, 5.0, 5.1, 5.2, 79.9, 80.0, 80.1, 80.2*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: a** · K3 · FL-4.2.2
+
+Partitions: {0.0} · {0.1..5.0} · {5.1..80.0} · {80.1, ...}; the step is 0.1, and there are no negative values.<br>
+*Partition: {0.0} · {0.1..5.0} · {5.1..80.0} · {80.1, ...}; bước nhảy 0.1, không có giá trị âm.*
+
+Boundary values: 0.0 (a one-element partition, min = max), 0.1, 5.0, 5.1, 80.0, 80.1 → 6 values, exactly the minimal set for 2-value BVA.<br>
+*Boundary value: 0.0 (partition một phần tử, min = max), 0.1, 5.0, 5.1, 80.0, 80.1 → 6 giá trị, chính là tập tối thiểu cho 2-value.*
+
+b) is wrong: it misses the boundary 0.0 of the "cancel transaction" partition and the boundary 80.1 of the invalid partition.<br>
+*b) sai: thiếu biên 0.0 của partition "hủy giao dịch" và biên 80.1 của invalid partition.*
+
+c) is wrong: it uses a step of 1 instead of 0.1; 1, 6, 81 are not boundaries, and 0.1, 5.1, 80.1 are missing.<br>
+*c) sai: dùng bước nhảy 1 thay cho 0.1; 1, 6, 81 không phải biên, còn thiếu 0.1, 5.1, 80.1.*
+
+d) is wrong: it reaches 100 % 2-value coverage but has extra neighbours in the same partitions (0.2, 4.9, 5.2, 79.9, 80.2), so it is not minimal.<br>
+*d) sai: đạt 100 % 2-value nhưng thừa các hàng xóm cùng partition (0.2, 4.9, 5.2, 79.9, 80.2), nên không tối thiểu.*
+
+Nguồn: CTFL v4.0.1, mục 4.2.2
+</details>
+
+**Câu 10** · K3 · FL-4.2.2
+
+The cooling fan of a server must switch on when the CPU temperature, measured in whole °C, is 85 or higher; below 85 the fan stays off. The developer implemented the condition as "temperature = 85" instead of "temperature ≥ 85".<br>
+*Quạt làm mát của một server phải bật khi nhiệt độ CPU, đo bằng °C nguyên, từ 85 trở lên; dưới 85 thì quạt tắt. Developer đã cài điều kiện là "temperature = 85" thay vì "temperature ≥ 85".*
+
+Which test value, derived from 3-value boundary value analysis but NOT from 2-value boundary value analysis, will detect this defect?<br>
+*Giá trị test nào, lấy từ 3-value boundary value analysis nhưng KHÔNG có trong 2-value boundary value analysis, sẽ phát hiện defect này?*
+
+a) 83<br>
+*83*
+
+b) 84<br>
+*84*
+
+c) 85<br>
+*85*
+
+d) 86<br>
+*86*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: d** · K3 · FL-4.2.2
+
+Partitions: {..., 84} fan off · {85, ...} fan on; 2-value: 84, 85; 3-value: 83, 84, 85, 86.<br>
+*Partition: {..., 84} quạt tắt · {85, ...} quạt bật; 2-value: 84, 85; 3-value: 83, 84, 85, 86.*
+
+d) 86: the fan is expected to be on; the code "temperature = 85" evaluates to false (not equal to 85), so the fan stays off → the defect is revealed; 86 is only in 3-value BVA.<br>
+*d) 86: mong đợi quạt bật; code "temperature = 85" cho kết quả sai (không bằng 85) nên quạt tắt → lộ defect; 86 chỉ có trong 3-value.*
+
+a) is wrong: 83 is in 3-value BVA, but the fan is expected to be off and the code also keeps it off, so the defect is not revealed.<br>
+*a) sai: 83 thuộc 3-value nhưng mong đợi quạt tắt và code cũng cho tắt, không lộ lỗi.*
+
+b) and c) are wrong: 84 and 85 are 2-value values, and both give the correct result with the faulty code.<br>
+*b) và c) sai: 84 và 85 là giá trị của 2-value, và cả hai đều cho kết quả đúng với code lỗi.*
+
+This is the same idea as the syllabus example of a `≤` condition implemented as `=`, with different numbers.<br>
+*Đây là cùng ý với ví dụ của syllabus về điều kiện `≤` bị cài thành `=`, số liệu khác.*
+
+Nguồn: CTFL v4.0.1, mục 4.2.2
+</details>
+
+<details><summary>Bảng đáp án / Answer key</summary>
 
 | Câu | Đáp án | LO |
 |---|---|---|
@@ -555,95 +924,6 @@ Select ONE option.
 | 8 | b | FL-4.2.2 |
 | 9 | a | FL-4.2.2 |
 | 10 | d | FL-4.2.2 |
-
-**Câu 1: c** (syllabus 4.1)
-
-- Vì sao đúng: test được thiết kế từ cấu trúc bên trong (các kết quả quyết định trong code) là white-box, cụ thể là branch testing.
-- a) sai: chọn một giá trị cho mỗi bậc giá trong đặc tả là equivalence partitioning, thuộc black-box.
-- b) sai: giá trị trên và sát giới hạn bậc giá trong đặc tả là boundary value analysis, thuộc black-box.
-- d) sai: dựa trên failure đã gặp ở sản phẩm tương tự là error guessing, thuộc experience-based.
-
-**Câu 2: a** (syllabus 4.1)
-
-- Vì sao đúng: experience-based tìm được defect mà black-box và white-box có thể bỏ sót, vì vậy syllabus gọi nhóm này là bổ sung (complementary).
-- b) sai: đo coverage khách quan của code là giá trị của white-box (4.3.3).
-- c) sai: ngược lại, hiệu quả của experience-based phụ thuộc nhiều vào kỹ năng tester.
-- d) sai: black-box cũng áp dụng được trước khi có code, ngay khi có đặc tả.
-
-**Câu 3: c** (syllabus 4.2.1)
-
-- Partition: P1 < 16 (invalid) · P2 16–25 · P3 26–59 · P4 60–120 · P5 > 120 (invalid) → 5 coverage item.
-- Xếp test: 16, 25 → P2; 40, 59 → P3; 130 → P5.
-- Coverage = 3 / 5 = **60 %**; thiếu P1 và P4.
-- a) sai: 2 / 5 = 40 % là chỉ đếm valid partition ở tử số (P2, P3) mà quên P5 là invalid partition đã được chạm.
-- b) sai: 2 / 4 = 50 % là bỏ partition > 120 ra khỏi bài; partition này có trong đặc tả nên là coverage item.
-- d) sai: 2 / 3 = 67 % là chỉ tính valid partition, trong khi đề hỏi cả valid và invalid.
-
-**Câu 4: b** (syllabus 4.2.1)
-
-- Cận dưới: tập "Milk" có 4 partition, mỗi test chỉ có một loại sữa → cần ít nhất 4 test.
-- Xếp giá trị "kén" trước:
-  - Oat và Soy chỉ đi với Small, mà Small không có Iced → (Small, Oat, Hot), (Small, Soy, Hot).
-  - Iced chỉ đi với Medium hoặc Large → (Medium, None, Iced).
-  - Large chưa có → (Large, Dairy, Hot).
-- 4 test phủ đủ 3 + 4 + 2 = 9 partition → **4**.
-- a) sai: 3 là số partition của tập "Size", không phải tập lớn nhất.
-- c) sai: 5 là cộng thêm một test riêng cho Iced; Iced ghép được vào test của Medium.
-- d) sai: 24 = 3 × 4 × 2 là mọi tổ hợp; Each Choice không xét tổ hợp.
-
-**Câu 5: d, e** (syllabus 4.2.1)
-
-- Partition: < 0 (invalid) · 0–10 · 11–30 · ≥ 31 → 4 coverage item.
-- Đã chạm: 5 → 0–10; 12, 29 → 11–30 → 2 / 4 = 50 %.
-- d) -1 chạm invalid partition < 0 → tăng coverage.
-- e) 45 chạm partition ≥ 31 → tăng coverage.
-- a) và b) sai: 0 và 10 cùng partition 0–10 với 5, dù là giá trị biên.
-- c) sai: 30 cùng partition 11–30 với 12 và 29.
-- Bẫy: giá trị biên hấp dẫn nhưng EP chỉ quan tâm partition **mới**.
-
-**Câu 6: c** (syllabus 4.2.1, Each Choice)
-
-- Partition: Weight {≤ 0 invalid, 1–10, 11–40, ≥ 41} và Visit type {Check-up, Vaccination, Surgery} → 7 coverage item.
-- Đã chạm: 1–10 (5, 8), 11–40 (12, 40), Check-up, Vaccination → 4 / 7 = **57 %**.
-- Còn thiếu: weight ≤ 0, weight ≥ 41, Surgery.
-- a) sai: 4 / 9 = 44 % là tính theo tổ hợp (3 × 3 tổ hợp valid); Each Choice không xét tổ hợp.
-- b) sai: 2 / 4 = 50 % là chỉ tính tham số Weight, quên tập partition của Visit type.
-- d) sai: 4 / 6 = 67 % là bỏ invalid partition khỏi mẫu số.
-
-**Câu 7: b** (syllabus 4.2.2)
-
-- Partition: {0..24} · {25..60} · {61..100}; miền giá trị chỉ từ 0 tới 100.
-- Boundary value: 0, 24, 25, 60, 61, 100 → 6 coverage item.
-- Đã chạm: 24, 25, 60, 100 → 4 / 6 = **67 %**; 1 và 59 không phải biên.
-- a) sai: 4 / 8 = 50 % là thêm -1 và 101 vào mẫu số, trong khi hai giá trị này không thể xảy ra.
-- c) sai: 3 / 4 = 75 % là bỏ biên 0 và 100 ở mép miền giá trị; đây là min của partition đầu và max của partition cuối, vẫn là boundary value.
-- d) sai: 5 / 6 = 83 % là đọc nhầm partition "OK" thành 25–59, coi 59 là biên.
-
-**Câu 8: b** (syllabus 4.2.2)
-
-- Partition: ≤ 0 · 1–9 · 10–25 · ≥ 26; boundary value: 0, 1, 9, 10, 25, 26.
-- 3-value theo từng biên: 0 {-1, 0, 1} · 1 {0, 1, 2} · 9 {8, 9, 10} · 10 {9, 10, 11} · 25 {24, 25, 26} · 26 {25, 26, 27}.
-- Bỏ trùng: {-1, 0, 1, 2, 8, 9, 10, 11, 24, 25, 26, 27} → 12 coverage item.
-- Đã có 1, 9, 10, 25 → cần thêm -1, 0, 2, 8, 11, 24, 26, 27 → **8** giá trị.
-- a) sai: 2 (thêm 0 và 26) chỉ đủ cho 2-value.
-- c) sai: 12 là tổng coverage item, quên trừ 4 giá trị đã test.
-- d) sai: 14 = 6 × 3 − 4 là quên bỏ trùng giữa các biên kề nhau.
-
-**Câu 9: a** (syllabus 4.2.2)
-
-- Partition: {0.0} · {0.1..5.0} · {5.1..80.0} · {80.1, ...}; bước nhảy 0.1, không có giá trị âm.
-- Boundary value: 0.0 (partition một phần tử, min = max), 0.1, 5.0, 5.1, 80.0, 80.1 → 6 giá trị, chính là tập tối thiểu cho 2-value.
-- b) sai: thiếu biên 0.0 của partition "hủy giao dịch" và biên 80.1 của invalid partition.
-- c) sai: dùng bước nhảy 1 thay cho 0.1; 1, 6, 81 không phải biên, còn thiếu 0.1, 5.1, 80.1.
-- d) sai: đạt 100 % 2-value nhưng thừa các hàng xóm cùng partition (0.2, 4.9, 5.2, 79.9, 80.2), nên không tối thiểu.
-
-**Câu 10: d** (syllabus 4.2.2)
-
-- Partition: {..., 84} quạt tắt · {85, ...} quạt bật; 2-value: 84, 85; 3-value: 83, 84, 85, 86.
-- d) 86: mong đợi quạt bật; code "temperature = 85" cho kết quả sai (không bằng 85) nên quạt tắt → lộ defect; 86 chỉ có trong 3-value.
-- a) sai: 83 thuộc 3-value nhưng mong đợi quạt tắt và code cũng cho tắt, không lộ lỗi.
-- b) và c) sai: 84 và 85 là giá trị của 2-value, và cả hai đều cho kết quả đúng với code lỗi.
-- Đây là cùng ý với ví dụ của syllabus về điều kiện `≤` bị cài thành `=`, số liệu khác.
 
 </details>
 

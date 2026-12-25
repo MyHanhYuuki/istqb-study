@@ -2,6 +2,11 @@
 
 Mỗi chương gói trong một trang: bảng và sơ đồ cho các ý hay ra đề, ghi mục syllabus để tra lại.
 
+- **Chứng chỉ**: CTFL v4.0.1
+- **Chương**: 1–6
+- **LO**: FL-1.1.1 → FL-6.2.1 (64 LO)
+- **Loại**: ôn nhanh
+- **Thời gian**: ≈ 30 phút
 - **Nguồn**: syllabus CTFL v4.0.1; số câu theo Exam Structure Tables v1.21
 - **Dùng khi**: ôn cuối mỗi buổi, ôn trước đề mẫu, 24 giờ trước khi thi
 - **Chi tiết**: [lý thuyết theo chương](../ly-thuyet/README.md) · [công thức](cong-thuc.md) · [lỗi hay sai](../kinh-nghiem/loi-hay-sai.md)

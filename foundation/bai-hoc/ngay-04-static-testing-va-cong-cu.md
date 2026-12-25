@@ -2,8 +2,11 @@
 
 Giáo án buổi 4: học static testing (work product nào xét được, giá trị, so với dynamic testing), phản hồi sớm, quy trình review, vai trò, loại review, yếu tố thành công, rồi loại test tool và lợi ích, risk của test automation.
 
-- **Learning objective**: FL-3.1.1 → FL-3.2.5, FL-6.1.1, FL-6.2.1 (10 LO: K1 5 · K2 5)
-- **Thời lượng**: ≈ 115 phút
+- **Chứng chỉ**: CTFL v4.0.1
+- **Chương**: 3, 6
+- **LO**: FL-3.1.1 → FL-3.2.5, FL-6.1.1, FL-6.2.1 (10 LO: K1 5 · K2 5)
+- **Loại**: lý thuyết
+- **Thời gian**: ≈ 115 phút
 - **Số câu trong đề**: chương 3 có 4 câu (K1 2 · K2 2), chương 6 có 2 câu (K1 1 · K2 1); trong đề mẫu A–D là câu 15–18 và 39–40; FL-6.1.1 và FL-6.2.1 có ở cả 4 đề, FL-3.2.1 ở 3 đề (A, B, C)
 - **Chuẩn bị**: [lý thuyết chương 3](../ly-thuyet/ch03-static-testing.md) · [lý thuyết chương 6](../ly-thuyet/ch06-cong-cu-test.md) · [sổ tay lỗi sai](../so-tay-loi-sai.md) · [lỗi hay sai mục 6–7](../kinh-nghiem/loi-hay-sai.md#6-static-testing-và-dynamic-testing)
 
@@ -267,166 +270,424 @@ Nguồn: Syllabus CTFL v4.0.1, mục 6.1; đề mẫu A câu 39, B câu 39, C c�
 
 10 câu (K1 5 · K2 5), bấm 12 phút.
 
-**Câu 1**
+**Câu 1** · K1 · FL-3.1.1
 
-The following items exist in the project of a real estate listings platform.
+The following items exist in the project of a real estate listings platform.<br>
+*Các mục sau tồn tại trong dự án của một nền tảng đăng tin bất động sản.*
 
-Which TWO of them are work products that can be examined by static testing?
+Which TWO of them are work products that can be examined by static testing?<br>
+*HAI mục nào trong số đó là work product có thể được static testing xem xét?*
 
-a) The contract with an external photo agency
+a) The contract with an external photo agency<br>
+*Hợp đồng với một hãng ảnh bên ngoài*
 
-b) A third-party library delivered only as executable code, whose licence forbids any analysis
+b) A third-party library delivered only as executable code, whose licence forbids any analysis<br>
+*Một thư viện của bên thứ ba chỉ được giao dưới dạng code thực thi, mà license cấm mọi hình thức phân tích*
 
-c) The test charters for an exploratory testing session
+c) The test charters for an exploratory testing session<br>
+*Các test charter cho một phiên exploratory testing*
 
-d) The response time of the search page under peak load
+d) The response time of the search page under peak load<br>
+*Thời gian phản hồi của trang tìm kiếm khi tải cao điểm*
 
-e) The memory consumption of the running application
+e) The memory consumption of the running application<br>
+*Mức tiêu thụ bộ nhớ của ứng dụng đang chạy*
 
-Select TWO options.
+Select TWO options.<br>
+*Chọn HAI đáp án.*
 
-**Câu 2**
+<details><summary>Đáp án / Answer</summary>
 
-Why does the syllabus recommend involving a wide variety of stakeholders in static testing?
+**Đáp án: a, c** · K1 · FL-3.1.1
 
-a) Because a larger number of reviewers guarantees that all defects are found
+a) and c) are correct: syllabus 3.1.1 lists contracts and test charters among the work products that can be statically tested; anything that can be read and understood can be reviewed.<br>
+*a) và c) đúng: syllabus 3.1.1 liệt kê hợp đồng và test charter trong các work product static test được; thứ gì đọc và hiểu được đều review được.*
 
-b) Because the stakeholders can then execute the code themselves
+b) is wrong: syllabus 3.1.1 excludes work products that are hard for people to interpret and should not be analysed by tools, for example third-party executable code for legal reasons.<br>
+*b) sai: syllabus 3.1.1 loại trừ thứ khó hiểu với con người và không nên phân tích bằng tool, vd mã thực thi của bên thứ ba vì lý do pháp lý.*
 
-c) Because static testing with many stakeholders can replace acceptance testing
+d) is wrong: response time under peak load is a characteristic that depends on executing the code and is measured by dynamic testing (3.1.3); it is not a work product.<br>
+*d) sai: thời gian phản hồi khi tải cao là đặc tính phụ thuộc việc chạy code, đo bằng dynamic testing (3.1.3); nó không phải work product.*
 
-d) Because static testing early in the SDLC creates a shared understanding and improves communication among the stakeholders
+e) is wrong: for the same reason as d), memory consumption is visible only when running.<br>
+*e) sai: cùng lý do với d), mức dùng bộ nhớ chỉ thấy khi chạy.*
 
-Select ONE option.
+Nguồn: CTFL v4.0.1, mục 3.1.1
+</details>
 
-**Câu 3**
+**Câu 2** · K2 · FL-3.1.2
 
-In a dental clinic app, an error-handling branch is executed only when the insurer's server returns a very rare error code that is hard to provoke in a test environment.
+Why does the syllabus recommend involving a wide variety of stakeholders in static testing?<br>
+*Vì sao syllabus khuyến nghị đưa nhiều loại stakeholder khác nhau tham gia static testing?*
 
-Which of the following statements is MOST correct?
+a) Because a larger number of reviewers guarantees that all defects are found<br>
+*Vì số reviewer càng nhiều càng bảo đảm tìm ra mọi defect*
 
-a) Only dynamic testing can find defects in error-handling code
+b) Because the stakeholders can then execute the code themselves<br>
+*Vì khi đó các stakeholder có thể tự chạy code*
 
-b) Static testing may detect a defect in this branch more easily than dynamic testing
+c) Because static testing with many stakeholders can replace acceptance testing<br>
+*Vì static testing với nhiều stakeholder có thể thay thế acceptance testing*
 
-c) Static testing will cause a failure in this branch, which is then analyzed to find the defect
+d) Because static testing early in the SDLC creates a shared understanding and improves communication among the stakeholders<br>
+*Vì static testing sớm trong SDLC tạo ra hiểu biết chung (shared understanding) và cải thiện giao tiếp giữa các stakeholder*
 
-d) Neither static testing nor dynamic testing can find defects in this branch
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-Select ONE option.
+<details><summary>Đáp án / Answer</summary>
 
-**Câu 4**
+**Đáp án: d** · K2 · FL-3.1.2
 
-The product owner of a crop irrigation app asks a group of farmers for feedback on every increment.
+d) is correct: syllabus 3.1.2 says static testing done early creates a shared understanding among stakeholders and improves communication, which is why a wide variety of stakeholders should be involved.<br>
+*d) đúng: syllabus 3.1.2 nói static testing làm sớm tạo hiểu biết chung giữa các stakeholder và cải thiện giao tiếp, vì vậy nên mời nhiều loại stakeholder.*
 
-Which benefit for the development team does the syllabus associate with this practice?
+a) is wrong: no test activity guarantees finding all defects (principle 1).<br>
+*a) sai: không có hoạt động test nào bảo đảm tìm hết defect (nguyên tắc 1).*
 
-a) The team no longer needs to document the requirements
+b) is wrong: static testing does not execute code.<br>
+*b) sai: static testing không chạy code.*
 
-b) The productivity of the farmers can be measured
+c) is wrong: static testing and dynamic testing complement each other; static testing does not replace acceptance testing.<br>
+*c) sai: static testing và dynamic testing bổ sung cho nhau, không thay thế acceptance testing.*
 
-c) The team can concentrate on the features that are most valuable to the stakeholders
+Nguồn: CTFL v4.0.1, mục 3.1.2
+</details>
 
-d) The requirements can be frozen at the start of the project
+**Câu 3** · K2 · FL-3.1.3
 
-Select ONE option.
+In a dental clinic app, an error-handling branch is executed only when the insurer's server returns a very rare error code that is hard to provoke in a test environment.<br>
+*Trong một app phòng khám nha khoa, một nhánh xử lý lỗi chỉ được thực thi khi server của hãng bảo hiểm trả về một mã lỗi rất hiếm, khó gây ra trong môi trường test.*
 
-**Câu 5**
+Which of the following statements is MOST correct?<br>
+*Phát biểu nào sau đây ĐÚNG NHẤT?*
 
-The 400-page specification of an air traffic information display is too large to be reviewed in one go.
+a) Only dynamic testing can find defects in error-handling code<br>
+*Chỉ dynamic testing mới tìm được defect trong code xử lý lỗi*
 
-What does the syllabus suggest?
+b) Static testing may detect a defect in this branch more easily than dynamic testing<br>
+*Static testing có thể phát hiện defect trong nhánh này dễ hơn dynamic testing*
 
-a) Invoke the review process several times to cover the entire work product
+c) Static testing will cause a failure in this branch, which is then analyzed to find the defect<br>
+*Static testing sẽ gây ra failure trong nhánh này, sau đó failure được phân tích để tìm defect*
 
-b) Skip the individual review and discuss the whole document in one long meeting
+d) Neither static testing nor dynamic testing can find defects in this branch<br>
+*Cả static testing lẫn dynamic testing đều không tìm được defect trong nhánh này*
 
-c) Review only the first chapter and assume that the other chapters have a similar quality
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-d) Replace the review by a walkthrough led by the author
+<details><summary>Đáp án / Answer</summary>
 
-Select ONE option.
+**Đáp án: b** · K2 · FL-3.1.3
 
-**Câu 6**
+b) is correct: syllabus 3.1.3 says static testing may detect more easily the defects that lie on code paths that are rarely executed or hard to reach with dynamic testing.<br>
+*b) đúng: syllabus 3.1.3 nói static testing có thể dễ phát hiện hơn những defect nằm trên đường code hiếm khi chạy hoặc khó chạm tới bằng dynamic testing.*
 
-In the review of an elevator control specification, who creates the work product and fixes it after the review?
+a) is wrong: code reviews and static analysis can find defects in error-handling code.<br>
+*a) sai: code review và static analysis tìm được defect trong code xử lý lỗi.*
 
-a) The scribe
+c) is wrong: static testing does not execute code, so it does not cause failures; it finds the defects directly.<br>
+*c) sai: static testing không chạy code nên không gây failure; nó tìm thẳng defect.*
 
-b) The moderator
+d) is wrong: both can find them; static testing more easily in this case.<br>
+*d) sai: cả hai đều có thể tìm, static dễ hơn trong trường hợp này.*
 
-c) The review leader
+Nguồn: CTFL v4.0.1, mục 3.1.3
+</details>
 
-d) The author
+**Câu 4** · K1 · FL-3.2.1
 
-Select ONE option.
+The product owner of a crop irrigation app asks a group of farmers for feedback on every increment.<br>
+*Product owner của một app tưới tiêu cây trồng xin phản hồi từ một nhóm nông dân cho mỗi increment.*
 
-**Câu 7**
+Which benefit for the development team does the syllabus associate with this practice?<br>
+*Syllabus gắn lợi ích nào cho nhóm phát triển với cách làm này?*
 
-A team plans an inspection of the safety requirements of a railway level crossing controller. The author of the requirements offers to act as the scribe.
+a) The team no longer needs to document the requirements<br>
+*Nhóm không còn cần ghi lại requirement*
 
-Which of the following statements is correct?
+b) The productivity of the farmers can be measured<br>
+*Có thể đo năng suất của các nông dân*
 
-a) This is allowed, because the scribe only records information
+c) The team can concentrate on the features that are most valuable to the stakeholders<br>
+*Nhóm có thể tập trung vào những tính năng có giá trị nhất đối với các stakeholder*
 
-b) This is not allowed, because in an inspection the author cannot act as the review leader or the scribe
+d) The requirements can be frozen at the start of the project<br>
+*Requirement có thể được đóng băng từ đầu dự án*
 
-c) This is allowed, if the moderator agrees
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-d) This is not allowed, because in an inspection the author must act as the review leader
+<details><summary>Đáp án / Answer</summary>
 
-Select ONE option.
+**Đáp án: c** · K1 · FL-3.2.1
 
-**Câu 8**
+c) is correct: syllabus 3.2.1 says frequent feedback helps the team focus on the features that deliver the most value to stakeholders and have the most positive impact on the identified risks.<br>
+*c) đúng: syllabus 3.2.1 nói phản hồi thường xuyên giúp đội tập trung vào tính năng mang lại nhiều giá trị nhất cho stakeholder và tác động tốt nhất tới các risk đã xác định.*
 
-In a company, reviews are held only when an external auditor asks for them, and nobody sees them as a chance to learn or to improve the way of working.
+a) is wrong: the syllabus does not say feedback replaces documenting requirements.<br>
+*a) sai: syllabus không nói phản hồi thay cho việc ghi requirement.*
 
-Which change would BEST address this situation?
+b) is wrong: feedback is for understanding needs correctly, not for measuring anyone's productivity.<br>
+*b) sai: phản hồi nhằm hiểu đúng nhu cầu, không để đo năng suất của ai.*
 
-a) Promoting reviews as part of the organization's culture, as a way to learn and to improve processes
+d) is wrong: feedback helps changes to requirements be understood and implemented early; it does not freeze the requirements.<br>
+*d) sai: phản hồi giúp thay đổi requirement được hiểu và làm sớm, không phải đóng băng requirement.*
 
-b) Using the number of anomalies found in each review to evaluate the performance of the authors
+Nguồn: CTFL v4.0.1, mục 3.2.1
+</details>
 
-c) Replacing all reviews by static analysis, so that no review meetings are needed
+**Câu 5** · K2 · FL-3.2.2
 
-d) Asking the external auditor to act as the review leader of every review
+The 400-page specification of an air traffic information display is too large to be reviewed in one go.<br>
+*Bản đặc tả 400 trang của một màn hình hiển thị thông tin không lưu quá lớn để review một lần.*
 
-Select ONE option.
+What does the syllabus suggest?<br>
+*Syllabus gợi ý làm gì?*
 
-**Câu 9**
+a) Invoke the review process several times to cover the entire work product<br>
+*Chạy quy trình review nhiều lần để bao phủ toàn bộ work product*
 
-A test team distributed over three countries uses a chat and video conferencing tool to discuss failures with the developers and the business analysts.
+b) Skip the individual review and discuss the whole document in one long meeting<br>
+*Bỏ individual review và thảo luận toàn bộ tài liệu trong một buổi họp dài*
 
-Which category of tools does this tool belong to?
+c) Review only the first chapter and assume that the other chapters have a similar quality<br>
+*Chỉ review chương đầu tiên và giả định các chương khác có chất lượng tương tự*
 
-a) Test management tools
+d) Replace the review by a walkthrough led by the author<br>
+*Thay review bằng một walkthrough do author dẫn dắt*
 
-b) DevOps tools
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-c) Collaboration tools
+<details><summary>Đáp án / Answer</summary>
 
-d) Non-functional testing tools
+**Đáp án: a** · K2 · FL-3.2.2
 
-Select ONE option.
+a) is correct: syllabus 3.2.2 says many work products are too large for one review, and the review process may be invoked several times to cover the entire work product. The success factor "review small chunks" (3.2.5) points the same way.<br>
+*a) đúng: syllabus 3.2.2 nói nhiều work product quá lớn cho một lần review, và quy trình review có thể chạy nhiều lần để phủ toàn bộ work product. Yếu tố thành công "review từng phần nhỏ" (3.2.5) cũng cùng hướng.*
 
-**Câu 10**
+b) is wrong: skipping individual review and holding one long meeting makes reviewers lose concentration, contrary to 3.2.5.<br>
+*b) sai: bỏ individual review và họp một buổi dài làm reviewer mất tập trung, trái 3.2.5.*
 
-A team spends three weeks automating the checks of a prototype screen of a medical laboratory analyzer. The prototype will be discarded after the next demo, and whether the screen is easy to read can only be judged by people.
+c) is wrong: there is no basis for inferring the quality of the other chapters.<br>
+*c) sai: không có cơ sở để suy chất lượng các chương còn lại.*
 
-Which risk of test automation does this illustrate?
+d) is wrong: changing the review type does not solve the size of the document.<br>
+*d) sai: đổi loại review không giải quyết vấn đề kích thước tài liệu.*
 
-a) Dependency on the tool vendor
+Nguồn: CTFL v4.0.1, mục 3.2.2
+</details>
 
-b) Using a tool that is not compatible with the development platform
+**Câu 6** · K1 · FL-3.2.3
 
-c) Using open-source software that may be abandoned
+In the review of an elevator control specification, who creates the work product and fixes it after the review?<br>
+*Trong buổi review bản đặc tả điều khiển thang máy, ai tạo ra work product và sửa nó sau buổi review?*
 
-d) Automating tests in a situation where manual testing would be more appropriate
+a) The scribe<br>
+*The scribe*
 
-Select ONE option.
+b) The moderator<br>
+*The moderator*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+c) The review leader<br>
+*The review leader*
+
+d) The author<br>
+*The author*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: d** · K1 · FL-3.2.3
+
+d) is correct: syllabus 3.2.3: the author creates and fixes the work product under review.<br>
+*d) đúng: syllabus 3.2.3: author tạo và sửa work product được review.*
+
+a) is wrong: the scribe collates anomalies and records review information.<br>
+*a) sai: scribe gom anomaly và ghi thông tin review.*
+
+b) is wrong: the moderator runs the meeting.<br>
+*b) sai: moderator điều hành buổi họp.*
+
+c) is wrong: the review leader takes overall responsibility, decides who is involved and organizes when and where.<br>
+*c) sai: review leader chịu trách nhiệm chung, chọn người, tổ chức thời gian, địa điểm.*
+
+Nguồn: CTFL v4.0.1, mục 3.2.3
+</details>
+
+**Câu 7** · K2 · FL-3.2.4
+
+A team plans an inspection of the safety requirements of a railway level crossing controller. The author of the requirements offers to act as the scribe.<br>
+*Một nhóm lên kế hoạch inspection cho các requirement an toàn của bộ điều khiển chắn đường ngang đường sắt. Author của các requirement đề nghị làm scribe.*
+
+Which of the following statements is correct?<br>
+*Phát biểu nào sau đây là đúng?*
+
+a) This is allowed, because the scribe only records information<br>
+*Được phép, vì scribe chỉ ghi lại thông tin*
+
+b) This is not allowed, because in an inspection the author cannot act as the review leader or the scribe<br>
+*Không được phép, vì trong inspection author không được làm review leader hay scribe*
+
+c) This is allowed, if the moderator agrees<br>
+*Được phép, nếu moderator đồng ý*
+
+d) This is not allowed, because in an inspection the author must act as the review leader<br>
+*Không được phép, vì trong inspection author phải làm review leader*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: b** · K2 · FL-3.2.4
+
+b) is correct: syllabus 3.2.4 says that in an inspection the author cannot act as the review leader or the scribe.<br>
+*b) đúng: syllabus 3.2.4 nói trong inspection, author không được làm review leader hay scribe.*
+
+a) is wrong: the rule applies to the scribe role regardless of it only recording.<br>
+*a) sai: quy tắc áp dụng cho vai trò scribe bất kể việc chỉ ghi chép.*
+
+c) is wrong: there is no exception decided by the moderator.<br>
+*c) sai: không có ngoại lệ do moderator quyết định.*
+
+d) is wrong: it is the exact opposite of the rule; an author leading the meeting is a characteristic of a walkthrough.<br>
+*d) sai: ngược hẳn quy tắc; author dẫn buổi họp là đặc điểm của walkthrough.*
+
+Nguồn: CTFL v4.0.1, mục 3.2.4
+</details>
+
+**Câu 8** · K1 · FL-3.2.5
+
+In a company, reviews are held only when an external auditor asks for them, and nobody sees them as a chance to learn or to improve the way of working.<br>
+*Ở một công ty, review chỉ được tổ chức khi kiểm toán viên bên ngoài yêu cầu, và không ai coi đó là cơ hội học hỏi hay cải tiến cách làm việc.*
+
+Which change would BEST address this situation?<br>
+*Thay đổi nào sẽ xử lý tình huống này TỐT NHẤT?*
+
+a) Promoting reviews as part of the organization's culture, as a way to learn and to improve processes<br>
+*Thúc đẩy review thành một phần văn hóa của tổ chức, như một cách để học hỏi và cải tiến quy trình*
+
+b) Using the number of anomalies found in each review to evaluate the performance of the authors<br>
+*Dùng số anomaly tìm thấy trong mỗi buổi review để đánh giá hiệu suất của author*
+
+c) Replacing all reviews by static analysis, so that no review meetings are needed<br>
+*Thay mọi buổi review bằng static analysis, để không cần họp review nữa*
+
+d) Asking the external auditor to act as the review leader of every review<br>
+*Đề nghị kiểm toán viên bên ngoài làm review leader cho mọi buổi review*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: a** · K1 · FL-3.2.5
+
+a) is correct: reviews held only on request and not seen as a chance to learn show that the factor "making reviews part of the organization's culture, to promote learning and process improvement" (3.2.5) is missing; fixing exactly that factor is the best response.<br>
+*a) đúng: review chỉ làm khi bị yêu cầu và không ai coi là cơ hội học hỏi cho thấy thiếu yếu tố "đưa review thành văn hóa của tổ chức để thúc đẩy học hỏi và cải tiến quy trình" (3.2.5); sửa đúng yếu tố đó là cách xử lý tốt nhất.*
+
+b) is wrong: 3.2.5 says evaluating the participants must never be an objective of a review; doing so also makes people more reluctant to review.<br>
+*b) sai: 3.2.5 nói đánh giá người tham gia không bao giờ được là mục tiêu của review; làm vậy còn khiến người ta ngại review hơn.*
+
+c) is wrong: static analysis and reviews complement each other; dropping reviews does not create a learning culture.<br>
+*c) sai: static analysis và review bổ sung cho nhau; bỏ review không tạo ra văn hóa học hỏi.*
+
+d) is wrong: the review leader is a role within the review (3.2.3); giving it to an external auditor keeps reviews as something done because it is required.<br>
+*d) sai: review leader là vai trò trong review (3.2.3), giao cho auditor bên ngoài vẫn giữ review là việc làm vì bị yêu cầu.*
+
+Nguồn: CTFL v4.0.1, mục 3.2.5
+</details>
+
+**Câu 9** · K2 · FL-6.1.1
+
+A test team distributed over three countries uses a chat and video conferencing tool to discuss failures with the developers and the business analysts.<br>
+*Một nhóm test phân tán ở ba quốc gia dùng một công cụ chat và họp video để thảo luận các failure với developer và business analyst.*
+
+Which category of tools does this tool belong to?<br>
+*Công cụ này thuộc nhóm công cụ nào?*
+
+a) Test management tools<br>
+*Công cụ quản lý test (test management tools)*
+
+b) DevOps tools<br>
+*Công cụ DevOps (DevOps tools)*
+
+c) Collaboration tools<br>
+*Công cụ cộng tác (collaboration tools)*
+
+d) Non-functional testing tools<br>
+*Công cụ kiểm thử phi chức năng (non-functional testing tools)*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: c** · K2 · FL-6.1.1
+
+c) is correct: syllabus 6.1 names collaboration tools as tools that facilitate communication.<br>
+*c) đúng: syllabus 6.1 nêu collaboration tools là tool giúp giao tiếp.*
+
+a) is wrong: test management tools manage the SDLC, requirements, tests, defects and configuration.<br>
+*a) sai: test management tool quản lý SDLC, requirement, test, defect, configuration.*
+
+b) is wrong: DevOps tools support the delivery pipeline, workflow tracking, automated builds and CI/CD.<br>
+*b) sai: DevOps tool hỗ trợ delivery pipeline, theo dõi workflow, build tự động, CI/CD.*
+
+d) is wrong: non-functional testing tools allow non-functional testing that is difficult or impossible to do manually.<br>
+*d) sai: non-functional testing tool giúp làm test non-functional khó hoặc không thể làm thủ công.*
+
+Nguồn: CTFL v4.0.1, mục 6.1
+</details>
+
+**Câu 10** · K1 · FL-6.2.1
+
+A team spends three weeks automating the checks of a prototype screen of a medical laboratory analyzer. The prototype will be discarded after the next demo, and whether the screen is easy to read can only be judged by people.<br>
+*Một nhóm mất ba tuần tự động hóa việc kiểm tra một màn hình nguyên mẫu (prototype) của máy phân tích xét nghiệm y tế. Nguyên mẫu sẽ bị bỏ sau buổi demo tới, và màn hình có dễ đọc hay không thì chỉ con người mới đánh giá được.*
+
+Which risk of test automation does this illustrate?<br>
+*Tình huống này minh họa rủi ro nào của test automation?*
+
+a) Dependency on the tool vendor<br>
+*Phụ thuộc vào nhà cung cấp công cụ (tool vendor)*
+
+b) Using a tool that is not compatible with the development platform<br>
+*Dùng một công cụ không tương thích với nền tảng phát triển*
+
+c) Using open-source software that may be abandoned<br>
+*Dùng phần mềm open-source có thể bị bỏ rơi*
+
+d) Automating tests in a situation where manual testing would be more appropriate<br>
+*Tự động hóa test trong tình huống mà test thủ công phù hợp hơn*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: d** · K1 · FL-6.2.1
+
+d) is correct: syllabus 6.2 lists the risk "using a test tool when manual testing is more appropriate"; the prototype screen will be discarded, is checked only once and needs people to judge readability, so three weeks of automation are not worth it.<br>
+*d) đúng: syllabus 6.2 liệt kê risk "dùng test tool khi test thủ công hợp hơn"; màn hình nguyên mẫu sắp bỏ đi, chỉ kiểm một lần và cần con người đánh giá độ dễ đọc, nên ba tuần automate là không đáng.*
+
+a) is wrong: vendor dependency is when the vendor goes out of business, retires or sells the tool, or gives poor support; the scenario says nothing of that.<br>
+*a) sai: phụ thuộc vendor là khi vendor phá sản, ngừng tool, bán tool hoặc hỗ trợ kém; tình huống không nói vậy.*
+
+b) is wrong: the scenario does not say the tool cannot run on the development platform.<br>
+*b) sai: tình huống không nói tool không chạy được trên nền tảng phát triển.*
+
+c) is wrong: the scenario does not say the tool is open-source.<br>
+*c) sai: tình huống không nói tool là open-source.*
+
+Nguồn: CTFL v4.0.1, mục 6.2
+</details>
+
+<details><summary>Bảng đáp án / Answer key</summary>
 
 | Câu | Đáp án | LO |
 |---|---|---|
@@ -440,76 +701,6 @@ Select ONE option.
 | 8 | a | FL-3.2.5 (K1) |
 | 9 | c | FL-6.1.1 (K2) |
 | 10 | d | FL-6.2.1 (K1) |
-
-**Câu 1: a, c**
-
-- Vì sao đúng: syllabus 3.1.1 liệt kê hợp đồng và test charter trong các work product static test được; thứ gì đọc và hiểu được đều review được.
-- b) sai: syllabus 3.1.1 loại trừ thứ khó hiểu với con người và không nên phân tích bằng tool, vd mã thực thi của bên thứ ba vì lý do pháp lý.
-- d) sai: thời gian phản hồi khi tải cao là đặc tính phụ thuộc việc chạy code, đo bằng dynamic testing (3.1.3); nó không phải work product.
-- e) sai: cùng lý do với d), mức dùng bộ nhớ chỉ thấy khi chạy.
-
-**Câu 2: d**
-
-- Vì sao đúng: syllabus 3.1.2 nói static testing làm sớm tạo hiểu biết chung giữa các stakeholder và cải thiện giao tiếp, vì vậy nên mời nhiều loại stakeholder.
-- a) sai: không có hoạt động test nào bảo đảm tìm hết defect (nguyên tắc 1).
-- b) sai: static testing không chạy code.
-- c) sai: static testing và dynamic testing bổ sung cho nhau, không thay thế acceptance testing.
-
-**Câu 3: b**
-
-- Vì sao đúng: syllabus 3.1.3 nói static testing có thể dễ phát hiện hơn những defect nằm trên đường code hiếm khi chạy hoặc khó chạm tới bằng dynamic testing.
-- a) sai: code review và static analysis tìm được defect trong code xử lý lỗi.
-- c) sai: static testing không chạy code nên không gây failure; nó tìm thẳng defect.
-- d) sai: cả hai đều có thể tìm, static dễ hơn trong trường hợp này.
-
-**Câu 4: c**
-
-- Vì sao đúng: syllabus 3.2.1 nói phản hồi thường xuyên giúp đội tập trung vào tính năng mang lại nhiều giá trị nhất cho stakeholder và tác động tốt nhất tới các risk đã xác định.
-- a) sai: syllabus không nói phản hồi thay cho việc ghi requirement.
-- b) sai: phản hồi nhằm hiểu đúng nhu cầu, không để đo năng suất của ai.
-- d) sai: phản hồi giúp thay đổi requirement được hiểu và làm sớm, không phải đóng băng requirement.
-
-**Câu 5: a**
-
-- Vì sao đúng: syllabus 3.2.2 nói nhiều work product quá lớn cho một lần review, và quy trình review có thể chạy nhiều lần để phủ toàn bộ work product. Yếu tố thành công "review từng phần nhỏ" (3.2.5) cũng cùng hướng.
-- b) sai: bỏ individual review và họp một buổi dài làm reviewer mất tập trung, trái 3.2.5.
-- c) sai: không có cơ sở để suy chất lượng các chương còn lại.
-- d) sai: đổi loại review không giải quyết vấn đề kích thước tài liệu.
-
-**Câu 6: d**
-
-- Vì sao đúng: syllabus 3.2.3: author tạo và sửa work product được review.
-- a) sai: scribe gom anomaly và ghi thông tin review.
-- b) sai: moderator điều hành buổi họp.
-- c) sai: review leader chịu trách nhiệm chung, chọn người, tổ chức thời gian, địa điểm.
-
-**Câu 7: b**
-
-- Vì sao đúng: syllabus 3.2.4 nói trong inspection, author không được làm review leader hay scribe.
-- a) sai: quy tắc áp dụng cho vai trò scribe bất kể việc chỉ ghi chép.
-- c) sai: không có ngoại lệ do moderator quyết định.
-- d) sai: ngược hẳn quy tắc; author dẫn buổi họp là đặc điểm của walkthrough.
-
-**Câu 8: a**
-
-- Vì sao đúng: review chỉ làm khi bị yêu cầu và không ai coi là cơ hội học hỏi cho thấy thiếu yếu tố "đưa review thành văn hóa của tổ chức để thúc đẩy học hỏi và cải tiến quy trình" (3.2.5); sửa đúng yếu tố đó là cách xử lý tốt nhất.
-- b) sai: 3.2.5 nói đánh giá người tham gia không bao giờ được là mục tiêu của review; làm vậy còn khiến người ta ngại review hơn.
-- c) sai: static analysis và review bổ sung cho nhau; bỏ review không tạo ra văn hóa học hỏi.
-- d) sai: review leader là vai trò trong review (3.2.3), giao cho auditor bên ngoài vẫn giữ review là việc làm vì bị yêu cầu.
-
-**Câu 9: c**
-
-- Vì sao đúng: syllabus 6.1 nêu collaboration tools là tool giúp giao tiếp.
-- a) sai: test management tool quản lý SDLC, requirement, test, defect, configuration.
-- b) sai: DevOps tool hỗ trợ delivery pipeline, theo dõi workflow, build tự động, CI/CD.
-- d) sai: non-functional testing tool giúp làm test non-functional khó hoặc không thể làm thủ công.
-
-**Câu 10: d**
-
-- Vì sao đúng: syllabus 6.2 liệt kê risk "dùng test tool khi test thủ công hợp hơn"; màn hình nguyên mẫu sắp bỏ đi, chỉ kiểm một lần và cần con người đánh giá độ dễ đọc, nên ba tuần automate là không đáng.
-- a) sai: phụ thuộc vendor là khi vendor phá sản, ngừng tool, bán tool hoặc hỗ trợ kém; tình huống không nói vậy.
-- b) sai: tình huống không nói tool không chạy được trên nền tảng phát triển.
-- c) sai: tình huống không nói tool là open-source.
 
 </details>
 

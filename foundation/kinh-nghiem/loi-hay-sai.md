@@ -93,7 +93,7 @@ Syllabus mục 2.2.3 · FL-2.2.3.
 | Chạy cái gì | Các test từng fail vì defect đó; thêm test cho phần code phải đổi khi sửa; tối thiểu là chạy lại các bước tái hiện failure | Bộ regression test, phạm vi dựa trên impact analysis |
 | Phạm vi | Đúng chỗ defect | Cùng component, component khác, hệ thống kết nối, cả môi trường |
 | Thứ tự | Thường trước | Sau, kể cả với bản sửa đã qua confirmation testing |
-| Automation | Không bắt buộc | Ứng viên mạnh cho automation vì chạy nhiều lần, số test tăng dần |
+| Automation | Không bắt buộc | Rất hợp để automation vì chạy nhiều lần, số test tăng dần |
 | Ai | Tốt nhất là người đã chạy test ban đầu (1.1.2) | |
 
 - Cả hai cần ở **mọi** test level nếu có sửa defect hoặc thay đổi ở level đó.
