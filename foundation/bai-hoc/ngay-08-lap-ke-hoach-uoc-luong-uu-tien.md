@@ -2,8 +2,11 @@
 
 Giáo án buổi 8: nửa đầu chương 5 (test plan, planning trong Agile, entry / exit criteria, ước lượng, prioritization, test pyramid, testing quadrants), trọng tâm là hai dạng bài tính K3.
 
-- **Learning objective**: FL-5.1.1 → FL-5.1.7 (K1 2 · K2 3 · K3 2)
-- **Thời lượng**: ≈ 120 phút
+- **Chứng chỉ**: CTFL v4.0.1
+- **Chương**: 5
+- **LO**: FL-5.1.1 → FL-5.1.7 (K1 2 · K2 3 · K3 2)
+- **Loại**: lý thuyết
+- **Thời gian**: ≈ 120 phút
 - **Số câu trong đề liên quan**: 4–5 câu ở mỗi đề mẫu A–D (nằm trong câu 30–34), luôn có 2 câu K3: ước lượng và prioritization
 - **Chuẩn bị**: [lý thuyết chương 5](../ly-thuyet/ch05-quan-ly-hoat-dong-test.md) · [công thức mục 6–7](../on-tap-nhanh/cong-thuc.md#6-ước-lượng-test-effort) · [sổ tay lỗi sai](../so-tay-loi-sai.md) · giấy nháp, máy tính cầm tay
 
@@ -298,119 +301,307 @@ Phần c, extrapolation (FL-5.1.4). Đề: test effort thực tế của iterati
 
 Bấm 15 phút, làm hết rồi mới mở đáp án.
 
-**Câu 1**
+**Câu 1** · K2 · FL-5.1.1
 
-A test manager is writing the test plan for the system testing of a hospital appointment system. Which of the following statements BEST belongs to the test approach section of the test plan?
+A test manager is writing the test plan for the system testing of a hospital appointment system. Which of the following statements BEST belongs to the test approach section of the test plan?<br>
+*Một test manager đang viết test plan cho system testing của một hệ thống đặt lịch khám bệnh viện. Phát biểu nào sau đây thuộc phần test approach của test plan là ĐÚNG NHẤT?*
 
-a) Test status will be reported by e-mail to the project board every Monday, using the company template
+a) Test status will be reported by e-mail to the project board every Monday, using the company template<br>
+*Tình trạng test sẽ được báo cáo qua e-mail cho ban dự án mỗi thứ Hai, theo mẫu của công ty*
 
-b) The head of the outpatient department will act as business representative and needs half a day of training
+b) The head of the outpatient department will act as business representative and needs half a day of training<br>
+*Trưởng khoa khám ngoại trú sẽ làm đại diện nghiệp vụ và cần nửa ngày đào tạo*
 
-c) The test budget is limited to 60 person-days, and system testing ends in week 12
+c) The test budget is limited to 60 person-days, and system testing ends in week 12<br>
+*Ngân sách test giới hạn ở 60 person-day, và system testing kết thúc vào tuần 12*
 
-d) System testing will be performed by an independent test team and will use decision table testing for the booking rules
+d) System testing will be performed by an independent test team and will use decision table testing for the booking rules<br>
+*System testing sẽ do một nhóm test độc lập thực hiện và sẽ dùng decision table testing cho các quy tắc đặt lịch*
 
-Select ONE option.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Câu 2**
+<details><summary>Đáp án / Answer</summary>
 
-A tester joins the planning meetings of a team that delivers a hotel booking app in two-week iterations. In which of the following activities does the tester add value in the same way as described for RELEASE planning?
+**Đáp án: d** · K2 · FL-5.1.1
 
-a) Splitting the "cancel booking" story of the current sprint into test tasks such as preparing test data
+d) is correct: independence of testing and test techniques are part of the test approach (syllabus 5.1.1).<br>
+*d) đúng: independence of testing và test technique là thành phần của test approach (syllabus 5.1.1).*
 
-b) Giving an effort estimate for each test task on the sprint board
+a) is wrong: the form, frequency and template of reporting belong to the communication section.<br>
+*a) sai: hình thức, tần suất, mẫu báo cáo thuộc phần communication.*
 
-c) Helping the product owner write testable acceptance criteria for the stories planned for the next version
+b) is wrong: roles and training needs belong to the stakeholders section.<br>
+*b) sai: vai trò và nhu cầu đào tạo thuộc phần stakeholders.*
 
-d) Analyzing in detail the risks of the three stories that the team has just pulled into the sprint
+c) is wrong: it belongs to budget and schedule.<br>
+*c) sai: thuộc budget và schedule.*
 
-Select ONE option.
+Nguồn: CTFL v4.0.1, mục 5.1.1
+</details>
 
-**Câu 3**
+**Câu 2** · K1 · FL-5.1.2
 
-For the system testing of a hotel booking application, the following criteria have been agreed. Which TWO of them are ENTRY criteria for system testing?
+A tester joins the planning meetings of a team that delivers a hotel booking app in two-week iterations. In which of the following activities does the tester add value in the same way as described for RELEASE planning?<br>
+*Một tester tham gia các buổi lập kế hoạch của một nhóm giao app đặt phòng khách sạn theo iteration hai tuần. Trong hoạt động nào sau đây tester tạo thêm giá trị theo cách giống như được mô tả cho RELEASE planning?*
 
-a) The test environment, including the payment sandbox, is available and configured
+a) Splitting the "cancel booking" story of the current sprint into test tasks such as preparing test data<br>
+*Chia story "hủy đặt phòng" của sprint hiện tại thành các task test như chuẩn bị test data*
 
-b) Every high-priority requirement has at least one passed test
+b) Giving an effort estimate for each test task on the sprint board<br>
+*Đưa ra ước lượng effort cho từng task test trên sprint board*
 
-c) No open defects with severity "critical" remain
+c) Helping the product owner write testable acceptance criteria for the stories planned for the next version<br>
+*Giúp product owner viết acceptance criteria test được cho các story dự kiến cho phiên bản tiếp theo*
 
-d) The smoke test suite has passed on the build handed over for testing
+d) Analyzing in detail the risks of the three stories that the team has just pulled into the sprint<br>
+*Phân tích chi tiết rủi ro của ba story mà nhóm vừa kéo vào sprint*
 
-e) Every regression test planned for the release runs automatically in the pipeline
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-Select TWO options.
+<details><summary>Đáp án / Answer</summary>
 
-**Câu 4**
+**Đáp án: c** · K1 · FL-5.1.2
 
-The test manager of a pharmacy delivery app drafts the exit criteria for system testing. Which of the following is a binary (yes / no) completion criterion rather than a measure of thoroughness?
+c) is correct: taking part in writing testable user stories and acceptance criteria for the stories of a release is the tester's work in release planning (syllabus 5.1.2).<br>
+*c) đúng: tham gia viết user story và acceptance criteria test được cho các story của bản phát hành là việc của tester ở release planning (syllabus 5.1.2).*
 
-a) At least 95 % of the requirements are covered by passed tests
+a) is wrong: breaking stories into tasks (especially testing tasks) belongs to iteration planning.<br>
+*a) sai: chia story thành task (nhất là task test) thuộc iteration planning.*
 
-b) The planned static analysis of the source code has been performed
+b) is wrong: estimating the effort for all testing tasks belongs to iteration planning; in release planning the tester estimates the effort associated with user stories.<br>
+*b) sai: ước lượng effort cho mọi task test thuộc iteration planning; ở release planning tester ước lượng effort gắn với user story.*
 
-c) No more than five medium-severity defects remain unresolved
+d) is wrong: *detailed* risk analysis of stories already in the iteration belongs to iteration planning; release planning does project and quality risk analysis at release level.<br>
+*d) sai: risk analysis **chi tiết** của story đã vào iteration thuộc iteration planning; release planning làm project và quality risk analysis ở mức release.*
 
-d) The defect density is below 0.5 defects per thousand lines of code
+Nguồn: CTFL v4.0.1, mục 5.1.2
+</details>
 
-Select ONE option.
+**Câu 3** · K2 · FL-5.1.3
 
-**Câu 5**
+For the system testing of a hotel booking application, the following criteria have been agreed. Which TWO of them are ENTRY criteria for system testing?<br>
+*Cho system testing của một ứng dụng đặt phòng khách sạn, các tiêu chí sau đã được thống nhất. HAI tiêu chí nào là ENTRY criteria cho system testing?*
 
-A team will test the integration of a mobile app with four different payment providers. For EACH provider, the testers estimate the effort as follows:
+a) The test environment, including the payment sandbox, is available and configured<br>
+*Test environment, kể cả payment sandbox, đã sẵn sàng và được cấu hình*
 
-- Most optimistic: 6 person-hours
-- Most likely: 12 person-hours
-- Most pessimistic: 24 person-hours
+b) Every high-priority requirement has at least one passed test<br>
+*Mọi requirement priority cao đều có ít nhất một test đã pass*
 
-Using three-point estimation, what is the estimated total test effort for all four providers?
+c) No open defects with severity "critical" remain<br>
+*Không còn defect mở nào có severity "critical"*
 
-a) 13 person-hours
+d) The smoke test suite has passed on the build handed over for testing<br>
+*Bộ smoke test đã pass trên build được bàn giao để test*
 
-b) 48 person-hours
+e) Every regression test planned for the release runs automatically in the pipeline<br>
+*Mọi regression test dự kiến cho bản phát hành đều chạy tự động trong pipeline*
 
-c) 56 person-hours
+Select TWO options.<br>
+*Chọn HAI đáp án.*
 
-d) 52 person-hours
+<details><summary>Đáp án / Answer</summary>
 
-Select ONE option.
+**Đáp án: a, d** · K2 · FL-5.1.3
 
-**Câu 6**
+a) and d) are correct: an available environment is "availability of resources"; passed smoke tests are the initial quality level of the test object; both are entry criteria (syllabus 5.1.3).<br>
+*a) và d) đúng: môi trường sẵn sàng là "availability of resources"; smoke test pass là chất lượng ban đầu của test object; cả hai là entry criteria (syllabus 5.1.3).*
 
-Which of the following does the test pyramid model show?
+b) is wrong: requirements coverage by passed tests is a measure of thoroughness (coverage), which belongs to exit criteria.<br>
+*b) sai: mức phủ requirement bằng test đã pass là thước đo độ kỹ (coverage), thuộc exit criteria.*
 
-a) Tests can have different granularity; tests in the lower layers are small, isolated and fast
+c) is wrong: the number of unresolved defects is an exit criterion.<br>
+*c) sai: số defect chưa xử lý là exit criteria.*
 
-b) The order in which the test levels must be executed in a sequential development model
+e) is wrong: "all regression tests automated" is a yes / no completion criterion of exit criteria.<br>
+*e) sai: "mọi regression test đã automate" là tiêu chí có / không của exit criteria.*
 
-c) The priority of test cases, based on the risk level of the risks they cover
+Nguồn: CTFL v4.0.1, mục 5.1.3
+</details>
 
-d) Which test types are business facing and which are technology facing
+**Câu 4** · K2 · FL-5.1.3
 
-Select ONE option.
+The test manager of a pharmacy delivery app drafts the exit criteria for system testing. Which of the following is a binary (yes / no) completion criterion rather than a measure of thoroughness?<br>
+*Test manager của một app giao thuốc soạn exit criteria cho system testing. Tiêu chí nào sau đây là tiêu chí hoàn thành dạng nhị phân (có / không) chứ không phải thước đo độ kỹ (thoroughness)?*
 
-**Câu 7**
+a) At least 95 % of the requirements are covered by passed tests<br>
+*Ít nhất 95 % requirement được các test đã pass bao phủ*
 
-A team plans the following tests for a new travel booking app. Which of them belongs to the quadrant that is business facing and critiques the product?
+b) The planned static analysis of the source code has been performed<br>
+*Việc static analysis source code theo kế hoạch đã được thực hiện*
 
-a) Load testing of the flight search API with 2,000 concurrent users
+c) No more than five medium-severity defects remain unresolved<br>
+*Còn không quá năm defect severity trung bình chưa được xử lý*
 
-b) Component integration tests between the booking and the pricing components
+d) The defect density is below 0.5 defects per thousand lines of code<br>
+*Defect density dưới 0.5 defect trên một nghìn dòng code*
 
-c) Usability testing sessions in which real travellers use the new app
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-d) Example-based tests written together with the product owner from the acceptance criteria of each story
+<details><summary>Đáp án / Answer</summary>
 
-Select ONE option.
+**Đáp án: b** · K2 · FL-5.1.3
 
-**Câu 8**
+b) is correct: syllabus 5.1.3 divides typical exit criteria into measures of thoroughness and binary (yes / no) completion criteria; "the planned static testing has been performed" is a yes / no criterion.<br>
+*b) đúng: syllabus 5.1.3 chia exit criteria điển hình thành thước đo độ kỹ (thoroughness) và tiêu chí hoàn thành dạng có / không; "đã làm static testing theo kế hoạch" là tiêu chí có / không.*
 
-From iteration 3 onwards, a team uses the following extrapolation model, where E(n) is the estimated test effort and A(n) is the actual (measured) test effort of iteration n:
+a) is wrong: the coverage level achieved is a measure of thoroughness.<br>
+*a) sai: mức coverage đạt được là thước đo độ kỹ.*
 
-E(n) = (A(n−1) + A(n−2)) / 2
+c) is wrong: the number of unresolved defects is a measure of thoroughness.<br>
+*c) sai: số defect chưa xử lý là thước đo độ kỹ.*
 
-The table shows the data in person-days.
+d) is wrong: defect density is a measure of thoroughness.<br>
+*d) sai: defect density là thước đo độ kỹ.*
+
+Also remember (5.1.3): running out of time or budget can also be a valid exit criterion when the stakeholders have reviewed and accepted the risk of going live.<br>
+*Ghi nhớ thêm (5.1.3): hết thời gian hoặc ngân sách cũng có thể là exit criterion hợp lệ khi stakeholder đã xem xét và chấp nhận risk go-live.*
+
+Nguồn: CTFL v4.0.1, mục 5.1.3
+</details>
+
+**Câu 5** · K3 · FL-5.1.4
+
+A team will test the integration of a mobile app with four different payment providers. For EACH provider, the testers estimate the effort as follows:<br>
+*Một nhóm sẽ test việc tích hợp một app mobile với bốn nhà cung cấp dịch vụ thanh toán khác nhau. Cho MỖI nhà cung cấp, các tester ước lượng effort như sau:*
+
+- Most optimistic: 6 person-hours<br>
+  *Lạc quan nhất: 6 person-hour*
+
+- Most likely: 12 person-hours<br>
+  *Khả năng cao nhất: 12 person-hour*
+
+- Most pessimistic: 24 person-hours<br>
+  *Bi quan nhất: 24 person-hour*
+
+Using three-point estimation, what is the estimated total test effort for all four providers?<br>
+*Dùng three-point estimation, tổng test effort ước lượng cho cả bốn nhà cung cấp là bao nhiêu?*
+
+a) 13 person-hours<br>
+*13 person-hour*
+
+b) 48 person-hours<br>
+*48 person-hour*
+
+c) 56 person-hours<br>
+*56 person-hour*
+
+d) 52 person-hours<br>
+*52 person-hour*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: d** · K3 · FL-5.1.4
+
+d) is correct: E = (6 + 4 × 12 + 24) / 6 = 78 / 6 = 13 person-hours for one provider; 4 providers: 13 × 4 = 52 (syllabus 5.1.4).<br>
+*d) đúng: E = (6 + 4 × 12 + 24) / 6 = 78 / 6 = 13 person-hours cho một provider; 4 provider: 13 × 4 = 52 (syllabus 5.1.4).*
+
+a) is wrong: 13 is the result for one provider; it forgets to multiply by 4.<br>
+*a) sai: 13 là kết quả cho một provider, quên nhân 4.*
+
+b) is wrong: 48 = 12 × 4 uses only the most likely value.<br>
+*b) sai: 48 = 12 × 4, chỉ lấy most likely.*
+
+c) is wrong: 56 = the plain average (6 + 12 + 24) / 3 = 14, times 4.<br>
+*c) sai: 56 = trung bình cộng (6 + 12 + 24) / 3 = 14, nhân 4.*
+
+Nguồn: CTFL v4.0.1, mục 5.1.4
+</details>
+
+**Câu 6** · K1 · FL-5.1.6
+
+Which of the following does the test pyramid model show?<br>
+*Mô hình test pyramid cho thấy điều nào sau đây?*
+
+a) Tests can have different granularity; tests in the lower layers are small, isolated and fast<br>
+*Test có thể có granularity khác nhau; test ở các tầng thấp nhỏ, được cô lập và nhanh*
+
+b) The order in which the test levels must be executed in a sequential development model<br>
+*Thứ tự các test level phải được thực thi trong một mô hình phát triển tuần tự*
+
+c) The priority of test cases, based on the risk level of the risks they cover<br>
+*Độ ưu tiên của test case, dựa trên risk level của các rủi ro mà chúng bao phủ*
+
+d) Which test types are business facing and which are technology facing<br>
+*Test type nào là business facing và test type nào là technology facing*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: a** · K1 · FL-5.1.6
+
+a) is correct: the test pyramid shows that tests may have different granularity; the lower layers consist of small, isolated, fast tests (syllabus 5.1.6).<br>
+*a) đúng: test pyramid cho thấy test có granularity khác nhau; tầng thấp gồm test nhỏ, cô lập, nhanh (syllabus 5.1.6).*
+
+b) is wrong: the pyramid does not prescribe the order of executing test levels.<br>
+*b) sai: pyramid không quy định thứ tự chạy test level.*
+
+c) is wrong: risk-based priority is the topic of prioritization (5.1.5).<br>
+*c) sai: priority theo risk là chủ đề prioritization (5.1.5).*
+
+d) is wrong: business / technology facing is an axis of the testing quadrants (5.1.7).<br>
+*d) sai: business / technology facing là trục của testing quadrants (5.1.7).*
+
+Nguồn: CTFL v4.0.1, mục 5.1.6
+</details>
+
+**Câu 7** · K2 · FL-5.1.7
+
+A team plans the following tests for a new travel booking app. Which of them belongs to the quadrant that is business facing and critiques the product?<br>
+*Một nhóm lên kế hoạch các test sau cho một app đặt tour du lịch mới. Test nào thuộc quadrant business facing và critique the product?*
+
+a) Load testing of the flight search API with 2,000 concurrent users<br>
+*Load testing API tìm chuyến bay với 2,000 người dùng đồng thời*
+
+b) Component integration tests between the booking and the pricing components<br>
+*Component integration test giữa component đặt chỗ và component tính giá*
+
+c) Usability testing sessions in which real travellers use the new app<br>
+*Các phiên usability testing trong đó khách du lịch thật dùng app mới*
+
+d) Example-based tests written together with the product owner from the acceptance criteria of each story<br>
+*Các test dựa trên example, viết cùng product owner từ acceptance criteria của từng story*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: c** · K2 · FL-5.1.7
+
+c) is correct: usability testing belongs to Q3, business facing and critique the product (syllabus 5.1.7).<br>
+*c) đúng: usability testing thuộc Q3, business facing và critique the product (syllabus 5.1.7).*
+
+a) is wrong: load testing is non-functional, Q4.<br>
+*a) sai: load testing là non-functional, Q4.*
+
+b) is wrong: component integration tests belong to Q1.<br>
+*b) sai: component integration test thuộc Q1.*
+
+d) is wrong: examples and tests written from the acceptance criteria of stories belong to Q2 (business facing, support the team).<br>
+*d) sai: example và test viết từ acceptance criteria của story thuộc Q2 (business facing, support the team).*
+
+Nguồn: CTFL v4.0.1, mục 5.1.7
+</details>
+
+**Câu 8** · K3 · FL-5.1.4
+
+From iteration 3 onwards, a team uses the following extrapolation model, where E(n) is the estimated test effort and A(n) is the actual (measured) test effort of iteration n:<br>
+*Từ iteration 3 trở đi, một nhóm dùng mô hình ngoại suy sau, trong đó E(n) là test effort ước lượng và A(n) là test effort thực tế (đo được) của iteration n:*
+
+E(n) = (A(n−1) + A(n−2)) / 2<br>
+*E(n) = (A(n−1) + A(n−2)) / 2*
+
+The table shows the data in person-days.<br>
+*Bảng cho biết dữ liệu tính bằng person-day.*
 
 | Iteration | Estimated effort | Actual effort |
 |---|---|---|
@@ -420,21 +611,47 @@ The table shows the data in person-days.
 | 4 | 24 | 30 |
 | 5 | 25.5 | 24 |
 
-What is the estimated test effort for iteration 6?
+What is the estimated test effort for iteration 6?<br>
+*Test effort ước lượng cho iteration 6 là bao nhiêu?*
 
-a) 24 person-days
+a) 24 person-days<br>
+*24 person-day*
 
-b) 24.75 person-days
+b) 24.75 person-days<br>
+*24.75 person-day*
 
-c) 25 person-days
+c) 25 person-days<br>
+*25 person-day*
 
-d) 27 person-days
+d) 27 person-days<br>
+*27 person-day*
 
-Select ONE option.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Câu 9**
+<details><summary>Đáp án / Answer</summary>
 
-The table shows test cases of an online learning platform, their priorities (1 = highest) and their dependencies.
+**Đáp án: d** · K3 · FL-5.1.4
+
+d) is correct: E(6) = (A(5) + A(4)) / 2 = (24 + 30) / 2 = 27, using the actual effort (syllabus 5.1.4, extrapolation).<br>
+*d) đúng: E(6) = (A(5) + A(4)) / 2 = (24 + 30) / 2 = 27, dùng effort thực tế (syllabus 5.1.4, extrapolation).*
+
+a) is wrong: 24 is only the actual effort of iteration 5.<br>
+*a) sai: 24 chỉ là effort thực tế của iteration 5.*
+
+b) is wrong: 24.75 = (25.5 + 24) / 2 uses the estimated values E instead of the actual values A.<br>
+*b) sai: 24,75 = (25,5 + 24) / 2, dùng số ước lượng E thay vì số thực tế A.*
+
+c) is wrong: 25 = (21 + 30 + 24) / 3 takes three iterations, while the model uses only two.<br>
+*c) sai: 25 = (21 + 30 + 24) / 3, lấy ba iteration trong khi mô hình chỉ dùng hai.*
+
+Nguồn: CTFL v4.0.1, mục 5.1.4
+</details>
+
+**Câu 9** · K3 · FL-5.1.5
+
+The table shows test cases of an online learning platform, their priorities (1 = highest) and their dependencies.<br>
+*Bảng cho biết các test case của một nền tảng học trực tuyến, độ ưu tiên của chúng (1 = cao nhất) và các phụ thuộc.*
 
 | Test case | Description | Priority | Depends on |
 |---|---|---|---|
@@ -445,21 +662,47 @@ The table shows test cases of an online learning platform, their priorities (1 =
 | T5 | Log in | 3 | T2 |
 | T6 | Change language | 3 | none |
 
-Which test case will be executed FOURTH?
+Which test case will be executed FOURTH?<br>
+*Test case nào sẽ được thực thi THỨ TƯ?*
 
-a) T1
+a) T1<br>
+*T1*
 
-b) T3
+b) T3<br>
+*T3*
 
-c) T4
+c) T4<br>
+*T4*
 
-d) T5
+d) T5<br>
+*T5*
 
-Select ONE option.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Câu 10**
+<details><summary>Đáp án / Answer</summary>
 
-A tester orders five test cases of a concert ticketing system using additional coverage prioritization. An "X" marks a requirement that the test case covers.
+**Đáp án: a** · K3 · FL-5.1.5
+
+a) is correct: T3 (priority 1) needs T5, and T5 needs T2; run T2 → T5 → T3 first, then T1 (priority 2) is the fourth test; after that T4 and T6 (priority 3) (syllabus 5.1.5).<br>
+*a) đúng: T3 (priority 1) cần T5, T5 cần T2; chạy T2 → T5 → T3 trước, rồi T1 (priority 2) là test thứ tư; sau đó T4 và T6 (priority 3) (syllabus 5.1.5).*
+
+b) is wrong: T3 is in third position; only if T1 is run first, in the "take the highest-priority test that can run now" manner, does T3 fall to fourth, delaying the priority 1 test.<br>
+*b) sai: T3 ở vị trí thứ ba; nếu chạy T1 trước theo kiểu "lấy test priority cao nhất đang chạy được" thì T3 mới rơi vào vị trí thứ tư, làm chậm test priority 1.*
+
+c) is wrong: T4 is priority 3 and runs after T1.<br>
+*c) sai: T4 priority 3, chạy sau T1.*
+
+d) is wrong: T5 is in second position.<br>
+*d) sai: T5 ở vị trí thứ hai.*
+
+Nguồn: CTFL v4.0.1, mục 5.1.5
+</details>
+
+**Câu 10** · K3 · FL-5.1.5
+
+A tester orders five test cases of a concert ticketing system using additional coverage prioritization. An "X" marks a requirement that the test case covers.<br>
+*Một tester sắp thứ tự năm test case của một hệ thống bán vé hòa nhạc bằng additional coverage prioritization. Dấu "X" đánh dấu requirement mà test case bao phủ.*
 
 | Test case | R1 | R2 | R3 | R4 | R5 | R6 | R7 | R8 |
 |---|---|---|---|---|---|---|---|---|
@@ -469,20 +712,44 @@ A tester orders five test cases of a concert ticketing system using additional c
 | TC4 | | | X | | | | | X |
 | TC5 | | | | | | X | | |
 
-Which test case will be executed THIRD?
+Which test case will be executed THIRD?<br>
+*Test case nào sẽ được thực thi THỨ BA?*
 
-a) TC2
+a) TC2<br>
+*TC2*
 
-b) TC3
+b) TC3<br>
+*TC3*
 
-c) TC4
+c) TC4<br>
+*TC4*
 
-d) TC5
+d) TC5<br>
+*TC5*
 
-Select ONE option.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: c** · K3 · FL-5.1.5
+
+c) is correct: TC1 has the highest coverage (4), so it runs first, leaving R5–R8 uncovered; round 2: TC3 adds 3 (R5, R6, R7), TC2, TC4 and TC5 add 1 each, so TC3 is chosen; R8 remains; round 3: only TC4 adds R8, so TC4 runs third (syllabus 5.1.5, additional coverage).<br>
+*c) đúng: TC1 phủ nhiều nhất (4) nên chạy đầu, còn chưa phủ R5–R8; lượt 2: TC3 thêm 3 (R5, R6, R7), TC2, TC4, TC5 mỗi test thêm 1, chọn TC3; còn R8; lượt 3: chỉ TC4 thêm được R8, nên TC4 chạy thứ ba (syllabus 5.1.5, additional coverage).*
+
+a) is wrong: TC2 has a total coverage of 3 (equal to TC3), so it is easy to choose if you order by total only; with additional coverage it adds only R5 after TC1, and 0 after TC3.<br>
+*a) sai: TC2 có tổng coverage 3 (bằng TC3) nên dễ bị chọn nếu chỉ xếp theo tổng; theo additional coverage, sau TC1 nó chỉ thêm R5, sau TC3 thì thêm 0.*
+
+b) is wrong: TC3 runs second.<br>
+*b) sai: TC3 chạy thứ hai.*
+
+d) is wrong: TC5 covers only R6, already covered by TC3, so it adds 0.<br>
+*d) sai: TC5 chỉ phủ R6, đã được TC3 phủ, thêm 0.*
+
+Nguồn: CTFL v4.0.1, mục 5.1.5
+</details>
+
+<details><summary>Bảng đáp án / Answer key</summary>
 
 | Câu | Đáp án | LO |
 |---|---|---|
@@ -496,77 +763,6 @@ Select ONE option.
 | 8 | d | FL-5.1.4 (K3) |
 | 9 | a | FL-5.1.5 (K3) |
 | 10 | c | FL-5.1.5 (K3) |
-
-**Câu 1: d**
-
-- Vì sao đúng: independence of testing và test technique là thành phần của test approach (syllabus 5.1.1).
-- a) sai: hình thức, tần suất, mẫu báo cáo thuộc phần communication.
-- b) sai: vai trò và nhu cầu đào tạo thuộc phần stakeholders.
-- c) sai: thuộc budget và schedule.
-
-**Câu 2: c**
-
-- Vì sao đúng: tham gia viết user story và acceptance criteria test được cho các story của bản phát hành là việc của tester ở release planning (syllabus 5.1.2).
-- a) sai: chia story thành task (nhất là task test) thuộc iteration planning.
-- b) sai: ước lượng effort cho mọi task test thuộc iteration planning; ở release planning tester ước lượng effort gắn với user story.
-- d) sai: risk analysis *chi tiết* của story đã vào iteration thuộc iteration planning; release planning làm project và quality risk analysis ở mức release.
-
-**Câu 3: a, d**
-
-- Vì sao đúng: môi trường sẵn sàng là "availability of resources"; smoke test pass là chất lượng ban đầu của test object; cả hai là entry criteria (syllabus 5.1.3).
-- b) sai: mức phủ requirement bằng test đã pass là thước đo độ kỹ (coverage), thuộc exit criteria.
-- c) sai: số defect chưa xử lý là exit criteria.
-- e) sai: "mọi regression test đã automate" là tiêu chí có / không của exit criteria.
-
-**Câu 4: b**
-
-- Vì sao đúng: syllabus 5.1.3 chia exit criteria điển hình thành thước đo độ kỹ (thoroughness) và tiêu chí hoàn thành dạng có / không; "đã làm static testing theo kế hoạch" là tiêu chí có / không.
-- a) sai: mức coverage đạt được là thước đo độ kỹ.
-- c) sai: số defect chưa xử lý là thước đo độ kỹ.
-- d) sai: defect density là thước đo độ kỹ.
-- Ghi nhớ thêm (5.1.3): hết thời gian hoặc ngân sách cũng có thể là exit criterion hợp lệ khi stakeholder đã xem xét và chấp nhận risk go-live.
-
-**Câu 5: d**
-
-- Vì sao đúng: E = (6 + 4 × 12 + 24) / 6 = 78 / 6 = 13 person-hours cho một provider; 4 provider: 13 × 4 = 52 (syllabus 5.1.4).
-- a) sai: 13 là kết quả cho một provider, quên nhân 4.
-- b) sai: 48 = 12 × 4, chỉ lấy most likely.
-- c) sai: 56 = trung bình cộng (6 + 12 + 24) / 3 = 14, nhân 4.
-
-**Câu 6: a**
-
-- Vì sao đúng: test pyramid cho thấy test có granularity khác nhau; tầng thấp gồm test nhỏ, cô lập, nhanh (syllabus 5.1.6).
-- b) sai: pyramid không quy định thứ tự chạy test level.
-- c) sai: priority theo risk là chủ đề prioritization (5.1.5).
-- d) sai: business / technology facing là trục của testing quadrants (5.1.7).
-
-**Câu 7: c**
-
-- Vì sao đúng: usability testing thuộc Q3, business facing và critique the product (syllabus 5.1.7).
-- a) sai: load testing là non-functional, Q4.
-- b) sai: component integration test thuộc Q1.
-- d) sai: example và test viết từ acceptance criteria của story thuộc Q2 (business facing, support the team).
-
-**Câu 8: d**
-
-- Vì sao đúng: E(6) = (A(5) + A(4)) / 2 = (24 + 30) / 2 = 27, dùng effort thực tế (syllabus 5.1.4, extrapolation).
-- a) sai: 24 chỉ là effort thực tế của iteration 5.
-- b) sai: 24,75 = (25,5 + 24) / 2, dùng số ước lượng E thay vì số thực tế A.
-- c) sai: 25 = (21 + 30 + 24) / 3, lấy ba iteration trong khi mô hình chỉ dùng hai.
-
-**Câu 9: a**
-
-- Vì sao đúng: T3 (priority 1) cần T5, T5 cần T2; chạy T2 → T5 → T3 trước, rồi T1 (priority 2) là test thứ tư; sau đó T4 và T6 (priority 3) (syllabus 5.1.5).
-- b) sai: T3 ở vị trí thứ ba; nếu chạy T1 trước theo kiểu "lấy test priority cao nhất đang chạy được" thì T3 mới rơi vào vị trí thứ tư, làm chậm test priority 1.
-- c) sai: T4 priority 3, chạy sau T1.
-- d) sai: T5 ở vị trí thứ hai.
-
-**Câu 10: c**
-
-- Vì sao đúng: TC1 phủ nhiều nhất (4) nên chạy đầu, còn chưa phủ R5–R8; lượt 2: TC3 thêm 3 (R5, R6, R7), TC2, TC4, TC5 mỗi test thêm 1, chọn TC3; còn R8; lượt 3: chỉ TC4 thêm được R8, nên TC4 chạy thứ ba (syllabus 5.1.5, additional coverage).
-- a) sai: TC2 có tổng coverage 3 (bằng TC3) nên dễ bị chọn nếu chỉ xếp theo tổng; theo additional coverage, sau TC1 nó chỉ thêm R5, sau TC3 thì thêm 0.
-- b) sai: TC3 chạy thứ hai.
-- d) sai: TC5 chỉ phủ R6, đã được TC3 phủ, thêm 0.
 
 </details>
 

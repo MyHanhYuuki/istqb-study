@@ -2,8 +2,11 @@
 
 Giáo án buổi 9: nửa sau chương 5 (risk level, project và product risk, ảnh hưởng của risk analysis, cách ứng phó risk, metrics, test report, truyền đạt tình trạng test, configuration management, defect report) và ôn tổng chương 5.
 
-- **Learning objective**: FL-5.2.1 → FL-5.5.1 (K1 2 · K2 6 · K3 1)
-- **Thời lượng**: ≈ 120 phút
+- **Chứng chỉ**: CTFL v4.0.1
+- **Chương**: 5
+- **LO**: FL-5.2.1 → FL-5.5.1 (K1 2 · K2 6 · K3 1)
+- **Loại**: lý thuyết
+- **Thời gian**: ≈ 120 phút
 - **Số câu trong đề liên quan**: 4–5 câu ở mỗi đề mẫu A–D (nằm trong câu 34–38), luôn có câu 37 về configuration management và câu 38 (K3) về defect report
 - **Chuẩn bị**: [lý thuyết chương 5](../ly-thuyet/ch05-quan-ly-hoat-dong-test.md) · [tóm tắt 1 trang chương 5](../on-tap-nhanh/tom-tat-1-trang.md#chương-5-managing-the-test-activities-9-câu-k1-1--k2-5--k3-3) · [công thức mục 8](../on-tap-nhanh/cong-thuc.md#8-risk-level) · [sổ tay lỗi sai](../so-tay-loi-sai.md)
 
@@ -92,7 +95,9 @@ Theo syllabus CTFL v4.0.1 mục 5.2.2, hai khái niệm này trả lời hai câ
 **Mẹo nhận ra trong đề thi:**
 - Đề nói "delay", "estimate", "cost cutting", "staff", "skills", "conflict", "supplier", "scope creep", "tool support" → **project risk**.
 - Đề nói "calculation", "response time", "architecture", "algorithm", "user experience", "security vulnerability" → **product risk**.
-- Câu tự hỏi (kinh nghiệm): nếu risk xảy ra, ai chịu trước, quản lý dự án (trễ, đội chi phí) hay người dùng sản phẩm (chạy sai, chậm, lộ dữ liệu)?
+
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** Câu tự hỏi: nếu risk xảy ra, ai chịu trước, quản lý dự án (trễ, đội chi phí) hay người dùng sản phẩm (chạy sai, chậm, lộ dữ liệu)?
+
 - **Bẫy:** đề mẫu D câu 35 (chọn hai) trộn ba project risk (scope creep và tool hỗ trợ kém thuộc nhóm technical, cắt chi phí thuộc nhóm organizational) với hai product risk (kiến trúc kém, response time quá dài); chỉ hai cái sau là product risk.
 
 Nguồn: Syllabus CTFL v4.0.1, mục 5.2.2; đề mẫu D câu 35.
@@ -309,128 +314,334 @@ Bước 4, cách đề hỏi: nếu bản nháp thiếu dòng "Test object, envi
 
 Bấm 15 phút, làm hết rồi mới mở đáp án.
 
-**Câu 1**
+**Câu 1** · K1 · FL-5.2.1
 
-Two product risks of a car rental website have been assessed:
+Two product risks of a car rental website have been assessed:<br>
+*Hai product risk của một website cho thuê xe đã được đánh giá:*
 
-- Risk X: likelihood 40 %, impact $25,000
-- Risk Y: likelihood 10 %, impact $90,000
+- Risk X: likelihood 40 %, impact $25,000<br>
+  *Risk X: likelihood 40 %, impact $25,000*
 
-Which of the following statements is correct?
+- Risk Y: likelihood 10 %, impact $90,000<br>
+  *Risk Y: likelihood 10 %, impact $90,000*
 
-a) Risk Y, because a larger impact always gives a larger risk level
+Which of the following statements is correct?<br>
+*Phát biểu nào sau đây là đúng?*
 
-b) Risk X has the higher risk level
+a) Risk Y, because a larger impact always gives a larger risk level<br>
+*Risk Y, vì impact lớn hơn luôn cho risk level lớn hơn*
 
-c) Both risks have the same risk level
+b) Risk X has the higher risk level<br>
+*Risk X có risk level cao hơn*
 
-d) The risk levels cannot be compared without a qualitative risk matrix
+c) Both risks have the same risk level<br>
+*Hai risk có cùng risk level*
 
-Select ONE option.
+d) The risk levels cannot be compared without a qualitative risk matrix<br>
+*Không thể so sánh risk level nếu không có risk matrix định tính*
 
-**Câu 2**
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-A test manager prepares a daily dashboard for a release. Which of the following figures on the dashboard is a test progress metric?
+<details><summary>Đáp án / Answer</summary>
 
-a) The mean time to failure measured during a 72-hour endurance run
+**Đáp án: b** · K1 · FL-5.2.1
 
-b) The percentage of all known defects that were found by testing before release
+b) is correct: X = 0.4 × 25 000 = 10 000; Y = 0.1 × 90 000 = 9 000; X is higher (syllabus 5.2.1, quantitative approach in 5.2.3).<br>
+*b) đúng: X = 0,4 × 25 000 = 10 000; Y = 0,1 × 90 000 = 9 000; X cao hơn (syllabus 5.2.1, cách định lượng ở 5.2.3).*
 
-c) The remaining risk level of the ten highest product risks
+a) is wrong: the risk level also depends on the likelihood; a larger impact alone is not enough to conclude.<br>
+*a) sai: risk level phụ thuộc cả likelihood; impact lớn hơn chưa đủ để kết luận.*
 
-d) 184 of the 230 planned test cases executed, 46 not yet run
+c) is wrong: 10 000 is not 9 000.<br>
+*c) sai: 10 000 khác 9 000.*
 
-Select ONE option.
+d) is wrong: a risk matrix is the qualitative approach; with numbers available, the quantitative approach can be used.<br>
+*d) sai: risk matrix là cách định tính; đã có số thì tính định lượng được.*
 
-**Câu 3**
+Nguồn: CTFL v4.0.1, mục 5.2.1
+</details>
 
-The following risks were identified in a risk workshop for a ride-hailing app. Which TWO of them should be recorded as PROJECT risks?
+**Câu 2** · K1 · FL-5.3.1
 
-a) The fare may be rounded incorrectly for trips that start before and end after midnight
+A test manager prepares a daily dashboard for a release. Which of the following figures on the dashboard is a test progress metric?<br>
+*Một test manager chuẩn bị dashboard hằng ngày cho một bản phát hành. Con số nào sau đây trên dashboard là một test progress metric?*
 
-b) The supplier of the map data may go out of business before the contract ends
+a) The mean time to failure measured during a 72-hour endurance run<br>
+*Mean time to failure đo được trong một lần chạy bền bỉ (endurance) 72 giờ*
 
-c) The app may need more than 5 seconds to show nearby drivers at peak hours
+b) The percentage of all known defects that were found by testing before release<br>
+*Tỉ lệ phần trăm trong tổng số defect đã biết được testing tìm ra trước khi phát hành*
 
-d) New requirements keep being added while the delivery date stays unchanged
+c) The remaining risk level of the ten highest product risks<br>
+*Risk level còn lại của mười product risk cao nhất*
 
-e) The location of drivers may be visible to unauthorized users
+d) 184 of the 230 planned test cases executed, 46 not yet run<br>
+*184 trên 230 test case dự kiến đã được thực thi, 46 chưa chạy*
 
-Select TWO options.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Câu 4**
+<details><summary>Đáp án / Answer</summary>
 
-Product risk analysis for a banking app rated the currency conversion of international transfers as the highest risk. Which of the following decisions is a DIRECT result of this analysis on the thoroughness and the scope of testing?
+**Đáp án: d** · K1 · FL-5.3.1
 
-a) Testing the currency conversion early with decision table testing and boundary value analysis, with a higher coverage target than for other features
+d) is correct: the number of test cases executed / not yet run is a test progress metric (syllabus 5.3.1).<br>
+*d) đúng: số test case đã chạy / chưa chạy là test progress metric (syllabus 5.3.1).*
 
-b) Checking at each iteration review whether the mitigation actions for this risk have been effective
+a) is wrong: mean time to failure is a product quality metric.<br>
+*a) sai: mean time to failure là product quality metric.*
 
-c) Buying insurance against financial losses caused by conversion errors
+b) is wrong: the percentage of defects found before release is the defect detection percentage, a defect metric.<br>
+*b) sai: tỉ lệ defect tìm được trước release là defect detection percentage, một defect metric.*
 
-d) Listing the risk as unmitigated in the test completion report
+c) is wrong: the remaining risk level is the residual risk level, a risk metric.<br>
+*c) sai: risk level còn lại là residual risk level, một risk metric.*
 
-Select ONE option.
+Nguồn: CTFL v4.0.1, mục 5.3.1
+</details>
 
-**Câu 5**
+**Câu 3** · K2 · FL-5.2.2
 
-A new tax calculation module will go live on 1 January. The team prepares a switch that allows reverting to the previous module, and a manual correction procedure, to be used if failures occur in production. Which type of response to the product risk is this?
+The following risks were identified in a risk workshop for a ride-hailing app. Which TWO of them should be recorded as PROJECT risks?<br>
+*Các rủi ro sau được nhận diện trong một buổi workshop rủi ro cho một app gọi xe. HAI rủi ro nào nên được ghi nhận là PROJECT risk?*
 
-a) Risk mitigation by testing
+a) The fare may be rounded incorrectly for trips that start before and end after midnight<br>
+*Tiền cước có thể bị làm tròn sai cho các chuyến bắt đầu trước và kết thúc sau nửa đêm*
 
-b) Risk acceptance
+b) The supplier of the map data may go out of business before the contract ends<br>
+*Nhà cung cấp dữ liệu bản đồ có thể phá sản trước khi hợp đồng kết thúc*
 
-c) Contingency plan
+c) The app may need more than 5 seconds to show nearby drivers at peak hours<br>
+*App có thể mất hơn 5 giây để hiển thị tài xế gần đó vào giờ cao điểm*
 
-d) Risk transfer
+d) New requirements keep being added while the delivery date stays unchanged<br>
+*Requirement mới liên tục được thêm vào trong khi ngày giao hàng không đổi*
 
-Select ONE option.
+e) The location of drivers may be visible to unauthorized users<br>
+*Vị trí của tài xế có thể bị người dùng không có quyền nhìn thấy*
 
-**Câu 6**
+Select TWO options.<br>
+*Chọn HAI đáp án.*
 
-Which of the following is MOST appropriate content for the test completion report of release 4.0 of a booking system?
+<details><summary>Đáp án / Answer</summary>
 
-a) The test activities scheduled for the coming week
+**Đáp án: b, d** · K2 · FL-5.2.2
 
-b) The step-by-step reproduction of each defect found during the release
+b) and d) are correct: a supplier going out of business is a supplier issue; requirements keep being added while the date stays the same is scope creep (a technical issue); both are project risks (syllabus 5.2.2).<br>
+*b) và d) đúng: nhà cung cấp phá sản là vấn đề nhà cung cấp; yêu cầu thêm mãi mà hạn không đổi là scope creep (vấn đề kỹ thuật); cả hai là project risk (syllabus 5.2.2).*
 
-c) The detailed test procedures used for regression testing
+a) is wrong: an incorrect calculation is a product risk.<br>
+*a) sai: tính sai là product risk.*
 
-d) Lessons learned, together with the risks not mitigated and the defects not fixed
+c) is wrong: a slow response time is a product risk.<br>
+*c) sai: response time chậm là product risk.*
 
-Select ONE option.
+e) is wrong: a security vulnerability is a product risk.<br>
+*e) sai: lỗ hổng bảo mật là product risk.*
 
-**Câu 7**
+Nguồn: CTFL v4.0.1, mục 5.2.2
+</details>
 
-A company develops software for medical devices. Regulatory standards require evidence of the status of testing to be provided to an external auditor. Which way of communicating the status of testing is MOST appropriate for this purpose?
+**Câu 4** · K2 · FL-5.2.3
 
-a) Verbal updates in the daily stand-up meeting
+Product risk analysis for a banking app rated the currency conversion of international transfers as the highest risk. Which of the following decisions is a DIRECT result of this analysis on the thoroughness and the scope of testing?<br>
+*Product risk analysis cho một app ngân hàng đánh giá việc quy đổi tiền tệ của các lệnh chuyển tiền quốc tế là rủi ro cao nhất. Quyết định nào sau đây là kết quả TRỰC TIẾP của phân tích này lên độ kỹ và phạm vi testing?*
 
-b) Formal test reports that follow a defined template
+a) Testing the currency conversion early with decision table testing and boundary value analysis, with a higher coverage target than for other features<br>
+*Test phần quy đổi tiền tệ sớm bằng decision table testing và boundary value analysis, với mục tiêu coverage cao hơn các tính năng khác*
 
-c) Chat messages in the team channel
+b) Checking at each iteration review whether the mitigation actions for this risk have been effective<br>
+*Kiểm tra ở mỗi buổi iteration review xem các biện pháp giảm thiểu cho rủi ro này có hiệu quả không*
 
-d) A burn-down chart on the team board
+c) Buying insurance against financial losses caused by conversion errors<br>
+*Mua bảo hiểm cho các thiệt hại tài chính do lỗi quy đổi*
 
-Select ONE option.
+d) Listing the risk as unmitigated in the test completion report<br>
+*Ghi rủi ro là chưa được giảm thiểu trong test completion report*
 
-**Câu 8**
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-A payroll team stores its test scripts, test data and the application builds in a version control system and baselines them for each release. A tester reviews the test log of last night's run. Which benefit of configuration management does the tester rely on?
+<details><summary>Đáp án / Answer</summary>
 
-a) Each entry in the log refers to a uniquely identified version of the test script and of the build it was run against
+**Đáp án: a** · K2 · FL-5.2.3
 
-b) After the baseline, any tester may change the test scripts directly without going through change control
+a) is correct: the results of risk analysis decide the techniques, the coverage to achieve and the order of testing, that is, the thoroughness and the scope (syllabus 5.2.3).<br>
+*a) đúng: kết quả risk analysis quyết định technique, coverage cần đạt và thứ tự test, tức độ kỹ và scope (syllabus 5.2.3).*
 
-c) Each failure in the log has already been given a priority to fix
+b) is wrong: checking whether mitigation actions are effective is risk monitoring, part of risk control (5.2.4).<br>
+*b) sai: kiểm tra mitigation có hiệu quả là risk monitoring, thuộc risk control (5.2.4).*
 
-d) The test scripts no longer need maintenance when the payroll rules change
+c) is wrong: buying insurance is risk transfer, a response option, not an influence on the test scope.<br>
+*c) sai: mua bảo hiểm là risk transfer, một cách ứng phó, không phải ảnh hưởng tới scope test.*
 
-Select ONE option.
+d) is wrong: recording it in the completion report is reporting (5.3.2).<br>
+*d) sai: ghi vào completion report là báo cáo (5.3.2).*
 
-**Câu 9**
+Nguồn: CTFL v4.0.1, mục 5.2.3
+</details>
 
-Requirement REQ-LP-3 of an online shop states: "Members receive 2 loyalty points for every full 100.00 spent." A tester writes the following defect report draft.
+**Câu 5** · K2 · FL-5.2.4
+
+A new tax calculation module will go live on 1 January. The team prepares a switch that allows reverting to the previous module, and a manual correction procedure, to be used if failures occur in production. Which type of response to the product risk is this?<br>
+*Một module tính thuế mới sẽ go-live vào ngày 1 tháng 1. Nhóm chuẩn bị một công tắc cho phép quay về module cũ, và một thủ tục sửa thủ công, để dùng nếu có failure trên production. Đây là loại phản ứng nào với product risk?*
+
+a) Risk mitigation by testing<br>
+*Giảm thiểu rủi ro bằng testing (risk mitigation by testing)*
+
+b) Risk acceptance<br>
+*Chấp nhận rủi ro (risk acceptance)*
+
+c) Contingency plan<br>
+*Kế hoạch dự phòng (contingency plan)*
+
+d) Risk transfer<br>
+*Chuyển giao rủi ro (risk transfer)*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: c** · K2 · FL-5.2.4
+
+c) is correct: preparing a fallback to use when the risk actually occurs is a contingency plan (syllabus 5.2.4).<br>
+*c) đúng: chuẩn bị phương án dùng khi risk thật sự xảy ra là contingency plan (syllabus 5.2.4).*
+
+a) is wrong: no test activity is mentioned.<br>
+*a) sai: không có hoạt động test nào được nêu.*
+
+b) is wrong: acceptance means doing nothing more.<br>
+*b) sai: acceptance là không làm gì thêm.*
+
+d) is wrong: transfer moves the consequences to another party (insurance, contract).<br>
+*d) sai: transfer chuyển hậu quả sang bên khác (bảo hiểm, hợp đồng).*
+
+Nguồn: CTFL v4.0.1, mục 5.2.4
+</details>
+
+**Câu 6** · K2 · FL-5.3.2
+
+Which of the following is MOST appropriate content for the test completion report of release 4.0 of a booking system?<br>
+*Nội dung nào sau đây PHÙ HỢP NHẤT cho test completion report của release 4.0 của một hệ thống đặt chỗ?*
+
+a) The test activities scheduled for the coming week<br>
+*Các hoạt động test dự kiến cho tuần tới*
+
+b) The step-by-step reproduction of each defect found during the release<br>
+*Các bước tái hiện từng defect tìm thấy trong release*
+
+c) The detailed test procedures used for regression testing<br>
+*Các test procedure chi tiết dùng cho regression testing*
+
+d) Lessons learned, together with the risks not mitigated and the defects not fixed<br>
+*Bài học kinh nghiệm, cùng với các rủi ro chưa được giảm thiểu và các defect chưa được sửa*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: d** · K2 · FL-5.3.2
+
+d) is correct: lessons learned, unmitigated risks and unfixed defects are content of the test completion report (syllabus 5.3.2).<br>
+*d) đúng: bài học kinh nghiệm, risk chưa giảm, defect chưa sửa là nội dung của test completion report (syllabus 5.3.2).*
+
+a) is wrong: the testing planned for the next period belongs to the test progress report.<br>
+*a) sai: việc test dự kiến cho giai đoạn tới thuộc test progress report.*
+
+b) is wrong: the reproduction steps of each defect belong to the defect report.<br>
+*b) sai: bước tái hiện từng defect thuộc defect report.*
+
+c) is wrong: test procedures are testware, not report content.<br>
+*c) sai: test procedure là testware, không phải nội dung báo cáo.*
+
+Nguồn: CTFL v4.0.1, mục 5.3.2
+</details>
+
+**Câu 7** · K2 · FL-5.3.3
+
+A company develops software for medical devices. Regulatory standards require evidence of the status of testing to be provided to an external auditor. Which way of communicating the status of testing is MOST appropriate for this purpose?<br>
+*Một công ty phát triển phần mềm cho thiết bị y tế. Các tiêu chuẩn pháp lý yêu cầu cung cấp bằng chứng về tình trạng test cho một kiểm toán viên bên ngoài. Cách truyền đạt tình trạng test nào PHÙ HỢP NHẤT cho mục đích này?*
+
+a) Verbal updates in the daily stand-up meeting<br>
+*Cập nhật bằng lời trong buổi daily stand-up*
+
+b) Formal test reports that follow a defined template<br>
+*Các test report chính thức theo một mẫu đã định nghĩa*
+
+c) Chat messages in the team channel<br>
+*Tin nhắn chat trong kênh của nhóm*
+
+d) A burn-down chart on the team board<br>
+*Một burn-down chart trên bảng của nhóm*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: b** · K2 · FL-5.3.3
+
+b) is correct: the means of communication also depends on regulatory standards; evidence for an external auditor needs formal reports following a template (syllabus 5.3.3).<br>
+*b) đúng: cách truyền đạt tùy cả quy định pháp lý (regulatory standards); bằng chứng cho auditor bên ngoài cần báo cáo chính thức theo mẫu (syllabus 5.3.3).*
+
+a) is wrong: verbal updates leave no evidence.<br>
+*a) sai: nói miệng không để lại bằng chứng.*
+
+c) is wrong: chat is an informal channel within the team.<br>
+*c) sai: chat là kênh không chính thức trong team.*
+
+d) is wrong: a burn-down chart lets the team track the remaining work; it is not evidence for an auditor.<br>
+*d) sai: burn-down chart cho team theo dõi việc còn lại, không phải bằng chứng cho auditor.*
+
+Nguồn: CTFL v4.0.1, mục 5.3.3
+</details>
+
+**Câu 8** · K2 · FL-5.4.1
+
+A payroll team stores its test scripts, test data and the application builds in a version control system and baselines them for each release. A tester reviews the test log of last night's run. Which benefit of configuration management does the tester rely on?<br>
+*Một nhóm tính lương lưu test script, test data và các build của ứng dụng trong một hệ thống quản lý phiên bản và tạo baseline cho mỗi release. Một tester xem lại test log của lần chạy đêm qua. Tester đang dựa vào lợi ích nào của configuration management?*
+
+a) Each entry in the log refers to a uniquely identified version of the test script and of the build it was run against<br>
+*Mỗi mục trong log tham chiếu tới một phiên bản được định danh duy nhất của test script và của build mà nó đã chạy trên đó*
+
+b) After the baseline, any tester may change the test scripts directly without going through change control<br>
+*Sau khi có baseline, tester nào cũng có thể sửa trực tiếp test script mà không cần qua change control*
+
+c) Each failure in the log has already been given a priority to fix<br>
+*Mỗi failure trong log đã được gán sẵn độ ưu tiên sửa*
+
+d) The test scripts no longer need maintenance when the payroll rules change<br>
+*Test script không còn cần bảo trì khi quy tắc tính lương thay đổi*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: a** · K2 · FL-5.4.1
+
+a) is correct: configuration management uniquely identifies and version-controls every configuration item, including test items, and ensures that testware references the right versions unambiguously (syllabus 5.4).<br>
+*a) đúng: CM định danh duy nhất, quản lý phiên bản mọi configuration item, kể cả test item, và bảo đảm testware tham chiếu rõ ràng tới đúng phiên bản (syllabus 5.4).*
+
+b) is wrong: a baselined item can be changed only through formal change control.<br>
+*b) sai: item đã baseline chỉ đổi qua change control chính thức.*
+
+c) is wrong: the priority to fix is a field of the defect report, part of defect management.<br>
+*c) sai: priority để sửa là trường của defect report, thuộc defect management.*
+
+d) is wrong: configuration management does not remove the need to maintain test scripts when requirements change.<br>
+*d) sai: CM không loại bỏ việc bảo trì test script khi requirement đổi.*
+
+Nguồn: CTFL v4.0.1, mục 5.4
+</details>
+
+**Câu 9** · K3 · FL-5.5.1
+
+Requirement REQ-LP-3 of an online shop states: "Members receive 2 loyalty points for every full 100.00 spent." A tester writes the following defect report draft.<br>
+*Requirement REQ-LP-3 của một cửa hàng trực tuyến ghi: "Hội viên nhận 2 điểm thưởng cho mỗi 100.00 chi tiêu trọn vẹn." Một tester viết bản nháp defect report sau.*
 
 | Field | Content |
 |---|---|
@@ -443,21 +654,47 @@ Requirement REQ-LP-3 of an online shop states: "Members receive 2 loyalty points
 | Severity | Medium |
 | Status | Open |
 
-Which information is MOST important to add so that the developer can resolve the defect?
+Which information is MOST important to add so that the developer can resolve the defect?<br>
+*Thông tin nào QUAN TRỌNG NHẤT cần bổ sung để developer có thể giải quyết defect?*
 
-a) The name of the developer who should fix the defect
+a) The name of the developer who should fix the defect<br>
+*Tên developer sẽ sửa defect*
 
-b) A database dump taken after each step of the test
+b) A database dump taken after each step of the test<br>
+*Một bản dump database lấy sau mỗi bước của test*
 
-c) The expected result: 24 points, according to REQ-LP-3
+c) The expected result: 24 points, according to REQ-LP-3<br>
+*Kết quả mong đợi: 24 điểm, theo REQ-LP-3*
 
-d) The priority of the defect
+d) The priority of the defect<br>
+*Priority của defect*
 
-Select ONE option.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Câu 10**
+<details><summary>Đáp án / Answer</summary>
 
-A museum charges by age: children (0 to 11) pay 5.00, adults (12 to 64) pay 10.00 and seniors (65 and older) pay 6.00. The log of a test run shows:
+**Đáp án: c** · K3 · FL-5.5.1
+
+c) is correct: the draft has no expected result; 1 250.00 contains 12 "full 100.00" amounts, times 2 = 24 points; without the expected result the developer cannot see what is wrong with 12 (syllabus 5.5).<br>
+*c) đúng: bản nháp thiếu expected result; 1 250,00 có 12 lần "đủ 100,00", nhân 2 = 24 điểm; không có expected result thì dev không biết 12 sai ở đâu (syllabus 5.5).*
+
+a) is wrong: the person who fixes it is assigned by the defect management process; it is not a defect report field.<br>
+*a) sai: người sửa do quy trình defect management phân công, không phải trường của defect report.*
+
+b) is wrong: a dump after each step makes the report heavy without stating the expectation.<br>
+*b) sai: dump sau mỗi bước làm report nặng mà không chỉ ra kỳ vọng.*
+
+d) is wrong: priority is management information; it does not help resolve the defect.<br>
+*d) sai: priority là thông tin quản lý, không giúp giải quyết defect.*
+
+Nguồn: CTFL v4.0.1, mục 5.5
+</details>
+
+**Câu 10** · K3 · FL-5.5.1
+
+A museum charges by age: children (0 to 11) pay 5.00, adults (12 to 64) pay 10.00 and seniors (65 and older) pay 6.00. The log of a test run shows:<br>
+*Một bảo tàng thu phí theo tuổi: trẻ em (0 đến 11) trả 5.00, người lớn (12 đến 64) trả 10.00 và người cao tuổi (từ 65) trả 6.00. Log của một lần chạy test như sau:*
 
 | Test | Age | Expected | Actual | Result |
 |---|---|---|---|---|
@@ -468,20 +705,44 @@ A museum charges by age: children (0 to 11) pay 5.00, adults (12 to 64) pay 10.0
 | 5 | 65 | 6.00 | 6.00 | Pass |
 | 6 | 70 | 6.00 | 6.00 | Pass |
 
-Which of the following is the BEST description of the failure in the defect report?
+Which of the following is the BEST description of the failure in the defect report?<br>
+*Điều nào sau đây mô tả failure TỐT NHẤT trong defect report?*
 
-a) Visitors aged exactly 64 are charged the senior price of 6.00 instead of the adult price of 10.00
+a) Visitors aged exactly 64 are charged the senior price of 6.00 instead of the adult price of 10.00<br>
+*Khách đúng 64 tuổi bị tính giá người cao tuổi 6.00 thay vì giá người lớn 10.00*
 
-b) Ticket prices are calculated incorrectly for some ages
+b) Ticket prices are calculated incorrectly for some ages<br>
+*Giá vé bị tính sai cho một số độ tuổi*
 
-c) All visitors aged 63 or older are charged the wrong price
+c) All visitors aged 63 or older are charged the wrong price<br>
+*Mọi khách từ 63 tuổi trở lên đều bị tính sai giá*
 
-d) Test 4 has an incorrect expected result and must be corrected
+d) Test 4 has an incorrect expected result and must be corrected<br>
+*Test 4 có kết quả mong đợi sai và phải được sửa*
 
-Select ONE option.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: a** · K3 · FL-5.5.1
+
+a) is correct: only the test with age 64 fails; a good description states the exact condition (exactly 64 years old) and the deviation (price 6.00 instead of 10.00) (syllabus 5.5).<br>
+*a) đúng: chỉ test tuổi 64 fail; mô tả tốt nêu đúng điều kiện (đúng 64 tuổi) và sai lệch (giá 6,00 thay vì 10,00) (syllabus 5.5).*
+
+b) is wrong: it is too general and does not help reproduction.<br>
+*b) sai: quá chung chung, không giúp tái hiện.*
+
+c) is wrong: ages 63, 65 and 70 are all correct; the described pattern is wrong.<br>
+*c) sai: tuổi 63, 65, 70 đều đúng; mô tả sai pattern.*
+
+d) is wrong: the expected 10.00 matches the rule (12 to 64 is adult); blaming the test case is wrong.<br>
+*d) sai: expected 10,00 khớp quy tắc (12 đến 64 là người lớn); đổ lỗi cho test case là sai.*
+
+Nguồn: CTFL v4.0.1, mục 5.5
+</details>
+
+<details><summary>Bảng đáp án / Answer key</summary>
 
 | Câu | Đáp án | LO |
 |---|---|---|
@@ -495,76 +756,6 @@ Select ONE option.
 | 8 | a | FL-5.4.1 (K2) |
 | 9 | c | FL-5.5.1 (K3) |
 | 10 | a | FL-5.5.1 (K3) |
-
-**Câu 1: b**
-
-- Vì sao đúng: X = 0,4 × 25 000 = 10 000; Y = 0,1 × 90 000 = 9 000; X cao hơn (syllabus 5.2.1, cách định lượng ở 5.2.3).
-- a) sai: risk level phụ thuộc cả likelihood; impact lớn hơn chưa đủ để kết luận.
-- c) sai: 10 000 khác 9 000.
-- d) sai: risk matrix là cách định tính; đã có số thì tính định lượng được.
-
-**Câu 2: d**
-
-- Vì sao đúng: số test case đã chạy / chưa chạy là test progress metric (syllabus 5.3.1).
-- a) sai: mean time to failure là product quality metric.
-- b) sai: tỉ lệ defect tìm được trước release là defect detection percentage, một defect metric.
-- c) sai: risk level còn lại là residual risk level, một risk metric.
-
-**Câu 3: b, d**
-
-- Vì sao đúng: nhà cung cấp phá sản là vấn đề nhà cung cấp; yêu cầu thêm mãi mà hạn không đổi là scope creep (vấn đề kỹ thuật); cả hai là project risk (syllabus 5.2.2).
-- a) sai: tính sai là product risk.
-- c) sai: response time chậm là product risk.
-- e) sai: lỗ hổng bảo mật là product risk.
-
-**Câu 4: a**
-
-- Vì sao đúng: kết quả risk analysis quyết định technique, coverage cần đạt và thứ tự test, tức độ kỹ và scope (syllabus 5.2.3).
-- b) sai: kiểm tra mitigation có hiệu quả là risk monitoring, thuộc risk control (5.2.4).
-- c) sai: mua bảo hiểm là risk transfer, một cách ứng phó, không phải ảnh hưởng tới scope test.
-- d) sai: ghi vào completion report là báo cáo (5.3.2).
-
-**Câu 5: c**
-
-- Vì sao đúng: chuẩn bị phương án dùng khi risk thật sự xảy ra là contingency plan (syllabus 5.2.4).
-- a) sai: không có hoạt động test nào được nêu.
-- b) sai: acceptance là không làm gì thêm.
-- d) sai: transfer chuyển hậu quả sang bên khác (bảo hiểm, hợp đồng).
-
-**Câu 6: d**
-
-- Vì sao đúng: bài học kinh nghiệm, risk chưa giảm, defect chưa sửa là nội dung của test completion report (syllabus 5.3.2).
-- a) sai: việc test dự kiến cho giai đoạn tới thuộc test progress report.
-- b) sai: bước tái hiện từng defect thuộc defect report.
-- c) sai: test procedure là testware, không phải nội dung báo cáo.
-
-**Câu 7: b**
-
-- Vì sao đúng: cách truyền đạt tùy cả quy định pháp lý (regulatory standards); bằng chứng cho auditor bên ngoài cần báo cáo chính thức theo mẫu (syllabus 5.3.3).
-- a) sai: nói miệng không để lại bằng chứng.
-- c) sai: chat là kênh không chính thức trong team.
-- d) sai: burn-down chart cho team theo dõi việc còn lại, không phải bằng chứng cho auditor.
-
-**Câu 8: a**
-
-- Vì sao đúng: CM định danh duy nhất, quản lý phiên bản mọi configuration item, kể cả test item, và bảo đảm testware tham chiếu rõ ràng tới đúng phiên bản (syllabus 5.4).
-- b) sai: item đã baseline chỉ đổi qua change control chính thức.
-- c) sai: priority để sửa là trường của defect report, thuộc defect management.
-- d) sai: CM không loại bỏ việc bảo trì test script khi requirement đổi.
-
-**Câu 9: c**
-
-- Vì sao đúng: bản nháp thiếu expected result; 1 250,00 có 12 lần "đủ 100,00", nhân 2 = 24 điểm; không có expected result thì dev không biết 12 sai ở đâu (syllabus 5.5).
-- a) sai: người sửa do quy trình defect management phân công, không phải trường của defect report.
-- b) sai: dump sau mỗi bước làm report nặng mà không chỉ ra kỳ vọng.
-- d) sai: priority là thông tin quản lý, không giúp giải quyết defect.
-
-**Câu 10: a**
-
-- Vì sao đúng: chỉ test tuổi 64 fail; mô tả tốt nêu đúng điều kiện (đúng 64 tuổi) và sai lệch (giá 6,00 thay vì 10,00) (syllabus 5.5).
-- b) sai: quá chung chung, không giúp tái hiện.
-- c) sai: tuổi 63, 65, 70 đều đúng; mô tả sai pattern.
-- d) sai: expected 10,00 khớp quy tắc (12 đến 64 là người lớn); đổ lỗi cho test case là sai.
 
 </details>
 

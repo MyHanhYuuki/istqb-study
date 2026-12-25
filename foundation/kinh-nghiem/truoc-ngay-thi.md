@@ -5,7 +5,7 @@ Việc cần làm trong 48 giờ cuối và trong ngày thi, chỉ ở mức chu
 - **Quy định thi** (giấy tờ, giờ có mặt, đồ được mang, thi online hay tại trung tâm): kiểm tra quy định của đơn vị tổ chức thi
 - **Thông tin chính thức về đề**: [thông tin kỳ thi](../00-thong-tin-ky-thi.md) (40 câu, đỗ 26/40, 60 phút hoặc 75 phút)
 - **Tài liệu ôn cuối**: [tóm tắt 1 trang](../on-tap-nhanh/tom-tat-1-trang.md) · [công thức](../on-tap-nhanh/cong-thuc.md) · [lỗi hay sai](loi-hay-sai.md)
-- **Nhãn**: toàn bộ lịch ôn và mẹo trong file là kinh nghiệm (không phải quy định thi)
+- **Nhãn**: toàn bộ lịch ôn và mẹo trong file là kinh nghiệm thực tế (không phải nội dung syllabus)
 
 ## Điều kiện nên đạt trước khi đi thi
 

@@ -2,8 +2,11 @@
 
 Giáo án buổi 2: học test process (7 nhóm hoạt động và testware của từng nhóm), ảnh hưởng của context, traceability, hai vai trò trong testing, kỹ năng, whole team approach và tính độc lập.
 
-- **Learning objective**: FL-1.4.1 → FL-1.5.3 (8 LO: K1 1 · K2 7)
-- **Thời lượng**: ≈ 120 phút
+- **Chứng chỉ**: CTFL v4.0.1
+- **Chương**: 1
+- **LO**: FL-1.4.1 → FL-1.5.3 (8 LO: K1 1 · K2 7)
+- **Loại**: lý thuyết
+- **Thời gian**: ≈ 120 phút
 - **Số câu trong đề**: chương 1 có 8 câu (K1 2 · K2 6); trong đề mẫu A–D, nhóm LO hôm nay chiếm 5 câu mỗi đề (câu 4–8), FL-1.4.1 và FL-1.5.2 có ở cả 4 đề
 - **Chuẩn bị**: [lý thuyết chương 1](../ly-thuyet/ch01-nen-tang-kiem-thu.md) (mục 1.4, 1.5) · [sổ tay lỗi sai](../so-tay-loi-sai.md) · [bài ngày 01](ngay-01-nen-tang-kiem-thu.md)
 
@@ -216,167 +219,427 @@ Nguồn: Syllabus CTFL v4.0.1, mục 1.5.2, 1.5.3; đề mẫu C câu 8, D câu 
 
 10 câu (K1 2 · K2 8), bấm 12 phút.
 
-**Câu 1**
+**Câu 1** · K2 · FL-1.4.1
 
-A new version of a concert streaming app has been released, and the testers are wrapping up their work for this milestone.
+A new version of a concert streaming app has been released, and the testers are wrapping up their work for this milestone.<br>
+*Một phiên bản mới của ứng dụng phát trực tiếp hòa nhạc đã được phát hành, và các tester đang khép lại công việc cho mốc này.*
 
-Which of their tasks belongs to test completion?
+Which of their tasks belongs to test completion?<br>
+*Việc nào của họ thuộc test completion?*
 
-a) Setting up the servers of the test lab and checking that they work as intended
+a) Setting up the servers of the test lab and checking that they work as intended<br>
+*Dựng các server của phòng lab test và kiểm tra chúng hoạt động như dự định*
 
-b) Returning the test lab to the state agreed with the operations team
+b) Returning the test lab to the state agreed with the operations team<br>
+*Đưa phòng lab test về trạng thái đã thỏa thuận với nhóm vận hành*
 
-c) Checking the observed outcomes of each test against the predicted outcomes
+c) Checking the observed outcomes of each test against the predicted outcomes<br>
+*Kiểm tra kết quả quan sát được của từng test so với kết quả dự đoán*
 
-d) Specifying which customer accounts and playlists the tests will need
+d) Specifying which customer accounts and playlists the tests will need<br>
+*Xác định các tài khoản khách hàng và playlist mà các test sẽ cần*
 
-Select ONE option.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Câu 2**
+<details><summary>Đáp án / Answer</summary>
 
-Which of the following statements about the test activities is correct?
+**Đáp án: b** · K2 · FL-1.4.1
 
-a) Test analysis answers the question "how to test?"
+b) is correct: returning the test lab to the agreed state is shutting down the test environment to an agreed state, a test completion task (syllabus 1.4.1), together with creating change requests, archiving testware, learning lessons and writing the test completion report.<br>
+*b) đúng: đưa test lab về trạng thái đã thỏa thuận chính là tắt test environment về trạng thái đã thỏa thuận, một task của test completion (syllabus 1.4.1), cùng với tạo change request, lưu trữ testware, rút kinh nghiệm, viết test completion report.*
 
-b) Test design answers the question "what to test?" in terms of measurable coverage criteria
+a) is wrong: setting up and checking the test environment is test implementation.<br>
+*a) sai: dựng và kiểm test environment là test implementation.*
 
-c) The test activities must always be performed in the same fixed sequence, whatever the project
+c) is wrong: comparing actual results with expected results is test execution.<br>
+*c) sai: so kết quả thực tế với kết quả mong đợi là test execution.*
 
-d) Although they may appear to follow a logical sequence, the test activities are often implemented iteratively or in parallel
+d) is wrong: defining the test data needed is a test data requirement, which belongs to test design.<br>
+*d) sai: xác định cần dữ liệu test nào là test data requirement, thuộc test design.*
 
-Select ONE option.
+Nguồn: CTFL v4.0.1, mục 1.4.1
+</details>
 
-**Câu 3**
+**Câu 2** · K2 · FL-1.4.1
 
-The testers of a port container terminal system have never applied test techniques and need training before they can use them in the next release.
+Which of the following statements about the test activities is correct?<br>
+*Phát biểu nào sau đây về các hoạt động test là đúng?*
 
-Which contextual factor of the test process does this situation describe?
+a) Test analysis answers the question "how to test?"<br>
+*Test analysis trả lời câu hỏi "test như thế nào?"*
 
-a) Business domain
+b) Test design answers the question "what to test?" in terms of measurable coverage criteria<br>
+*Test design trả lời câu hỏi "test cái gì?" theo các tiêu chí coverage đo được*
 
-b) Technical factors
+c) The test activities must always be performed in the same fixed sequence, whatever the project<br>
+*Các hoạt động test luôn phải được thực hiện theo cùng một trình tự cố định, bất kể dự án nào*
 
-c) Team members
+d) Although they may appear to follow a logical sequence, the test activities are often implemented iteratively or in parallel<br>
+*Dù có vẻ đi theo một trình tự logic, các hoạt động test thường được thực hiện lặp lại hoặc song song*
 
-d) Project constraints
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-Select ONE option.
+<details><summary>Đáp án / Answer</summary>
 
-**Câu 4**
+**Đáp án: d** · K2 · FL-1.4.1
 
-To test a port container terminal system, the team creates a service virtualization that imitates the interface of the customs authority.
+d) is correct: syllabus 1.4.1 says the test activities may appear sequential but are often implemented iteratively or in parallel, and need to be tailored to the system and the project.<br>
+*d) đúng: syllabus 1.4.1 nói các hoạt động test trông như tuần tự nhưng thường được làm lặp hoặc song song, và cần điều chỉnh theo hệ thống, dự án.*
 
-In which test activity is this work product typically created?
+a) is wrong: test analysis answers "what to test?"; "how to test?" is test design.<br>
+*a) sai: test analysis trả lời "test cái gì?"; "test thế nào?" là test design.*
 
-a) Test implementation
+b) is wrong: it is reversed; "what to test?" in terms of measurable coverage criteria is test analysis.<br>
+*b) sai: đảo chiều; "test cái gì?" theo tiêu chí coverage đo được là test analysis.*
 
-b) Test design
+c) is wrong: it contradicts the syllabus statement above; the test process is also tailored to the context (1.4, 1.4.2).<br>
+*c) sai: trái với câu trên của syllabus; test process còn được điều chỉnh theo context (1.4, 1.4.2).*
 
-c) Test analysis
+Nguồn: CTFL v4.0.1, mục 1.4.1
+</details>
 
-d) Test execution
+**Câu 3** · K2 · FL-1.4.2
 
-Select ONE option.
+The testers of a port container terminal system have never applied test techniques and need training before they can use them in the next release.<br>
+*Các tester của một hệ thống cảng container chưa từng áp dụng kỹ thuật test và cần được đào tạo trước khi có thể dùng chúng trong bản phát hành tới.*
 
-**Câu 5**
+Which contextual factor of the test process does this situation describe?<br>
+*Tình huống này mô tả yếu tố bối cảnh (contextual factor) nào của test process?*
 
-Before go-live of an emergency dispatch system, the test manager must tell the stakeholders which level of risk still remains in the system.
+a) Business domain<br>
+*Business domain*
 
-Which kind of traceability is MOST useful for this purpose?
+b) Technical factors<br>
+*Technical factors*
 
-a) Traceability between the test cases and the testers who designed them
+c) Team members<br>
+*Team members*
 
-b) Traceability between the test results and the risks
+d) Project constraints<br>
+*Project constraints*
 
-c) Traceability between the defects and the developers who fixed them
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-d) Traceability between the test procedures and the test environments
+<details><summary>Đáp án / Answer</summary>
 
-Select ONE option.
+**Đáp án: c** · K2 · FL-1.4.2
 
-**Câu 6**
+c) is correct: syllabus 1.4.2 places skills, knowledge, experience and training needs in the "team members" group.<br>
+*c) đúng: syllabus 1.4.2 xếp kỹ năng, kiến thức, kinh nghiệm, nhu cầu đào tạo vào nhóm "team members".*
 
-In a company that develops a fleet tracking system, one person takes on the test management role for the next release.
+a) is wrong: the business domain is about the criticality of the test object, risks, market needs and legal regulations.<br>
+*a) sai: business domain là mức trọng yếu của test object, risk, nhu cầu thị trường, quy định pháp lý.*
 
-Which TWO test activities will this role MAINLY focus on?
+b) is wrong: technical factors are the type of software, the architecture and the technology.<br>
+*b) sai: technical factors là loại phần mềm, kiến trúc, công nghệ.*
 
-a) Test planning
+d) is wrong: project constraints are scope, time, budget and resources; the scenario is about the skills and training of the team.<br>
+*d) sai: project constraints là phạm vi, thời gian, ngân sách, nguồn lực; tình huống nói về kỹ năng và đào tạo của người trong đội.*
 
-b) Test analysis
+Nguồn: CTFL v4.0.1, mục 1.4.2
+</details>
 
-c) Test design
+**Câu 4** · K2 · FL-1.4.3
 
-d) Test execution
+To test a port container terminal system, the team creates a service virtualization that imitates the interface of the customs authority.<br>
+*Để test một hệ thống cảng container, nhóm tạo một service virtualization mô phỏng interface của cơ quan hải quan.*
 
-e) Test completion
+In which test activity is this work product typically created?<br>
+*Work product này thường được tạo ra trong hoạt động test nào?*
 
-Select TWO options.
+a) Test implementation<br>
+*Test implementation*
 
-**Câu 7**
+b) Test design<br>
+*Test design*
 
-Which of the following correctly pairs a generic skill of a tester with its purpose?
+c) Test analysis<br>
+*Test analysis*
 
-a) Domain knowledge, to increase the efficiency of testing by automating tests
+d) Test execution<br>
+*Test execution*
 
-b) Thoroughness and curiosity, to communicate effectively with business representatives
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-c) Testing knowledge, to be able to talk with business representatives in their own terms
+<details><summary>Đáp án / Answer</summary>
 
-d) Technical knowledge, to increase the efficiency of testing, for example by using appropriate test tools
+**Đáp án: a** · K2 · FL-1.4.3
 
-Select ONE option.
+a) is correct: syllabus 1.4.3 places test environment elements (stubs, drivers, simulators, service virtualization) among the work products of test implementation.<br>
+*a) đúng: syllabus 1.4.3 xếp test environment item (stub, driver, simulator, service virtualization) vào work product của test implementation.*
 
-**Câu 8**
+b) is wrong: test design only creates test environment **requirements** (which environment is needed); it does not build it.<br>
+*b) sai: test design chỉ tạo test environment **requirement** (cần môi trường gì), chưa dựng thứ đó.*
 
-In the whole team approach, why do the team members share the same workspace, physical or virtual?
+c) is wrong: test analysis creates test conditions and defect reports about the test basis.<br>
+*c) sai: test analysis tạo test condition và defect report về test basis.*
 
-a) Because co-location facilitates communication and interaction
+d) is wrong: test execution creates test logs and defect reports.<br>
+*d) sai: test execution tạo test log và defect report.*
 
-b) So that managers can monitor the work of each team member
+Nguồn: CTFL v4.0.1, mục 1.4.3
+</details>
 
-c) Because regulations require developers and testers to sit together
+**Câu 5** · K2 · FL-1.4.4
 
-d) To keep the testers independent of the developers
+Before go-live of an emergency dispatch system, the test manager must tell the stakeholders which level of risk still remains in the system.<br>
+*Trước khi go-live một hệ thống điều phối cấp cứu, test manager phải cho các stakeholder biết mức rủi ro nào vẫn còn lại trong hệ thống.*
 
-Select ONE option.
+Which kind of traceability is MOST useful for this purpose?<br>
+*Loại traceability nào HỮU ÍCH NHẤT cho mục đích này?*
 
-**Câu 9**
+a) Traceability between the test cases and the testers who designed them<br>
+*Traceability giữa các test case và những tester đã thiết kế chúng*
 
-In which of the following situations may the whole team approach NOT be appropriate?
+b) Traceability between the test results and the risks<br>
+*Traceability giữa kết quả test và các rủi ro*
 
-a) The team works in a shared virtual workspace
+c) Traceability between the defects and the developers who fixed them<br>
+*Traceability giữa các defect và những developer đã sửa chúng*
 
-b) Business representatives are members of the team
+d) Traceability between the test procedures and the test environments<br>
+*Traceability giữa các test procedure và các test environment*
 
-c) The product is safety-critical and a high level of test independence is needed
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-d) The team follows Extreme Programming practices
+<details><summary>Đáp án / Answer</summary>
 
-Select ONE option.
+**Đáp án: b** · K2 · FL-1.4.4
 
-**Câu 10**
+b) is correct: syllabus 1.4.4 gives the example of traceability from test results to risks, used to evaluate the level of residual risk in a test object.<br>
+*b) đúng: syllabus 1.4.4 nêu ví dụ traceability từ test result tới risk dùng để đánh giá mức residual risk của test object.*
 
-The components of a dental clinic scheduling system can be tested by:
+a) is wrong: traceability is not meant to track individual testers; the syllabus gives no such example.<br>
+*a) sai: traceability không nhằm theo dõi cá nhân tester; syllabus không nêu ví dụ này.*
 
-1. Testers of an external testing company
-2. The author of the component
-3. A developer from the same team as the author
-4. Testers from the company's test department, outside the author's team
+c) is wrong: linking defects to the people who fixed them does not show which risks remain.<br>
+*c) sai: nối defect với người sửa không cho biết risk nào còn lại.*
 
-Which option lists them from the LOWEST to the HIGHEST level of independence?
+d) is wrong: linking test procedures to environments does not answer the question about risk.<br>
+*d) sai: nối test procedure với môi trường không trả lời câu hỏi về risk.*
 
-a) 2, 3, 4, 1
+Nguồn: CTFL v4.0.1, mục 1.4.4
+</details>
 
-b) 3, 2, 4, 1
+**Câu 6** · K2 · FL-1.4.5
 
-c) 2, 4, 3, 1
+In a company that develops a fleet tracking system, one person takes on the test management role for the next release.<br>
+*Ở một công ty phát triển hệ thống theo dõi đội xe, một người đảm nhận vai trò test management cho bản phát hành tới.*
 
-d) 2, 3, 1, 4
+Which TWO test activities will this role MAINLY focus on?<br>
+*Vai trò này sẽ tập trung CHỦ YẾU vào HAI hoạt động test nào?*
 
-Select ONE option.
+a) Test planning<br>
+*Test planning*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+b) Test analysis<br>
+*Test analysis*
+
+c) Test design<br>
+*Test design*
+
+d) Test execution<br>
+*Test execution*
+
+e) Test completion<br>
+*Test completion*
+
+Select TWO options.<br>
+*Chọn HAI đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: a, e** · K2 · FL-1.4.5
+
+a) and e) are correct: syllabus 1.4.5 says the test management role focuses mainly on test planning, test monitoring, test control and test completion; among the options only planning (a) and completion (e) appear.<br>
+*a) và e) đúng: syllabus 1.4.5 nói test management role tập trung chủ yếu vào test planning, test monitoring, test control và test completion; trong các lựa chọn chỉ có planning (a) và completion (e).*
+
+b), c), d) are wrong: test analysis, test design and test execution (together with test implementation) are the focus of the testing role.<br>
+*b), c), d) sai: test analysis, test design, test execution (cùng test implementation) là trọng tâm của testing role.*
+
+Remember: the two roles share the 7 groups of test activities; a role is not a job title, and one person can hold both.<br>
+*Ghi nhớ: hai vai trò chia nhau 7 nhóm hoạt động test; vai trò không phải chức danh, một người có thể giữ cả hai.*
+
+Nguồn: CTFL v4.0.1, mục 1.4.5
+</details>
+
+**Câu 7** · K2 · FL-1.5.1
+
+Which of the following correctly pairs a generic skill of a tester with its purpose?<br>
+*Phương án nào sau đây ghép đúng một kỹ năng chung (generic skill) của tester với mục đích của nó?*
+
+a) Domain knowledge, to increase the efficiency of testing by automating tests<br>
+*Kiến thức nghiệp vụ (domain knowledge), để tăng efficiency của testing bằng cách tự động hóa test*
+
+b) Thoroughness and curiosity, to communicate effectively with business representatives<br>
+*Sự kỹ lưỡng và tò mò, để giao tiếp hiệu quả với đại diện nghiệp vụ*
+
+c) Testing knowledge, to be able to talk with business representatives in their own terms<br>
+*Kiến thức kiểm thử (testing knowledge), để có thể nói chuyện với đại diện nghiệp vụ bằng ngôn ngữ của họ*
+
+d) Technical knowledge, to increase the efficiency of testing, for example by using appropriate test tools<br>
+*Kiến thức kỹ thuật (technical knowledge), để tăng efficiency của testing, ví dụ bằng cách dùng test tool phù hợp*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: d** · K2 · FL-1.5.1
+
+d) is correct: syllabus 1.5.1 pairs technical knowledge with increasing the efficiency of testing, for example by using appropriate tools.<br>
+*d) đúng: syllabus 1.5.1 ghép technical knowledge với việc tăng efficiency của testing, vd dùng tool phù hợp.*
+
+a) is wrong: domain knowledge is used to understand and communicate with end users and business representatives.<br>
+*a) sai: domain knowledge dùng để hiểu và trao đổi với người dùng cuối, đại diện nghiệp vụ.*
+
+b) is wrong: thoroughness and curiosity are used to find defects, especially those that are hard to find; communicating with stakeholders is the purpose of communication skills.<br>
+*b) sai: thoroughness, curiosity dùng để tìm defect, nhất là defect khó tìm; giao tiếp với stakeholder là mục đích của kỹ năng giao tiếp.*
+
+c) is wrong: testing knowledge is used to increase effectiveness, for example by using test techniques; talking with business representatives is the purpose of domain knowledge.<br>
+*c) sai: testing knowledge dùng để tăng effectiveness, vd dùng test technique; trao đổi với đại diện nghiệp vụ là mục đích của domain knowledge.*
+
+Nguồn: CTFL v4.0.1, mục 1.5.1
+</details>
+
+**Câu 8** · K1 · FL-1.5.2
+
+In the whole team approach, why do the team members share the same workspace, physical or virtual?<br>
+*Trong whole team approach, vì sao các thành viên dùng chung không gian làm việc, thật hoặc ảo?*
+
+a) Because co-location facilitates communication and interaction<br>
+*Vì làm việc cùng chỗ giúp việc giao tiếp và tương tác dễ dàng hơn*
+
+b) So that managers can monitor the work of each team member<br>
+*Để quản lý có thể giám sát công việc của từng thành viên*
+
+c) Because regulations require developers and testers to sit together<br>
+*Vì quy định bắt buộc developer và tester ngồi cùng nhau*
+
+d) To keep the testers independent of the developers<br>
+*Để giữ tester độc lập với developer*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: a** · K1 · FL-1.5.2
+
+a) is correct: syllabus 1.5.2 says team members share a workspace (physical or virtual) because co-location facilitates communication and interaction.<br>
+*a) đúng: syllabus 1.5.2 nói thành viên chung workspace (thật hoặc ảo) vì ngồi cùng nhau giúp giao tiếp và tương tác.*
+
+b) is wrong: the syllabus names no monitoring purpose.<br>
+*b) sai: syllabus không nêu mục đích giám sát.*
+
+c) is wrong: there is no such regulation in the syllabus.<br>
+*c) sai: không có quy định nào như vậy trong syllabus.*
+
+d) is wrong: sharing a workspace is not about independence; on the contrary, a need for high independence is a reason not to use the whole team approach.<br>
+*d) sai: ngồi chung không nhằm giữ độc lập; ngược lại, độc lập cao là lý do có khi không dùng whole team approach.*
+
+Nguồn: CTFL v4.0.1, mục 1.5.2
+</details>
+
+**Câu 9** · K1 · FL-1.5.2
+
+In which of the following situations may the whole team approach NOT be appropriate?<br>
+*Trong tình huống nào sau đây whole team approach có thể KHÔNG phù hợp?*
+
+a) The team works in a shared virtual workspace<br>
+*Nhóm làm việc trong một không gian làm việc ảo dùng chung*
+
+b) Business representatives are members of the team<br>
+*Đại diện nghiệp vụ là thành viên của nhóm*
+
+c) The product is safety-critical and a high level of test independence is needed<br>
+*Sản phẩm là hệ thống an toàn trọng yếu (safety-critical) và cần mức độc lập kiểm thử cao*
+
+d) The team follows Extreme Programming practices<br>
+*Nhóm theo các thực hành Extreme Programming*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: c** · K1 · FL-1.5.2
+
+c) is correct: syllabus 1.5.2 says the whole team approach is not always appropriate, for example in safety-critical situations where a high level of test independence is needed.<br>
+*c) đúng: syllabus 1.5.2 nói whole team approach không phải lúc nào cũng hợp, vd tình huống safety-critical cần mức độc lập test cao.*
+
+a) is wrong: a virtual workspace is still a shared workspace of the whole team approach.<br>
+*a) sai: workspace ảo vẫn là một dạng chung workspace của whole team approach.*
+
+b) is wrong: testers working with business representatives is part of the whole team approach.<br>
+*b) sai: tester cộng tác với đại diện nghiệp vụ là một phần của whole team approach.*
+
+d) is wrong: the whole team approach comes from Extreme Programming, so XP is not a reason not to use it.<br>
+*d) sai: whole team approach bắt nguồn từ Extreme Programming, nên XP không phải lý do để không dùng.*
+
+Nguồn: CTFL v4.0.1, mục 1.5.2
+</details>
+
+**Câu 10** · K2 · FL-1.5.3
+
+The components of a dental clinic scheduling system can be tested by:<br>
+*Các component của một hệ thống đặt lịch phòng khám nha khoa có thể được test bởi:*
+
+1. Testers of an external testing company<br>
+   *Tester của một công ty kiểm thử bên ngoài*
+
+2. The author of the component<br>
+   *Chính tác giả của component*
+
+3. A developer from the same team as the author<br>
+   *Một developer cùng nhóm với tác giả*
+
+4. Testers from the company's test department, outside the author's team<br>
+   *Tester của phòng test trong công ty, ngoài nhóm của tác giả*
+
+Which option lists them from the LOWEST to the HIGHEST level of independence?<br>
+*Phương án nào liệt kê họ theo thứ tự từ mức độc lập THẤP NHẤT tới CAO NHẤT?*
+
+a) 2, 3, 4, 1<br>
+*2, 3, 4, 1*
+
+b) 3, 2, 4, 1<br>
+*3, 2, 4, 1*
+
+c) 2, 4, 3, 1<br>
+*2, 4, 3, 1*
+
+d) 2, 3, 1, 4<br>
+*2, 3, 1, 4*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: a** · K2 · FL-1.5.3
+
+a) is correct: syllabus 1.5.3: authors testing their own work means no independence; a colleague from the same team means some independence; testers outside the team but within the organization mean high independence; testers from outside the organization mean very high independence. Order 2 → 3 → 4 → 1.<br>
+*a) đúng: syllabus 1.5.3: tác giả tự test là không độc lập; đồng nghiệp cùng đội là một phần độc lập; tester ngoài đội nhưng trong tổ chức là độc lập cao; tester ngoài tổ chức là rất cao. Thứ tự 2 → 3 → 4 → 1.*
+
+b) is wrong: it puts the colleague below the author.<br>
+*b) sai: đặt đồng nghiệp thấp hơn chính tác giả.*
+
+c) is wrong: it puts the company's test department below the colleague from the same team.<br>
+*c) sai: đặt phòng test của công ty thấp hơn đồng nghiệp cùng đội.*
+
+d) is wrong: it puts the external company below the internal test department.<br>
+*d) sai: đặt công ty bên ngoài thấp hơn phòng test nội bộ.*
+
+Nguồn: CTFL v4.0.1, mục 1.5.3
+</details>
+
+<details><summary>Bảng đáp án / Answer key</summary>
 
 | Câu | Đáp án | LO |
 |---|---|---|
@@ -390,75 +653,6 @@ Select ONE option.
 | 8 | a | FL-1.5.2 (K1) |
 | 9 | c | FL-1.5.2 (K1) |
 | 10 | a | FL-1.5.3 (K2) |
-
-**Câu 1: b**
-
-- Vì sao đúng: đưa test lab về trạng thái đã thỏa thuận chính là tắt test environment về trạng thái đã thỏa thuận, một task của test completion (syllabus 1.4.1), cùng với tạo change request, lưu trữ testware, rút kinh nghiệm, viết test completion report.
-- a) sai: dựng và kiểm test environment là test implementation.
-- c) sai: so kết quả thực tế với kết quả mong đợi là test execution.
-- d) sai: xác định cần dữ liệu test nào là test data requirement, thuộc test design.
-
-**Câu 2: d**
-
-- Vì sao đúng: syllabus 1.4.1 nói các hoạt động test trông như tuần tự nhưng thường được làm lặp hoặc song song, và cần điều chỉnh theo hệ thống, dự án.
-- a) sai: test analysis trả lời "test cái gì?"; "test thế nào?" là test design.
-- b) sai: đảo chiều; "test cái gì?" theo tiêu chí coverage đo được là test analysis.
-- c) sai: trái với câu trên của syllabus; test process còn được điều chỉnh theo context (1.4, 1.4.2).
-
-**Câu 3: c**
-
-- Vì sao đúng: syllabus 1.4.2 xếp kỹ năng, kiến thức, kinh nghiệm, nhu cầu đào tạo vào nhóm "team members".
-- a) sai: business domain là mức trọng yếu của test object, risk, nhu cầu thị trường, quy định pháp lý.
-- b) sai: technical factors là loại phần mềm, kiến trúc, công nghệ.
-- d) sai: project constraints là phạm vi, thời gian, ngân sách, nguồn lực; tình huống nói về kỹ năng và đào tạo của người trong đội.
-
-**Câu 4: a**
-
-- Vì sao đúng: syllabus 1.4.3 xếp test environment item (stub, driver, simulator, service virtualization) vào work product của test implementation.
-- b) sai: test design chỉ tạo test environment **requirement** (cần môi trường gì), chưa dựng thứ đó.
-- c) sai: test analysis tạo test condition và defect report về test basis.
-- d) sai: test execution tạo test log và defect report.
-
-**Câu 5: b**
-
-- Vì sao đúng: syllabus 1.4.4 nêu ví dụ traceability từ test result tới risk dùng để đánh giá mức residual risk của test object.
-- a) sai: traceability không nhằm theo dõi cá nhân tester; syllabus không nêu ví dụ này.
-- c) sai: nối defect với người sửa không cho biết risk nào còn lại.
-- d) sai: nối test procedure với môi trường không trả lời câu hỏi về risk.
-
-**Câu 6: a, e**
-
-- Vì sao đúng: syllabus 1.4.5 nói test management role tập trung chủ yếu vào test planning, test monitoring, test control và test completion; trong các lựa chọn chỉ có planning (a) và completion (e).
-- b), c), d) sai: test analysis, test design, test execution (cùng test implementation) là trọng tâm của testing role.
-- Ghi nhớ: hai vai trò chia đôi 7 hoạt động; vai trò không phải chức danh, một người có thể giữ cả hai.
-
-**Câu 7: d**
-
-- Vì sao đúng: syllabus 1.5.1 ghép technical knowledge với việc tăng efficiency của testing, vd dùng tool phù hợp.
-- a) sai: domain knowledge dùng để hiểu và trao đổi với người dùng cuối, đại diện nghiệp vụ.
-- b) sai: thoroughness, curiosity dùng để tìm defect, nhất là defect khó tìm; giao tiếp với stakeholder là mục đích của kỹ năng giao tiếp.
-- c) sai: testing knowledge dùng để tăng effectiveness, vd dùng test technique; trao đổi với đại diện nghiệp vụ là mục đích của domain knowledge.
-
-**Câu 8: a**
-
-- Vì sao đúng: syllabus 1.5.2 nói thành viên chung workspace (thật hoặc ảo) vì ngồi cùng nhau giúp giao tiếp và tương tác.
-- b) sai: syllabus không nêu mục đích giám sát.
-- c) sai: không có quy định nào như vậy trong syllabus.
-- d) sai: ngồi chung không nhằm giữ độc lập; ngược lại, độc lập cao là lý do có khi không dùng whole team approach.
-
-**Câu 9: c**
-
-- Vì sao đúng: syllabus 1.5.2 nói whole team approach không phải lúc nào cũng hợp, vd tình huống safety-critical cần mức độc lập test cao.
-- a) sai: workspace ảo vẫn là một dạng chung workspace của whole team approach.
-- b) sai: tester cộng tác với đại diện nghiệp vụ là một phần của whole team approach.
-- d) sai: whole team approach bắt nguồn từ Extreme Programming, nên XP không phải lý do để không dùng.
-
-**Câu 10: a**
-
-- Vì sao đúng: syllabus 1.5.3: tác giả tự test là không độc lập; đồng nghiệp cùng đội là một phần độc lập; tester ngoài đội nhưng trong tổ chức là độc lập cao; tester ngoài tổ chức là rất cao. Thứ tự 2 → 3 → 4 → 1.
-- b) sai: đặt đồng nghiệp thấp hơn chính tác giả.
-- c) sai: đặt phòng test của công ty thấp hơn đồng nghiệp cùng đội.
-- d) sai: đặt công ty bên ngoài thấp hơn phòng test nội bộ.
 
 </details>
 

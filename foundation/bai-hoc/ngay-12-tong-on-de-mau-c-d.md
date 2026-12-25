@@ -2,8 +2,11 @@
 
 Giáo án buổi 12: đọc lại toàn bộ sổ tay lỗi sai và các cặp thuật ngữ hay nhầm, làm đề mẫu chính thức C (còn sức thì D ở phiên sau), quyết định đăng ký thi theo tiêu chí của kế hoạch, chuẩn bị 48 giờ cuối; cuối buổi luyện 10 câu tổng hợp cả sáu chương.
 
-- **Learning objective**: toàn bộ FL-1.1.1 → FL-6.2.1; kiểm tra cuối buổi trải đều sáu chương (K1 2 · K2 6 · K3 2)
-- **Thời lượng**: ≈ 150 phút, dài hơn mức 90–120 phút của các ngày học vì có đề 60 phút; có thể chia hai phiên: bước 1–2 và bước 3–6; đề D làm ở phiên riêng ≈ 85 phút (60 phút làm, 25 phút chấm và chữa)
+- **Chứng chỉ**: CTFL v4.0.1
+- **Chương**: 1–6
+- **LO**: toàn bộ FL-1.1.1 → FL-6.2.1; kiểm tra cuối buổi trải đều sáu chương (K1 2 · K2 6 · K3 2)
+- **Loại**: luyện tập
+- **Thời gian**: ≈ 150 phút, dài hơn mức 90–120 phút của các ngày học vì có đề 60 phút; có thể chia hai phiên: bước 1–2 và bước 3–6; đề D làm ở phiên riêng ≈ 85 phút (60 phút làm, 25 phút chấm và chữa)
 - **Số câu trong đề liên quan**: 40 câu đề mẫu C (và 40 câu đề D); đỗ 26/40, điều kiện đăng ký ≥ 32/40 ở 2 đề mẫu liên tiếp
 - **Chuẩn bị**: [sổ tay lỗi sai](../so-tay-loi-sai.md) với các dòng "lặp" từ [ngày 11](ngay-11-on-chuong-yeu-de-mau-b.md#so-sánh-đề-a-và-đề-b); file câu hỏi và file đáp án đề mẫu C, D tải từ [trang CTFL v4.0 của ISTQB](https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/) (không lưu trong repo); [trước ngày thi](../kinh-nghiem/truoc-ngay-thi.md)
 
@@ -30,12 +33,12 @@ Học xong bạn làm được:
 
 ## Ôn sổ tay và thuật ngữ hay nhầm
 
-Cách đọc sổ tay lỗi sai (kinh nghiệm):
-
-1. Lọc các dòng có chữ "lặp" (cùng LO sai ở hai đề): mỗi dòng che cột "Đáp án đúng", tự nói lý do theo syllabus, rồi mới mở.
-2. Dòng loại 1 "[KT]": mở mục LO trong `ly-thuyet/`, đọc riêng phần "Lưu ý khi thi".
-3. Dòng loại 2–4: chỉ đọc lại câu nhớ một dòng đã ghi; gom thành 3–5 nguyên tắc đọc đề của riêng mình.
-4. LO nào sai từ hai lần trở lên mà vẫn chưa tự nói được lý do: đánh dấu, đọc lại vào sáng hôm thi (không học thêm gì khác).
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** Cách đọc sổ tay lỗi sai
+>
+> 1. Lọc các dòng có chữ "lặp" (cùng LO sai ở hai đề): mỗi dòng che cột "Đáp án đúng", tự nói lý do theo syllabus, rồi mới mở.
+> 2. Dòng loại 1 "[KT]": mở mục LO trong `ly-thuyet/`, đọc riêng phần "Lưu ý khi thi".
+> 3. Dòng loại 2–4: chỉ đọc lại câu nhớ một dòng đã ghi; gom thành 3–5 nguyên tắc đọc đề của riêng mình.
+> 4. LO nào sai từ hai lần trở lên mà vẫn chưa tự nói được lý do: đánh dấu, đọc lại vào sáng hôm thi (không học thêm gì khác).
 
 Các cặp hay nhầm cần nói lại được (mỗi cặp một mục trong [lỗi hay sai](../kinh-nghiem/loi-hay-sai.md#mục-lục)):
 
@@ -68,7 +71,7 @@ Các cặp hay nhầm cần nói lại được (mỗi cặp một mục trong [
 | Điều kiện | Mốc | Kết quả của bạn |
 |---|---|---|
 | Điểm đề mẫu | ≥ 32/40 ở 2 đề mẫu liên tiếp (A–B, B–C hoặc C–D) | |
-| Câu K3 | Sai tối đa 2 trong 8 câu K3 ở đề gần nhất (mốc của repo, kinh nghiệm) | |
+| Câu K3 | Sai tối đa 2 trong 8 câu K3 ở đề gần nhất (mốc của repo; kinh nghiệm thực tế, không phải nội dung syllabus) | |
 | Checklist LO | Mọi LO K3 "Tự tin" = 3, không còn LO "Tự tin" = 1 | |
 | Thời gian | Xong đề trong khoảng 56 phút (khoảng 70 phút nếu được 75 phút) | |
 
@@ -83,11 +86,11 @@ flowchart TD
     Q3 -->|"Chưa"| P["Chưa đăng ký: 2–3 buổi ôn chương yếu thật, rồi làm de-07, de-08 hoặc de-09 trước đề D"]
 ```
 
-Khi chưa đạt (kinh nghiệm):
-
-- Ôn theo [bảng ôn bù của ngày 10](ngay-10-thi-thu-de-mau-a.md#kế-hoạch-ôn-bù-theo-chương-yếu), chỉ cho chương dưới mốc ở từ hai đề trở lên.
-- Đo lại bằng đề tự soạn chưa làm lần nào (thứ tự gợi ý trong [đề thi thử](../de-thi-thu/README.md#thứ-tự-làm)); đề D để cuối vì là đề mẫu chính thức cuối cùng.
-- Không làm lại đề A, B, C để lấy điểm: điểm làm lần hai không phản ánh đúng năng lực.
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** Khi chưa đạt
+>
+> - Ôn theo [bảng ôn bù của ngày 10](ngay-10-thi-thu-de-mau-a.md#kế-hoạch-ôn-bù-theo-chương-yếu), chỉ cho chương dưới mốc ở từ hai đề trở lên.
+> - Đo lại bằng đề tự soạn chưa làm lần nào (thứ tự gợi ý trong [đề thi thử](../de-thi-thu/README.md#thứ-tự-làm)); đề D để cuối vì là đề mẫu chính thức cuối cùng.
+> - Không làm lại đề A, B, C để lấy điểm: điểm làm lần hai không phản ánh đúng năng lực.
 
 ## Checklist 48 giờ trước ngày thi
 
@@ -233,170 +236,445 @@ Nguồn: Syllabus CTFL v4.0.1, mục 1.4.1, 5.2, 5.2.4, 5.3, 5.3.1; đề mẫu 
 
 10 câu tổng hợp sáu chương; bấm 15 phút, làm hết rồi mới mở đáp án.
 
-**Câu 1**
+**Câu 1** · K2 · FL-1.3.1
 
-The automated regression test suite of an insurance portal has been executed unchanged for 18 months. It now finds almost no new defects, although users still report failures in the areas it covers. Which testing principle BEST explains this, and what does it suggest?
+The automated regression test suite of an insurance portal has been executed unchanged for 18 months. It now finds almost no new defects, although users still report failures in the areas it covers. Which testing principle BEST explains this, and what does it suggest?<br>
+*Bộ automated regression test của một cổng bảo hiểm đã được chạy nguyên trạng trong 18 tháng. Giờ nó gần như không tìm thấy defect mới nào, dù người dùng vẫn báo failure ở các vùng mà nó bao phủ. Nguyên tắc kiểm thử nào giải thích ĐÚNG NHẤT điều này, và nó gợi ý gì?*
 
-a) Defects cluster together, so testing should focus only on the modules that had the most defects in the past
+a) Defects cluster together, so testing should focus only on the modules that had the most defects in the past<br>
+*Defect tập trung thành cụm, nên testing chỉ nên tập trung vào các module có nhiều defect nhất trong quá khứ*
 
-b) Tests wear out, so the existing tests and test data should be modified and new tests should be written
+b) Tests wear out, so the existing tests and test data should be modified and new tests should be written<br>
+*Test bị mòn, nên các test và test data hiện có cần được sửa đổi và cần viết test mới*
 
-c) Exhaustive testing is impossible, so all input combinations should be added to the suite
+c) Exhaustive testing is impossible, so all input combinations should be added to the suite<br>
+*Exhaustive testing là không thể, nên cần thêm mọi tổ hợp input vào bộ test*
 
-d) Absence-of-defects fallacy, so regression testing should be stopped
+d) Absence-of-defects fallacy, so regression testing should be stopped<br>
+*Absence-of-defects fallacy, nên cần dừng regression testing*
 
-Select ONE option.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Câu 2**
+<details><summary>Đáp án / Answer</summary>
 
-A developer proposes that all testing of her new module, including component testing, be done only by an external test company, because "authors can never find defects in their own work". Which response is BEST?
+**Đáp án: b** · K2 · FL-1.3.1
 
-a) Agree, because the highest level of independence is the best choice at every test level
+b) is correct: when the same test suite is repeated, the tests find fewer and fewer new defects; the tests and test data need to be modified and new tests written (syllabus 1.3, principle 5 "tests wear out").<br>
+*b) đúng: chạy lặp lại cùng bộ test thì test ngày càng ít tìm được defect mới; cần sửa test, test data và viết test mới (syllabus 1.3, nguyên tắc 5 "tests wear out").*
 
-b) Agree, because external testers are never isolated from the development team
+a) is wrong: defect clustering is an input for risk-based testing, not the reason a test suite stops being effective, and it does not say to test only the old modules.<br>
+*a) sai: defect clustering là đầu vào cho risk-based testing, không phải lý do bộ test hết hiệu quả, và không bảo chỉ test những module cũ.*
 
-c) Disagree: independence does not replace familiarity, developers can find many defects in their own code, and several levels of independence are usually best
+c) is wrong: principle 2 says the opposite: not all combinations can be tested.<br>
+*c) sai: nguyên tắc 2 nói ngược lại: không thể test mọi tổ hợp.*
 
-d) Disagree, because independent testing has no benefits compared with testing by the author
+d) is wrong: the absence-of-defects fallacy says that verification alone does not ensure system success; it does not say to stop regression testing (repeating tests is still useful in automated regression testing).<br>
+*d) sai: absence-of-defects fallacy nói về việc chỉ verification không bảo đảm hệ thống thành công; không bảo dừng regression testing (lặp lại test vẫn có ích trong automated regression).*
 
-Select ONE option.
+Nguồn: CTFL v4.0.1, mục 1.3
+</details>
 
-**Câu 3**
+**Câu 2** · K2 · FL-1.5.3
 
-A team wants to "shift left" in its next release of a tax filing app. Which of the following planned activities BEST supports this goal?
+A developer proposes that all testing of her new module, including component testing, be done only by an external test company, because "authors can never find defects in their own work". Which response is BEST?<br>
+*Một developer đề xuất rằng toàn bộ việc test module mới của cô ấy, kể cả component testing, chỉ do một công ty kiểm thử bên ngoài thực hiện, vì "tác giả không bao giờ tìm được defect trong sản phẩm của chính mình". Câu trả lời nào là TỐT NHẤT?*
 
-a) Moving performance testing to the period after release, based on monitoring in production
+a) Agree, because the highest level of independence is the best choice at every test level<br>
+*Đồng ý, vì mức độc lập cao nhất là lựa chọn tốt nhất ở mọi test level*
 
-b) Skipping system testing, because the component tests are written before the code
+b) Agree, because external testers are never isolated from the development team<br>
+*Đồng ý, vì tester bên ngoài không bao giờ bị cô lập khỏi nhóm phát triển*
 
-c) Postponing static analysis of the source code until system testing starts
+c) Disagree: independence does not replace familiarity, developers can find many defects in their own code, and several levels of independence are usually best<br>
+*Không đồng ý: tính độc lập không thay thế được sự am hiểu, developer có thể tìm nhiều defect trong code của mình, và thường tốt nhất là kết hợp nhiều mức độc lập*
 
-d) Testers reviewing the user stories for ambiguities and inconsistencies before implementation starts
+d) Disagree, because independent testing has no benefits compared with testing by the author<br>
+*Không đồng ý, vì kiểm thử độc lập không có lợi ích gì so với việc tác giả tự test*
 
-Select ONE option.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Câu 4**
+<details><summary>Đáp án / Answer</summary>
 
-The interfaces between the order component and the inventory component of the same web shop are tested, following a bottom-up integration strategy. Which test level is this?
+**Đáp án: c** · K2 · FL-1.5.3
 
-a) Component integration testing
+c) is correct: independence helps find different kinds of defects but does not replace familiarity; developers can find many defects in their own code; for most projects several levels of independence should be combined, for example developers doing component testing (syllabus 1.5.3).<br>
+*c) đúng: independence giúp tìm loại defect khác nhưng không thay được sự am hiểu; developer tìm được nhiều defect trong code của mình; với đa số dự án nên kết hợp nhiều mức independence, ví dụ developer làm component test (syllabus 1.5.3).*
 
-b) System integration testing
+a) is wrong: the syllabus recommends several levels of independence, not the highest level at every test level.<br>
+*a) sai: syllabus khuyên nhiều mức independence, không phải mức cao nhất ở mọi test level.*
 
-c) Component testing
+b) is wrong: being isolated from the development team is a drawback of independent testers.<br>
+*b) sai: bị cô lập khỏi team phát triển là một nhược điểm của tester độc lập.*
 
-d) Acceptance testing
+d) is wrong: independence has real benefits: independent testers recognize different kinds of failures and defects and verify stakeholders' assumptions.<br>
+*d) sai: independence có lợi ích thật: tester độc lập nhận ra loại failure và defect khác, kiểm chứng giả định của stakeholder.*
 
-Select ONE option.
+Nguồn: CTFL v4.0.1, mục 1.5.3
+</details>
 
-**Câu 5**
+**Câu 3** · K2 · FL-2.1.5
 
-Consider the following review roles and responsibilities:
+A team wants to "shift left" in its next release of a tax filing app. Which of the following planned activities BEST supports this goal?<br>
+*Một nhóm muốn "shift left" trong bản phát hành tới của một app khai thuế. Hoạt động dự kiến nào sau đây hỗ trợ mục tiêu này TỐT NHẤT?*
 
-1. Manager
-2. Review leader
-3. Moderator
-4. Scribe
+a) Moving performance testing to the period after release, based on monitoring in production<br>
+*Dời performance testing sang giai đoạn sau phát hành, dựa trên việc giám sát trên production*
 
-A. Collates the anomalies found by the reviewers and records the decisions made in the review meeting
-B. Decides what is to be reviewed and provides staff and time for the review
-C. Takes overall responsibility for the review, including who will be involved and when and where it takes place
-D. Mediates between the participants and manages the time of the review meeting
+b) Skipping system testing, because the component tests are written before the code<br>
+*Bỏ qua system testing, vì component test được viết trước code*
 
-Which of the following BEST matches the roles with their responsibilities?
+c) Postponing static analysis of the source code until system testing starts<br>
+*Hoãn static analysis source code tới khi system testing bắt đầu*
 
-a) 1C, 2B, 3D, 4A
+d) Testers reviewing the user stories for ambiguities and inconsistencies before implementation starts<br>
+*Tester review các user story để tìm chỗ mơ hồ và không nhất quán trước khi bắt đầu cài đặt*
 
-b) 1B, 2C, 3D, 4A
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-c) 1B, 2D, 3C, 4A
+<details><summary>Đáp án / Answer</summary>
 
-d) 1B, 2C, 3A, 4D
+**Đáp án: d** · K2 · FL-2.1.5
 
-Select ONE option.
+d) is correct: reviewing the specification from a tester's perspective before coding is a shift-left practice (syllabus 2.1.5).<br>
+*d) đúng: review đặc tả từ góc nhìn tester trước khi code là thực hành shift left (syllabus 2.1.5).*
 
-**Câu 6**
+a) is wrong: moving testing to after the release goes in the opposite direction.<br>
+*a) sai: dời test ra sau release là hướng ngược lại.*
 
-A team uses acceptance test-driven development (ATDD) for the following user story:
+b) is wrong: shift left does not mean skipping testing later in the lifecycle.<br>
+*b) sai: shift left không có nghĩa bỏ qua test ở giai đoạn sau.*
 
-"As a parent, I want to enrol my child in a summer coding camp online, so that I can secure a place."
+c) is wrong: shift left recommends doing static analysis before dynamic testing or as part of an automated process.<br>
+*c) sai: shift left khuyên làm static analysis trước dynamic testing hoặc trong quy trình tự động.*
 
-- AC1: Only children aged 8 to 14 can be enrolled
-- AC2: A camp group has at most 12 children; when it is full, the enrolment is rejected with the message "Group full"
-- AC3: After a successful enrolment, a confirmation e-mail is sent to the parent
+Nguồn: CTFL v4.0.1, mục 2.1.5
+</details>
 
-Following the typical order of creating test cases in ATDD, which test case should be created FIRST?
+**Câu 4** · K2 · FL-2.2.1
 
-a) A parent tries to enrol a 7-year-old child; the enrolment is rejected
+The interfaces between the order component and the inventory component of the same web shop are tested, following a bottom-up integration strategy. Which test level is this?<br>
+*Các interface giữa component đơn hàng và component kho của cùng một cửa hàng web được test, theo chiến lược tích hợp bottom-up. Đây là test level nào?*
 
-b) The enrolment page responds within two seconds when 3,000 parents use it at the same time
+a) Component integration testing<br>
+*Component integration testing*
 
-c) A parent enrols a 10-year-old child in a group with 5 children; the enrolment is confirmed, the group has 6 children and a confirmation e-mail is sent
+b) System integration testing<br>
+*System integration testing*
 
-d) A parent enrols a child and books a private lesson with a camp coach in the same step
+c) Component testing<br>
+*Component testing*
 
-Select ONE option.
+d) Acceptance testing<br>
+*Acceptance testing*
 
-**Câu 7**
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-A tester prepares a checklist for checklist-based testing of the web forms of an application. Which of the following items is MOST suitable for the checklist?
+<details><summary>Đáp án / Answer</summary>
 
-a) "Is the software of good quality?"
+**Đáp án: a** · K2 · FL-2.2.1
 
-b) "Has the code reached at least 80 % statement coverage?"
+a) is correct: testing the interfaces and interactions between components of the same system is component integration testing; this level depends heavily on the integration strategy (bottom-up, top-down, big-bang) (syllabus 2.2.1).<br>
+*a) đúng: test interface và tương tác giữa các component trong cùng hệ thống là component integration testing; level này phụ thuộc nhiều vào chiến lược tích hợp (bottom-up, top-down, big-bang) (syllabus 2.2.1).*
 
-c) "Do all source files follow the naming conventions?"
+b) is wrong: system integration testing tests interfaces with other systems and external services.<br>
+*b) sai: system integration testing test interface với hệ thống khác và dịch vụ bên ngoài.*
 
-d) "Is an error message displayed next to each mandatory field that is left empty?"
+c) is wrong: component testing tests individual components in isolation.<br>
+*c) sai: component testing test từng component riêng lẻ.*
 
-Select ONE option.
+d) is wrong: acceptance testing confirms that the system meets the business needs.<br>
+*d) sai: acceptance testing xác nhận hệ thống đáp ứng nhu cầu nghiệp vụ.*
 
-**Câu 8**
+Nguồn: CTFL v4.0.1, mục 2.2.1
+</details>
 
-A test manager uses Wideband Delphi to estimate the test effort for a new reporting module. The team has agreed that an estimate is out of range if it differs by more than 20 % from the median of all estimates. In the first round, four experts estimate in isolation: 18, 20, 22 and 40 person-days.
+**Câu 5** · K1 · FL-3.2.3
 
-What should happen NEXT?
+Consider the following review roles and responsibilities:<br>
+*Xét các vai trò review và trách nhiệm sau:*
 
-a) The average of the four estimates, 25 person-days, is taken as the final estimate
+1. Manager<br>
+   *Manager*
 
-b) The experts discuss their estimates, and then each expert makes a new estimate in isolation
+2. Review leader<br>
+   *Review leader*
 
-c) The estimate of 40 person-days is discarded, and the average of the other three, 20 person-days, is used
+3. Moderator<br>
+   *Moderator*
 
-d) The value 20 person-days is used as the most likely estimate in a three-point estimation
+4. Scribe<br>
+   *Scribe*
 
-Select ONE option.
+A. Collates the anomalies found by the reviewers and records the decisions made in the review meeting<br>
+*A. Tổng hợp các anomaly mà reviewer tìm thấy và ghi lại các quyết định trong buổi họp review*
 
-**Câu 9**
+B. Decides what is to be reviewed and provides staff and time for the review<br>
+*B. Quyết định cái gì được review và cung cấp nhân sự, thời gian cho review*
 
-A product risk states that the colour scheme of a new app may not appeal to some users of one small market segment. The risk level is rated very low, and the product owner decides to take no action. Which response to the risk is this?
+C. Takes overall responsibility for the review, including who will be involved and when and where it takes place<br>
+*C. Chịu trách nhiệm tổng thể cho buổi review, gồm việc ai tham gia và review diễn ra khi nào, ở đâu*
 
-a) Risk acceptance
+D. Mediates between the participants and manages the time of the review meeting<br>
+*D. Hòa giải giữa những người tham gia và quản lý thời gian của buổi họp review*
 
-b) Risk mitigation by testing
+Which of the following BEST matches the roles with their responsibilities?<br>
+*Phương án nào sau đây ghép các vai trò với trách nhiệm ĐÚNG NHẤT?*
 
-c) Risk transfer
+a) 1C, 2B, 3D, 4A<br>
+*1C, 2B, 3D, 4A*
 
-d) Contingency plan
+b) 1B, 2C, 3D, 4A<br>
+*1B, 2C, 3D, 4A*
 
-Select ONE option.
+c) 1B, 2D, 3C, 4A<br>
+*1B, 2D, 3C, 4A*
 
-**Câu 10**
+d) 1B, 2C, 3A, 4D<br>
+*1B, 2C, 3A, 4D*
 
-A company has bought a test execution tool and plans to automate its regression tests. The test manager lists possible consequences. Which of them is a RISK of test automation rather than a benefit?
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-a) Testers stop analysing results themselves and accept whatever the tool reports as correct
+<details><summary>Đáp án / Answer</summary>
 
-b) Coverage is measured by the tool, giving an objective figure
+**Đáp án: b** · K1 · FL-3.2.3
 
-c) The regression suite runs overnight instead of over three days, so defects are reported sooner
+b) is correct (syllabus 3.2.3): the manager decides what is to be reviewed and provides resources (1B); the review leader takes overall responsibility, decides who is involved, organizes when and where (2C); the moderator (facilitator) mediates and manages the meeting time (3D); the scribe (recorder) collates anomalies and records decisions (4A).<br>
+*b) đúng (syllabus 3.2.3): manager quyết định review cái gì và cấp nguồn lực (1B); review leader chịu trách nhiệm chung, chọn người tham gia, tổ chức thời gian, địa điểm (2C); moderator (facilitator) hòa giải, quản lý thời gian buổi họp (3D); scribe (recorder) gom anomaly, ghi quyết định (4A).*
 
-d) Test data is entered the same way in every run, so typing mistakes no longer occur
+a) is wrong: it swaps manager and review leader.<br>
+*a) sai: đảo manager và review leader.*
 
-Select ONE option.
+c) is wrong: it swaps review leader and moderator.<br>
+*c) sai: đảo review leader và moderator.*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+d) is wrong: it swaps moderator and scribe.<br>
+*d) sai: đảo moderator và scribe.*
+
+Nguồn: CTFL v4.0.1, mục 3.2.3
+</details>
+
+**Câu 6** · K3 · FL-4.5.3
+
+A team uses acceptance test-driven development (ATDD) for the following user story:<br>
+*Một nhóm dùng acceptance test-driven development (ATDD) cho user story sau:*
+
+"As a parent, I want to enrol my child in a summer coding camp online, so that I can secure a place."<br>
+*"Là một phụ huynh, tôi muốn đăng ký trực tuyến cho con tham gia trại hè lập trình, để chắc chắn có chỗ."*
+
+- AC1: Only children aged 8 to 14 can be enrolled<br>
+  *AC1: Chỉ trẻ từ 8 đến 14 tuổi mới được đăng ký*
+
+- AC2: A camp group has at most 12 children; when it is full, the enrolment is rejected with the message "Group full"<br>
+  *AC2: Một nhóm trại có tối đa 12 trẻ; khi đủ người, việc đăng ký bị từ chối với thông báo "Group full"*
+
+- AC3: After a successful enrolment, a confirmation e-mail is sent to the parent<br>
+  *AC3: Sau khi đăng ký thành công, một e-mail xác nhận được gửi tới phụ huynh*
+
+Following the typical order of creating test cases in ATDD, which test case should be created FIRST?<br>
+*Theo thứ tự tạo test case điển hình trong ATDD, test case nào nên được tạo ĐẦU TIÊN?*
+
+a) A parent tries to enrol a 7-year-old child; the enrolment is rejected<br>
+*Một phụ huynh cố đăng ký cho trẻ 7 tuổi; việc đăng ký bị từ chối*
+
+b) The enrolment page responds within two seconds when 3,000 parents use it at the same time<br>
+*Trang đăng ký phản hồi trong vòng hai giây khi 3,000 phụ huynh dùng cùng lúc*
+
+c) A parent enrols a 10-year-old child in a group with 5 children; the enrolment is confirmed, the group has 6 children and a confirmation e-mail is sent<br>
+*Một phụ huynh đăng ký cho trẻ 10 tuổi vào một nhóm có 5 trẻ; việc đăng ký được xác nhận, nhóm có 6 trẻ và một e-mail xác nhận được gửi*
+
+d) A parent enrols a child and books a private lesson with a camp coach in the same step<br>
+*Một phụ huynh đăng ký cho con và đặt một buổi học riêng với huấn luyện viên của trại trong cùng một bước*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: c** · K3 · FL-4.5.3
+
+c) is correct: in ATDD the first test cases are typically positive (correct behavior without exceptions or errors), then negative, and finally non-functional; test c is positive and matches all three ACs: 10 is within 8–14, a group of 5 has room, and a confirmation e-mail is sent (syllabus 4.5.3).<br>
+*c) đúng: trong ATDD, test case đầu tiên thường là positive (hành vi đúng, không có lỗi hay ngoại lệ), sau đó mới tới negative, cuối cùng là non-functional; test c là positive, khớp cả ba AC: 10 tuổi nằm trong 8–14, nhóm 5 trẻ còn chỗ, có e-mail xác nhận (syllabus 4.5.3).*
+
+a) is wrong: it is a negative test for AC1, written after the positive tests.<br>
+*a) sai: test negative cho AC1, viết sau các test positive.*
+
+b) is wrong: it is non-functional, written last.<br>
+*b) sai: non-functional, viết sau cùng.*
+
+d) is wrong: booking a private lesson with a coach goes beyond the user story; test cases must not go beyond the story.<br>
+*d) sai: đặt buổi học riêng với huấn luyện viên vượt ra ngoài user story; test case không được vượt quá story.*
+
+Nguồn: CTFL v4.0.1, mục 4.5.3
+</details>
+
+**Câu 7** · K2 · FL-4.4.3
+
+A tester prepares a checklist for checklist-based testing of the web forms of an application. Which of the following items is MOST suitable for the checklist?<br>
+*Một tester chuẩn bị checklist cho checklist-based testing các web form của một ứng dụng. Mục nào sau đây PHÙ HỢP NHẤT cho checklist?*
+
+a) "Is the software of good quality?"<br>
+*"Phần mềm có chất lượng tốt không?"*
+
+b) "Has the code reached at least 80 % statement coverage?"<br>
+*"Code đã đạt ít nhất 80 % statement coverage chưa?"*
+
+c) "Do all source files follow the naming conventions?"<br>
+*"Mọi file source có tuân theo quy ước đặt tên không?"*
+
+d) "Is an error message displayed next to each mandatory field that is left empty?"<br>
+*"Có thông báo lỗi hiển thị cạnh mỗi trường bắt buộc bị để trống không?"*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: d** · K2 · FL-4.4.3
+
+d) is correct: checklist items should be phrased as questions and be checkable separately and directly (syllabus 4.4.3).<br>
+*d) đúng: mục checklist nên ở dạng câu hỏi, kiểm được riêng và trực tiếp (syllabus 4.4.3).*
+
+a) is wrong: it is too general.<br>
+*a) sai: quá chung chung.*
+
+b) is wrong: a coverage level fits better as an exit criterion, and it can be measured automatically.<br>
+*b) sai: mức coverage hợp với exit criteria hơn, và đo được tự động.*
+
+c) is wrong: it can be checked automatically by a static analysis tool; the syllabus recommends not putting such items in a checklist.<br>
+*c) sai: kiểm được tự động bằng static analysis tool; syllabus khuyên không đưa vào checklist.*
+
+Nguồn: CTFL v4.0.1, mục 4.4.3
+</details>
+
+**Câu 8** · K3 · FL-5.1.4
+
+A test manager uses Wideband Delphi to estimate the test effort for a new reporting module. The team has agreed that an estimate is out of range if it differs by more than 20 % from the median of all estimates. In the first round, four experts estimate in isolation: 18, 20, 22 and 40 person-days.<br>
+*Một test manager dùng Wideband Delphi để ước lượng test effort cho một module báo cáo mới. Nhóm đã thống nhất rằng một ước lượng là lệch ngưỡng nếu nó chênh hơn 20 % so với trung vị của mọi ước lượng. Ở vòng đầu, bốn chuyên gia ước lượng độc lập: 18, 20, 22 và 40 person-day.*
+
+What should happen NEXT?<br>
+*Điều gì nên xảy ra TIẾP THEO?*
+
+a) The average of the four estimates, 25 person-days, is taken as the final estimate<br>
+*Trung bình của bốn ước lượng, 25 person-day, được lấy làm ước lượng cuối cùng*
+
+b) The experts discuss their estimates, and then each expert makes a new estimate in isolation<br>
+*Các chuyên gia thảo luận về ước lượng của mình, rồi mỗi chuyên gia ước lượng lại một cách độc lập*
+
+c) The estimate of 40 person-days is discarded, and the average of the other three, 20 person-days, is used<br>
+*Ước lượng 40 person-day bị loại, và trung bình của ba ước lượng còn lại, 20 person-day, được dùng*
+
+d) The value 20 person-days is used as the most likely estimate in a three-point estimation<br>
+*Giá trị 20 person-day được dùng làm ước lượng khả năng cao nhất trong three-point estimation*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: b** · K3 · FL-5.1.4
+
+b) is correct: the median of 18, 20, 22, 40 is 21; the ± 20 % range is 16.8 to 25.2, so 40 is out of range. In Wideband Delphi, when estimates deviate beyond the agreed range, the experts discuss them and then each estimates again in isolation; this repeats until consensus (syllabus 5.1.4).<br>
+*b) đúng: trung vị của 18, 20, 22, 40 là 21; ngưỡng ± 20 % là 16,8 đến 25,2, nên 40 nằm ngoài ngưỡng. Theo Wideband Delphi, khi có ước lượng lệch ngoài ngưỡng đã thống nhất, các chuyên gia thảo luận rồi mỗi người ước lượng lại một mình; lặp tới khi đồng thuận (syllabus 5.1.4).*
+
+a) is wrong: 25 = 100 / 4 is the plain average; Wideband Delphi does not take the average before consensus is reached.<br>
+*a) sai: 25 = 100 / 4 là trung bình cộng; Wideband Delphi không lấy trung bình khi chưa đồng thuận.*
+
+c) is wrong: 20 = 60 / 3; dropping the deviating estimate without discussion loses the information that expert has, which is exactly what the technique wants to use.<br>
+*c) sai: 20 = 60 / 3; bỏ ước lượng lệch mà không thảo luận làm mất thông tin chuyên gia đó có, đúng thứ kỹ thuật muốn khai thác.*
+
+d) is wrong: three-point estimation is a different technique and needs three estimates: optimistic, most likely, pessimistic.<br>
+*d) sai: three-point là kỹ thuật khác, cần ba ước lượng lạc quan, khả năng nhất, bi quan.*
+
+Also remember (5.1.4): Planning Poker is a variant of Wideband Delphi, commonly used in Agile, with estimates made using numbered cards.<br>
+*Ghi nhớ thêm (5.1.4): Planning Poker là biến thể của Wideband Delphi, hay dùng trong Agile, ước lượng bằng thẻ số.*
+
+Nguồn: CTFL v4.0.1, mục 5.1.4
+</details>
+
+**Câu 9** · K2 · FL-5.2.4
+
+A product risk states that the colour scheme of a new app may not appeal to some users of one small market segment. The risk level is rated very low, and the product owner decides to take no action. Which response to the risk is this?<br>
+*Một product risk nêu rằng bảng màu của một app mới có thể không hấp dẫn với một số người dùng thuộc một phân khúc thị trường nhỏ. Risk level được đánh giá là rất thấp, và product owner quyết định không làm gì. Đây là phản ứng nào với rủi ro?*
+
+a) Risk acceptance<br>
+*Risk acceptance*
+
+b) Risk mitigation by testing<br>
+*Risk mitigation by testing*
+
+c) Risk transfer<br>
+*Risk transfer*
+
+d) Contingency plan<br>
+*Contingency plan*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: a** · K2 · FL-5.2.4
+
+a) is correct: taking no action on an analysed risk is risk acceptance (syllabus 5.2.4).<br>
+*a) đúng: không làm gì với risk đã phân tích là risk acceptance (syllabus 5.2.4).*
+
+b) is wrong: no test activity is mentioned.<br>
+*b) sai: không có hoạt động test nào được nêu.*
+
+c) is wrong: transfer moves the consequences to another party.<br>
+*c) sai: transfer chuyển hậu quả sang bên khác.*
+
+d) is wrong: no fallback has been prepared.<br>
+*d) sai: không có phương án dự phòng nào được chuẩn bị.*
+
+Nguồn: CTFL v4.0.1, mục 5.2.4
+</details>
+
+**Câu 10** · K1 · FL-6.2.1
+
+A company has bought a test execution tool and plans to automate its regression tests. The test manager lists possible consequences. Which of them is a RISK of test automation rather than a benefit?<br>
+*Một công ty đã mua một công cụ thực thi test và dự định tự động hóa các regression test. Test manager liệt kê các hệ quả có thể xảy ra. Hệ quả nào là một RỦI RO của test automation chứ không phải lợi ích?*
+
+a) Testers stop analysing results themselves and accept whatever the tool reports as correct<br>
+*Tester ngừng tự phân tích kết quả và chấp nhận mọi thứ công cụ báo là đúng*
+
+b) Coverage is measured by the tool, giving an objective figure<br>
+*Coverage được công cụ đo, cho một con số khách quan*
+
+c) The regression suite runs overnight instead of over three days, so defects are reported sooner<br>
+*Bộ regression chạy qua đêm thay vì trong ba ngày, nên defect được báo sớm hơn*
+
+d) Test data is entered the same way in every run, so typing mistakes no longer occur<br>
+*Test data được nhập theo cùng một cách ở mọi lần chạy, nên không còn lỗi gõ nhầm*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: a** · K1 · FL-6.2.1
+
+a) is correct: over-reliance on the tool, ignoring human critical thinking, is a risk of test automation (syllabus 6.2).<br>
+*a) đúng: dựa vào tool quá mức, bỏ qua tư duy phản biện của con người là một risk của test automation (syllabus 6.2).*
+
+b) is wrong: more objective assessment (for example coverage) is a benefit.<br>
+*b) sai: đánh giá khách quan hơn (ví dụ coverage) là lợi ích.*
+
+c) is wrong: shorter execution times and earlier defect detection are benefits.<br>
+*c) sai: rút ngắn thời gian chạy, phát hiện defect sớm hơn là lợi ích.*
+
+d) is wrong: consistency and avoiding simple human errors are benefits.<br>
+*d) sai: nhất quán, tránh lỗi đơn giản của con người là lợi ích.*
+
+Nguồn: CTFL v4.0.1, mục 6.2
+</details>
+
+<details><summary>Bảng đáp án / Answer key</summary>
 
 | Câu | Đáp án | LO |
 |---|---|---|
@@ -410,77 +688,6 @@ Select ONE option.
 | 8 | b | FL-5.1.4 (K3) |
 | 9 | a | FL-5.2.4 (K2) |
 | 10 | a | FL-6.2.1 (K1) |
-
-**Câu 1: b**
-
-- Vì sao đúng: chạy lặp lại cùng bộ test thì test ngày càng ít tìm được defect mới; cần sửa test, test data và viết test mới (syllabus 1.3, nguyên tắc 5 "tests wear out").
-- a) sai: defect clustering là đầu vào cho risk-based testing, không phải lý do bộ test hết hiệu quả, và không bảo chỉ test những module cũ.
-- c) sai: nguyên tắc 2 nói ngược lại: không thể test mọi tổ hợp.
-- d) sai: absence-of-defects fallacy nói về việc chỉ verification không bảo đảm hệ thống thành công; không bảo dừng regression testing (lặp lại test vẫn có ích trong automated regression).
-
-**Câu 2: c**
-
-- Vì sao đúng: independence giúp tìm loại defect khác nhưng không thay được sự am hiểu; developer tìm được nhiều defect trong code của mình; với đa số dự án nên kết hợp nhiều mức independence, ví dụ developer làm component test (syllabus 1.5.3).
-- a) sai: syllabus khuyên nhiều mức independence, không phải mức cao nhất ở mọi test level.
-- b) sai: bị cô lập khỏi team phát triển là một nhược điểm của tester độc lập.
-- d) sai: independence có lợi ích thật: tester độc lập nhận ra loại failure và defect khác, kiểm chứng giả định của stakeholder.
-
-**Câu 3: d**
-
-- Vì sao đúng: review đặc tả từ góc nhìn tester trước khi code là thực hành shift left (syllabus 2.1.5).
-- a) sai: dời test ra sau release là hướng ngược lại.
-- b) sai: shift left không có nghĩa bỏ qua test ở giai đoạn sau.
-- c) sai: shift left khuyên làm static analysis trước dynamic testing hoặc trong quy trình tự động.
-
-**Câu 4: a**
-
-- Vì sao đúng: test interface và tương tác giữa các component trong cùng hệ thống là component integration testing; level này phụ thuộc nhiều vào chiến lược tích hợp (bottom-up, top-down, big-bang) (syllabus 2.2.1).
-- b) sai: system integration testing test interface với hệ thống khác và dịch vụ bên ngoài.
-- c) sai: component testing test từng component riêng lẻ.
-- d) sai: acceptance testing xác nhận hệ thống đáp ứng nhu cầu nghiệp vụ.
-
-**Câu 5: b**
-
-- Vì sao đúng (syllabus 3.2.3): manager quyết định review cái gì và cấp nguồn lực (1B); review leader chịu trách nhiệm chung, chọn người tham gia, tổ chức thời gian, địa điểm (2C); moderator (facilitator) hòa giải, quản lý thời gian buổi họp (3D); scribe (recorder) gom anomaly, ghi quyết định (4A).
-- a) sai: đảo manager và review leader.
-- c) sai: đảo review leader và moderator.
-- d) sai: đảo moderator và scribe.
-
-**Câu 6: c**
-
-- Vì sao đúng: trong ATDD, test case đầu tiên thường là positive (hành vi đúng, không có lỗi hay ngoại lệ), sau đó mới tới negative, cuối cùng là non-functional; test c là positive, khớp cả ba AC: 10 tuổi nằm trong 8–14, nhóm 5 trẻ còn chỗ, có e-mail xác nhận (syllabus 4.5.3).
-- a) sai: test negative cho AC1, viết sau các test positive.
-- b) sai: non-functional, viết sau cùng.
-- d) sai: đặt buổi học riêng với huấn luyện viên vượt ra ngoài user story; test case không được vượt quá story.
-
-**Câu 7: d**
-
-- Vì sao đúng: mục checklist nên ở dạng câu hỏi, kiểm được riêng và trực tiếp (syllabus 4.4.3).
-- a) sai: quá chung chung.
-- b) sai: mức coverage hợp với exit criteria hơn, và đo được tự động.
-- c) sai: kiểm được tự động bằng static analysis tool; syllabus khuyên không đưa vào checklist.
-
-**Câu 8: b**
-
-- Vì sao đúng: trung vị của 18, 20, 22, 40 là 21; ngưỡng ± 20 % là 16,8 đến 25,2, nên 40 nằm ngoài ngưỡng. Theo Wideband Delphi, khi có ước lượng lệch ngoài ngưỡng đã thống nhất, các chuyên gia thảo luận rồi mỗi người ước lượng lại một mình; lặp tới khi đồng thuận (syllabus 5.1.4).
-- a) sai: 25 = 100 / 4 là trung bình cộng; Wideband Delphi không lấy trung bình khi chưa đồng thuận.
-- c) sai: 20 = 60 / 3; bỏ ước lượng lệch mà không thảo luận làm mất thông tin chuyên gia đó có, đúng thứ kỹ thuật muốn khai thác.
-- d) sai: three-point là kỹ thuật khác, cần ba ước lượng lạc quan, khả năng nhất, bi quan.
-- Ghi nhớ thêm (5.1.4): Planning Poker là biến thể của Wideband Delphi, hay dùng trong Agile, ước lượng bằng thẻ số.
-
-**Câu 9: a**
-
-- Vì sao đúng: không làm gì với risk đã phân tích là risk acceptance (syllabus 5.2.4).
-- b) sai: không có hoạt động test nào được nêu.
-- c) sai: transfer chuyển hậu quả sang bên khác.
-- d) sai: không có phương án dự phòng nào được chuẩn bị.
-
-**Câu 10: a**
-
-- Vì sao đúng: dựa vào tool quá mức, bỏ qua tư duy phản biện của con người là một risk của test automation (syllabus 6.2).
-- b) sai: đánh giá khách quan hơn (ví dụ coverage) là lợi ích.
-- c) sai: rút ngắn thời gian chạy, phát hiện defect sớm hơn là lợi ích.
-- d) sai: nhất quán, tránh lỗi đơn giản của con người là lợi ích.
 
 </details>
 
@@ -503,5 +710,7 @@ Select ONE option.
 - **Phụ thuộc vẽ bằng mũi tên**: chép lại thành chuỗi trên nháp, xếp hết rồi mới đọc vị trí đề hỏi (đề mẫu C câu 32).
 - **Three-point cho một test case rồi hỏi tổng**: nhân số lượng sau khi tính E (đề mẫu D câu 31); additional coverage chỉ đếm requirement chưa phủ (đề mẫu D câu 32).
 - **Ba câu chọn hai ở đề D**: câu 20 (EP), 30 (exit criteria), 35 (product risk); đánh Đ/S cả năm lựa chọn.
-- **Học chủ đề mới trong 24 giờ cuối**: dễ lẫn với kiến thức đã chắc; chỉ ôn tóm tắt, công thức, sổ tay (kinh nghiệm, xem [trước ngày thi](../kinh-nghiem/truoc-ngay-thi.md#24-giờ-cuối)).
+
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** **Học chủ đề mới trong 24 giờ cuối**: dễ lẫn với kiến thức đã chắc; chỉ ôn tóm tắt, công thức, sổ tay (xem [trước ngày thi](../kinh-nghiem/truoc-ngay-thi.md#24-giờ-cuối)).
+
 - **Không kiểm thời gian làm bài được cấp**: thi bằng ngôn ngữ không phải tiếng mẹ đẻ có thể được thêm 25 %; cách đăng ký chế độ này theo quy định của đơn vị tổ chức thi.

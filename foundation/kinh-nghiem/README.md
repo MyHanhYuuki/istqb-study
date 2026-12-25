@@ -3,7 +3,7 @@
 Mẹo làm bài, các cặp khái niệm hay nhầm, cách khái niệm hiện ra ở dự án thật và việc cần làm trước ngày thi.
 
 - **Nguồn kiến thức**: syllabus CTFL v4.0.1, Exam Structure Tables v1.21, đề mẫu A–D (ghi mục ở từng ý)
-- **Phần kinh nghiệm**: luôn ghi nhãn "kinh nghiệm (không phải đáp án thi)"; không bao giờ thay cho syllabus
+- **Phần kinh nghiệm**: luôn ghi nhãn "Kinh nghiệm thực tế (không phải nội dung syllabus)"; không bao giờ thay cho syllabus
 - **Chỗ syllabus không nói**: ghi "diễn giải"
 - **Khi nào đọc**: ngày 1 đọc [mẹo làm bài](meo-lam-bai.md); từ ngày 10 đọc [lỗi hay sai](loi-hay-sai.md) trước mỗi đề mẫu
 

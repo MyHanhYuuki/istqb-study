@@ -2,8 +2,11 @@
 
 Giáo án buổi 7: học phần còn lại của chương 4 (statement / branch coverage, ba kỹ thuật dựa trên kinh nghiệm, user story, acceptance criteria, ATDD), rồi ôn tổng cả chương trước khi làm đề tự soạn đầu tiên.
 
-- **Learning objective**: FL-4.3.1 → FL-4.5.3 (8 K2, 1 K3); ôn tổng FL-4.1.1 → FL-4.5.3
-- **Thời lượng**: ≈ 120 phút
+- **Chứng chỉ**: CTFL v4.0.1
+- **Chương**: 4
+- **LO**: FL-4.3.1 → FL-4.5.3 (8 K2, 1 K3); ôn tổng FL-4.1.1 → FL-4.5.3
+- **Loại**: lý thuyết
+- **Thời gian**: ≈ 120 phút
 - **Số câu trong đề liên quan**: 6 / 40 cho các LO mới của ngày (5 K2 + 1 K3, câu 24–29 ở đề mẫu A–D); cả chương 4 là 11 câu (6 K2 + 5 K3)
 - **Chuẩn bị**: [lý thuyết chương 4](../ly-thuyet/ch04-phan-tich-va-thiet-ke-test.md), [công thức statement / branch](../on-tap-nhanh/cong-thuc.md#5-statement-coverage-và-branch-coverage), [statement và branch hay nhầm](../kinh-nghiem/loi-hay-sai.md#12-statement-coverage-và-branch-coverage), điểm phải nhớ của [ngày 5](ngay-05-ep-va-bva.md#điểm-phải-nhớ) và [ngày 6](ngay-06-decision-table-va-state-transition.md#điểm-phải-nhớ)
 
@@ -202,7 +205,8 @@ Theo syllabus CTFL v4.0.1 mục 4.5 và 4.5.1, user story viết cộng tác là
 - Đề nói "card", "conversation", "confirmation" → **3 C**.
 - Đề nói "shared vision", "collective understanding", "how the software will be used" → **Conversation**.
 - **Bẫy:** đề mẫu D câu 28 hỏi practice giúp cả team hiểu chung thứ cần giao; đáp án là Conversation; planning poker (ước lượng), review (tìm mâu thuẫn), iteration planning (ưu tiên story) là nhiễu.
-- **Bẫy (kinh nghiệm):** chữ T trong INVEST là Testable, chữ S là Small; đề có thể thay bằng từ gần nghĩa.
+
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** Bẫy: chữ T trong INVEST là Testable, chữ S là Small; đề có thể thay bằng từ gần nghĩa.
 
 Nguồn: Syllabus CTFL v4.0.1, mục 4.5, 4.5.1; đề mẫu D câu 28.
 
@@ -376,9 +380,10 @@ Bước 5, rà lại theo quy tắc của syllabus 4.5.3:
 
 Làm trong 20 phút, không xem lời giải. Tỉ lệ: 7 câu K2 (FL-4.3.1 → FL-4.5.2) và 3 câu K3 (ATDD và hai câu ôn tổng chương 4).
 
-**Câu 1**
+**Câu 1** · K2 · FL-4.3.1
 
-Consider the following pseudocode:
+Consider the following pseudocode:<br>
+*Xét đoạn pseudocode sau:*
 
 ```text
 1  read age, isMember
@@ -392,21 +397,53 @@ Consider the following pseudocode:
 9  print price
 ```
 
-Test case T1 uses age = 30 and isMember = false. What statement coverage does T1 achieve?
+Test case T1 uses age = 30 and isMember = false. What statement coverage does T1 achieve?<br>
+*Test case T1 dùng age = 30 và isMember = false. T1 đạt statement coverage bao nhiêu?*
 
-a) 56%
+a) 56%<br>
+*56%*
 
-b) 71%
+b) 71%<br>
+*71%*
 
-c) 78%
+c) 78%<br>
+*78%*
 
-d) 100%
+d) 100%<br>
+*100%*
 
-Select ONE option.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Câu 2**
+<details><summary>Đáp án / Answer</summary>
 
-Consider the following control flow graph. Nodes 2 and 4 are decisions.
+**Đáp án: b** · K2 · FL-4.3.1
+
+Executable statements: 1, 2, 3, 4, 6, 7, 9 → 7 (interpretation: `endif` is not counted).<br>
+*Câu lệnh thực thi được: 1, 2, 3, 4, 6, 7, 9 → 7 (diễn giải: `endif` không đếm).*
+
+T1 (30, false): 30 < 12 is false, so line 4 is skipped; isMember is false, so line 7 is skipped → executes 1, 2, 3, 6, 9 → 5 / 7 = **71 %**.<br>
+*T1 (30, false): 30 < 12 sai nên bỏ dòng 4; isMember sai nên bỏ dòng 7 → chạy 1, 2, 3, 6, 9 → 5 / 7 = **71 %**.*
+
+a) is wrong: 5 / 9 = 56 % counts the two `endif` lines in the denominator as executable statements.<br>
+*a) sai: 5 / 9 = 56 % là đếm hai dòng `endif` vào mẫu số như câu lệnh thực thi được.*
+
+c) is wrong: 7 / 9 = 78 % counts `endif` in both the numerator and the denominator.<br>
+*c) sai: 7 / 9 = 78 % là đếm `endif` vào cả tử số lẫn mẫu số.*
+
+d) is wrong: executing an `if` line does not mean the statement inside the `then` block has been executed.<br>
+*d) sai: chạy qua dòng `if` không có nghĩa là đã chạy câu lệnh bên trong khối `then`.*
+
+Also: a single test with age = 8, isMember = true already reaches 100 % statement coverage; 100 % branch coverage also needs the false branches, for example by adding T1 itself.<br>
+*Thêm: một test duy nhất age = 8, isMember = true đã đủ 100 % statement coverage; muốn 100 % branch thì cần cả nhánh false, ví dụ thêm chính T1.*
+
+Nguồn: CTFL v4.0.1, mục 4.3.1
+</details>
+
+**Câu 2** · K2 · FL-4.3.2
+
+Consider the following control flow graph. Nodes 2 and 4 are decisions.<br>
+*Xét control flow graph sau. Node 2 và node 4 là các quyết định.*
 
 ```mermaid
 flowchart TD
@@ -419,157 +456,397 @@ flowchart TD
     N2 -->|"F"| N6["6"]
 ```
 
-A test case executes the path 1 → 2 → 3 → 4 → 5 → 2 → 6.
+A test case executes the path 1 → 2 → 3 → 4 → 5 → 2 → 6.<br>
+*Một test case thực thi path 1 → 2 → 3 → 4 → 5 → 2 → 6.*
 
-What branch coverage does this test case achieve?
+What branch coverage does this test case achieve?<br>
+*Test case này đạt branch coverage bao nhiêu?*
 
-a) 43%
+a) 43%<br>
+*43%*
 
-b) 75%
+b) 75%<br>
+*75%*
 
-c) 86%
+c) 86%<br>
+*86%*
 
-d) 100%
+d) 100%<br>
+*100%*
 
-Select ONE option.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Câu 3**
+<details><summary>Đáp án / Answer</summary>
 
-A team has tested a new invoicing component only with black-box test techniques. Which of the following can white-box testing provide that black-box testing alone cannot?
+**Đáp án: c** · K2 · FL-4.3.2
 
-a) The detection of requirements that were never implemented in the component
+Branches = edges of the control flow graph: 1→2, 2→3, 3→4, 4→5, 4→2, 5→2, 2→6 → 7 branches.<br>
+*Branch = cạnh của control flow graph: 1→2, 2→3, 3→4, 4→5, 4→2, 5→2, 2→6 → 7 branch.*
 
-b) An objective measurement of the code coverage achieved by the tests
+The executed path covers 1→2, 2→3, 3→4, 4→5, 5→2, 2→6 → 6 / 7 = **86 %**; 4→2 is missing.<br>
+*Path đã chạy phủ 1→2, 2→3, 3→4, 4→5, 5→2, 2→6 → 6 / 7 = **86 %**; thiếu 4→2.*
 
-c) Test cases that remain valid when the implementation changes but the required behavior stays the same
+a) is wrong: 3 / 7 = 43 % counts only the conditional branches executed (2→3, 4→5, 2→6) in the numerator but divides by all branches.<br>
+*a) sai: 3 / 7 = 43 % là chỉ đếm conditional branch đã chạy (2→3, 4→5, 2→6) ở tử số nhưng chia cho tổng branch.*
 
-d) Test cases that can be designed before any design or code of the component exists
+b) is wrong: 3 / 4 = 75 % considers only decision outcomes (2T, 2F, 4T out of 4 outcomes); the syllabus also counts unconditional branches.<br>
+*b) sai: 3 / 4 = 75 % là chỉ xét kết quả quyết định (2T, 2F, 4T trên 4 kết quả); syllabus tính cả unconditional branch.*
 
-Select ONE option.
+d) is wrong: 100 % is node coverage (all nodes visited), not branch coverage.<br>
+*d) sai: 100 % là phủ node (mọi node đã đi qua), không phải phủ branch.*
 
-**Câu 4**
+Nguồn: CTFL v4.0.1, mục 4.3.2
+</details>
 
-A tester applies error guessing to an online shop. Which of the following anticipated problems is an example of a DATA problem?
+**Câu 3** · K2 · FL-4.3.3
 
-a) The order total is displayed with the wrong currency symbol
+A team has tested a new invoicing component only with black-box test techniques. Which of the following can white-box testing provide that black-box testing alone cannot?<br>
+*Một nhóm đã test một component lập hóa đơn mới chỉ bằng kỹ thuật test black-box. White-box testing có thể mang lại điều gì mà riêng black-box testing không làm được?*
 
-b) The calculation of the delivery date does not handle leap years
+a) The detection of requirements that were never implemented in the component<br>
+*Phát hiện các requirement chưa bao giờ được cài đặt trong component*
 
-c) A counter of items in the basket is not reset to zero after an order has been placed
+b) An objective measurement of the code coverage achieved by the tests<br>
+*Một số đo khách quan về code coverage mà các test đạt được*
 
-d) The payment module and the order module exchange the amount in different units (cents and euros)
+c) Test cases that remain valid when the implementation changes but the required behavior stays the same<br>
+*Các test case vẫn còn đúng khi phần cài đặt thay đổi nhưng hành vi yêu cầu giữ nguyên*
 
-Select ONE option.
+d) Test cases that can be designed before any design or code of the component exists<br>
+*Các test case có thể được thiết kế trước khi có bất kỳ design hay code nào của component*
 
-**Câu 5**
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-A test manager plans session-based exploratory testing for a new insurance claims portal.
+<details><summary>Đáp án / Answer</summary>
 
-Which TWO of the following factors are MOST likely to make the exploratory testing more effective?
+**Đáp án: b** · K2 · FL-4.3.3
 
-a) Detailed test procedures are written and reviewed before each session
+b) is correct: with black-box testing alone the actual code coverage cannot be measured; white-box coverage gives an objective measurement and information for creating additional tests (syllabus 4.3.3).<br>
+*b) đúng: chỉ làm black-box thì không đo được code coverage thực tế; white-box coverage cho số đo khách quan và thông tin để thêm test (syllabus 4.3.3).*
 
-b) The tester has good knowledge of the insurance domain
+a) is wrong: this is a **weakness** of white-box testing: a requirement that is not implemented has no code to cover (defect of omission).<br>
+*a) sai: đây là điểm **yếu** của white-box: requirement không được cài thì không có code để phủ (defect of omission).*
 
-c) The tester has never used similar applications, so the tester is not biased
+c) is wrong: tests that are independent of the implementation are a characteristic of black-box testing (4.1); white-box tests depend on the design.<br>
+*c) sai: test độc lập với cách cài đặt là đặc điểm của black-box (4.1); test white-box phụ thuộc thiết kế.*
 
-d) The tester is curious and creative
+d) is wrong: white-box tests can only be created once the design or code exists (4.1).<br>
+*d) sai: white-box chỉ tạo được sau khi có design hoặc code (4.1).*
 
-e) The sessions are run without test objectives, so that the tester is not restricted in any way
+Nguồn: CTFL v4.0.1, mục 4.3.3
+</details>
 
-Select TWO options.
+**Câu 4** · K2 · FL-4.4.1
 
-**Câu 6**
+A tester applies error guessing to an online shop. Which of the following anticipated problems is an example of a DATA problem?<br>
+*Một tester áp dụng error guessing cho một cửa hàng trực tuyến. Vấn đề dự đoán nào sau đây là ví dụ của một vấn đề về DỮ LIỆU (data)?*
 
-A team must test a new mobile app, but there are no detailed test cases and there is no time to write them. The team decides to use checklist-based testing.
+a) The order total is displayed with the wrong currency symbol<br>
+*Tổng tiền đơn hàng được hiển thị với ký hiệu tiền tệ sai*
 
-Which of the following BEST describes what checklist-based testing can provide in this situation?
+b) The calculation of the delivery date does not handle leap years<br>
+*Phần tính ngày giao hàng không xử lý năm nhuận*
 
-a) Identical test steps in every test run, so that the results are fully repeatable
+c) A counter of items in the basket is not reset to zero after an order has been placed<br>
+*Một biến đếm số món trong giỏ không được đặt lại về 0 sau khi đặt hàng*
 
-b) An objective measurement of the code coverage achieved by the tests
+d) The payment module and the order module exchange the amount in different units (cents and euros)<br>
+*Module thanh toán và module đơn hàng trao đổi số tiền theo các đơn vị khác nhau (cent và euro)*
 
-c) A guarantee that all high-severity defects will be found, because the checklist reflects past defects
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-d) Guidelines and some degree of consistency for the testing
+<details><summary>Đáp án / Answer</summary>
 
-Select ONE option.
+**Đáp án: c** · K2 · FL-4.4.1
 
-**Câu 7**
+c) is correct: a counter that is not reset is a **data** problem (incorrect initialization) (syllabus 4.4.1).<br>
+*c) đúng: biến đếm không được khởi tạo lại là lỗi về **data** (incorrect initialization) (syllabus 4.4.1).*
 
-The following acceptance criteria were written for user stories of an online shop:
+a) is wrong: a wrong currency symbol is an **output** problem (wrong format).<br>
+*a) sai: sai ký hiệu tiền là lỗi **output** (wrong format).*
 
-Criterion 1: Given the cart contains items worth 80 EUR, when the customer applies the code SAVE10, then the total is 72 EUR.
+b) is wrong: a missing leap-year case is a **logic** problem (missing cases).<br>
+*b) sai: thiếu trường hợp năm nhuận là lỗi **logic** (missing cases).*
 
-Criterion 2:
+d) is wrong: two modules exchanging a parameter in different units is an **interfaces** problem (parameter mismatch).<br>
+*d) sai: hai module trao đổi tham số khác đơn vị là lỗi **interfaces** (parameter mismatch).*
+
+Nguồn: CTFL v4.0.1, mục 4.4.1
+</details>
+
+**Câu 5** · K2 · FL-4.4.2
+
+A test manager plans session-based exploratory testing for a new insurance claims portal.<br>
+*Một test manager lên kế hoạch session-based exploratory testing cho một cổng xử lý hồ sơ bồi thường bảo hiểm mới.*
+
+Which TWO of the following factors are MOST likely to make the exploratory testing more effective?<br>
+*HAI yếu tố nào sau đây có NHIỀU KHẢ NĂNG NHẤT làm exploratory testing hiệu quả hơn?*
+
+a) Detailed test procedures are written and reviewed before each session<br>
+*Test procedure chi tiết được viết và review trước mỗi session*
+
+b) The tester has good knowledge of the insurance domain<br>
+*Tester có kiến thức tốt về lĩnh vực bảo hiểm*
+
+c) The tester has never used similar applications, so the tester is not biased<br>
+*Tester chưa từng dùng các ứng dụng tương tự, nên tester không bị thiên kiến*
+
+d) The tester is curious and creative<br>
+*Tester tò mò và sáng tạo*
+
+e) The sessions are run without test objectives, so that the tester is not restricted in any way<br>
+*Các session được chạy không có test objective, để tester không bị giới hạn theo bất kỳ cách nào*
+
+Select TWO options.<br>
+*Chọn HAI đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: b, d** · K2 · FL-4.4.2
+
+b) and d) are correct: exploratory testing is more effective when the tester is experienced, has domain knowledge and has skills such as analytical skills, curiosity and creativity (syllabus 4.4.2).<br>
+*b), d) đúng: exploratory hiệu quả hơn khi tester có kinh nghiệm, kiến thức nghiệp vụ và kỹ năng như phân tích, tò mò, sáng tạo (syllabus 4.4.2).*
+
+a) is wrong: in exploratory testing, tests are designed, executed and evaluated at the same time; detailed test procedures are not written in advance.<br>
+*a) sai: trong exploratory, test được thiết kế, chạy và đánh giá cùng lúc, không viết trước test procedure chi tiết.*
+
+c) is wrong: the syllabus values experience; not knowing similar applications is not an advantage.<br>
+*c) sai: syllabus đề cao kinh nghiệm; không biết ứng dụng tương tự không phải lợi thế.*
+
+e) is wrong: session-based testing uses a test charter containing test objectives to guide the session; dropping the objectives leaves the session without direction.<br>
+*e) sai: session-based dùng test charter chứa test objective để dẫn hướng session; bỏ objective làm session mất định hướng.*
+
+Nguồn: CTFL v4.0.1, mục 4.4.2
+</details>
+
+**Câu 6** · K2 · FL-4.4.3
+
+A team must test a new mobile app, but there are no detailed test cases and there is no time to write them. The team decides to use checklist-based testing.<br>
+*Một nhóm phải test một app mobile mới, nhưng không có test case chi tiết và không có thời gian viết chúng. Nhóm quyết định dùng checklist-based testing.*
+
+Which of the following BEST describes what checklist-based testing can provide in this situation?<br>
+*Điều nào sau đây mô tả ĐÚNG NHẤT những gì checklist-based testing có thể mang lại trong tình huống này?*
+
+a) Identical test steps in every test run, so that the results are fully repeatable<br>
+*Các bước test giống hệt nhau ở mọi lần chạy, để kết quả lặp lại được hoàn toàn*
+
+b) An objective measurement of the code coverage achieved by the tests<br>
+*Một số đo khách quan về code coverage mà các test đạt được*
+
+c) A guarantee that all high-severity defects will be found, because the checklist reflects past defects<br>
+*Sự bảo đảm rằng mọi defect severity cao sẽ được tìm ra, vì checklist phản ánh các defect trong quá khứ*
+
+d) Guidelines and some degree of consistency for the testing<br>
+*Hướng dẫn và một mức độ nhất quán nhất định cho việc test*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: d** · K2 · FL-4.4.3
+
+d) is correct: when there are no detailed test cases, checklist-based testing provides guidelines and some degree of consistency for the testing (syllabus 4.4.3).<br>
+*d) đúng: khi không có test case chi tiết, checklist-based testing cho hướng dẫn và một mức nhất quán cho việc test (syllabus 4.4.3).*
+
+a) is wrong: checklists (especially high-level ones) lead to variation between test runs, so repeatability is **lower**.<br>
+*a) sai: checklist (nhất là mức cao) dẫn tới khác biệt giữa các lần test, nên khả năng lặp lại **thấp hơn**.*
+
+b) is wrong: an objective measurement of code coverage is the value of white-box testing (4.3.3).<br>
+*b) sai: đo code coverage khách quan là giá trị của white-box (4.3.3).*
+
+c) is wrong: checklist items gradually become less effective because developers learn to avoid those errors; no technique guarantees finding all defects.<br>
+*c) sai: mục checklist giảm hiệu quả dần theo thời gian vì dev học được cách tránh lỗi; không có kỹ thuật nào bảo đảm tìm hết defect.*
+
+Nguồn: CTFL v4.0.1, mục 4.4.3
+</details>
+
+**Câu 7** · K2 · FL-4.5.2
+
+The following acceptance criteria were written for user stories of an online shop:<br>
+*Các acceptance criteria sau được viết cho các user story của một cửa hàng trực tuyến:*
+
+Criterion 1: Given the cart contains items worth 80 EUR, when the customer applies the code SAVE10, then the total is 72 EUR.<br>
+*Tiêu chí 1: Given giỏ hàng có các món trị giá 80 EUR, when khách hàng áp mã SAVE10, then tổng tiền là 72 EUR.*
+
+Criterion 2:<br>
+*Tiêu chí 2:*
 
 | Cart value | Shipping fee |
 |---|---|
 | Below 50 EUR | 4.90 EUR |
 | 50 EUR or more | Free |
 
-Criterion 3:
+Criterion 3:<br>
+*Tiêu chí 3:*
 
-- A discount code can be used only once per customer
-- A discount code cannot be combined with another discount code
+- A discount code can be used only once per customer<br>
+  *Một mã giảm giá chỉ được dùng một lần cho mỗi khách hàng*
 
-Which of the following correctly classifies these acceptance criteria?
+- A discount code cannot be combined with another discount code<br>
+  *Một mã giảm giá không được dùng chung với mã giảm giá khác*
 
-a) 1: scenario-oriented; 2: rule-oriented; 3: rule-oriented
+Which of the following correctly classifies these acceptance criteria?<br>
+*Phương án nào sau đây phân loại đúng các acceptance criteria này?*
 
-b) 1: scenario-oriented; 2: scenario-oriented; 3: rule-oriented
+a) 1: scenario-oriented; 2: rule-oriented; 3: rule-oriented<br>
+*1: scenario-oriented; 2: rule-oriented; 3: rule-oriented*
 
-c) 1: rule-oriented; 2: rule-oriented; 3: scenario-oriented
+b) 1: scenario-oriented; 2: scenario-oriented; 3: rule-oriented<br>
+*1: scenario-oriented; 2: scenario-oriented; 3: rule-oriented*
 
-d) 1: scenario-oriented; 2: process-oriented; 3: rule-oriented
+c) 1: rule-oriented; 2: rule-oriented; 3: scenario-oriented<br>
+*1: rule-oriented; 2: rule-oriented; 3: scenario-oriented*
 
-Select ONE option.
+d) 1: scenario-oriented; 2: process-oriented; 3: rule-oriented<br>
+*1: scenario-oriented; 2: process-oriented; 3: rule-oriented*
 
-**Câu 8**
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-A team uses ATDD for the following user story:
+<details><summary>Đáp án / Answer</summary>
 
-> As a gym member, I want to book a group fitness class online, so that I am sure to get a place.
+**Đáp án: a** · K2 · FL-4.5.2
 
-Acceptance criteria:
+Criterion 1 has the Given/When/Then form → scenario-oriented (syllabus 4.5.2).<br>
+*Tiêu chí 1 có dạng Given/When/Then → scenario-oriented (syllabus 4.5.2).*
 
-- AC1: Bookings open 7 days before the class and close 2 hours before the class starts.
-- AC2: A class has at most 20 participants; when it is full, the member can join a waiting list.
-- AC3: A member can hold at most 3 future bookings at the same time.
+Criterion 2 is an input-output mapping table → rule-oriented.<br>
+*Tiêu chí 2 là bảng ánh xạ input-output → rule-oriented.*
 
-Which of the following is the BEST example of an ATDD test case for this user story?
+Criterion 3 is a bullet-point list of rules → rule-oriented.<br>
+*Tiêu chí 3 là danh sách gạch đầu dòng các quy tắc → rule-oriented.*
 
-a) Given a class has 20 booked participants, when a member books it, then the booking is confirmed and the class has 21 participants
+b) is wrong: an input-output table does not describe a scenario; it is rule-oriented.<br>
+*b) sai: bảng input-output không mô tả kịch bản, nó là rule-oriented.*
 
-b) Given a member holds 3 future bookings, when the member books another class starting in 2 days, then the booking is confirmed
+c) is wrong: it swaps criteria 1 and 3.<br>
+*c) sai: đảo ngược tiêu chí 1 và 3.*
 
-c) Given a member is logged in, when the member pays the monthly membership fee by card, then a receipt is sent by e-mail
+d) is wrong: "process-oriented" is not an acceptance criteria format in the syllabus.<br>
+*d) sai: "process-oriented" không phải dạng acceptance criteria trong syllabus.*
 
-d) Given a class starting in 3 days has 19 booked participants and the member holds 2 future bookings, when the member books the class, then the booking is confirmed, the class has 20 participants and the member holds 3 future bookings
+Nguồn: CTFL v4.0.1, mục 4.5.2
+</details>
 
-Select ONE option.
+**Câu 8** · K3 · FL-4.5.3
 
-**Câu 9**
+A team uses ATDD for the following user story:<br>
+*Một nhóm dùng ATDD cho user story sau:*
 
-A rental e-scooter lets the user set the maximum speed as a whole number of km/h, and any integer can be typed. Values from 6 to 25 are accepted; all other values are rejected.
+> As a gym member, I want to book a group fitness class online, so that I am sure to get a place.<br>
+> *Là một hội viên phòng gym, tôi muốn đặt chỗ một lớp tập nhóm trực tuyến, để chắc chắn có chỗ.*
 
-Tests with the values 6, 7, 15, 25 and 30 have been executed.
+Acceptance criteria:<br>
+*Acceptance criteria:*
 
-What 3-value boundary value coverage do these tests achieve?
+- AC1: Bookings open 7 days before the class and close 2 hours before the class starts.<br>
+  *AC1: Việc đặt chỗ mở 7 ngày trước buổi tập và đóng 2 giờ trước khi buổi tập bắt đầu.*
 
-a) 38%
+- AC2: A class has at most 20 participants; when it is full, the member can join a waiting list.<br>
+  *AC2: Một lớp có tối đa 20 người; khi lớp đủ người, hội viên có thể vào danh sách chờ.*
 
-b) 50%
+- AC3: A member can hold at most 3 future bookings at the same time.<br>
+  *AC3: Một hội viên giữ tối đa 3 lượt đặt chỗ cho các buổi tương lai cùng lúc.*
 
-c) 60%
+Which of the following is the BEST example of an ATDD test case for this user story?<br>
+*Điều nào sau đây là ví dụ TỐT NHẤT về một test case ATDD cho user story này?*
 
-d) 75%
+a) Given a class has 20 booked participants, when a member books it, then the booking is confirmed and the class has 21 participants<br>
+*Given một lớp đã có 20 người đặt chỗ, when một hội viên đặt lớp đó, then việc đặt chỗ được xác nhận và lớp có 21 người*
 
-Select ONE option.
+b) Given a member holds 3 future bookings, when the member books another class starting in 2 days, then the booking is confirmed<br>
+*Given một hội viên đang giữ 3 lượt đặt chỗ tương lai, when hội viên đặt thêm một lớp bắt đầu sau 2 ngày, then việc đặt chỗ được xác nhận*
 
-**Câu 10**
+c) Given a member is logged in, when the member pays the monthly membership fee by card, then a receipt is sent by e-mail<br>
+*Given một hội viên đã đăng nhập, when hội viên trả phí hội viên hằng tháng bằng thẻ, then một biên nhận được gửi qua e-mail*
 
-A company processes expense claims with the following decision table:
+d) Given a class starting in 3 days has 19 booked participants and the member holds 2 future bookings, when the member books the class, then the booking is confirmed, the class has 20 participants and the member holds 3 future bookings<br>
+*Given một lớp bắt đầu sau 3 ngày có 19 người đã đặt chỗ và hội viên đang giữ 2 lượt đặt chỗ tương lai, when hội viên đặt lớp đó, then việc đặt chỗ được xác nhận, lớp có 20 người và hội viên giữ 3 lượt đặt chỗ tương lai*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: d** · K3 · FL-4.5.3
+
+d) is correct: the test is tied directly to all three ACs, with clear preconditions, inputs and postconditions: the class is 3 days away (inside the booking window of AC1), it goes from 19 to exactly 20 participants (the limit of AC2), and the member goes from 2 to exactly 3 bookings (the limit of AC3) (syllabus 4.5.3).<br>
+*d) đúng: test gắn trực tiếp với cả ba AC, có precondition, input, postcondition rõ ràng: lớp còn 3 ngày (trong cửa sổ đặt chỗ của AC1), từ 19 lên đúng 20 người (giới hạn của AC2), thành viên từ 2 lên đúng 3 lượt đặt (giới hạn của AC3) (syllabus 4.5.3).*
+
+a) is wrong: according to AC2, when the class has 20 participants no further booking is confirmed and the member can join the waiting list; the expected result contradicts the AC.<br>
+*a) sai: theo AC2, lớp đủ 20 người thì không xác nhận thêm, thành viên được vào danh sách chờ; kết quả mong đợi mâu thuẫn với AC.*
+
+b) is wrong: according to AC3, a member holding 3 bookings cannot book another; the expected result contradicts the AC.<br>
+*b) sai: theo AC3, thành viên đang giữ 3 lượt đặt thì không được đặt thêm; kết quả mong đợi mâu thuẫn với AC.*
+
+c) is wrong: paying the membership fee is outside the story; ATDD tests do not go beyond the story.<br>
+*c) sai: thanh toán phí hội viên nằm ngoài story; test ATDD không vượt ra ngoài story.*
+
+Tip: check each option with two questions: "which AC is it tied to?" and "is the expected result correct for that AC?".<br>
+*Mẹo: kiểm từng phương án bằng hai câu hỏi "gắn với AC nào?" và "kết quả mong đợi có đúng với AC đó không?".*
+
+Nguồn: CTFL v4.0.1, mục 4.5.3
+</details>
+
+**Câu 9** · K3 · FL-4.2.2
+
+A rental e-scooter lets the user set the maximum speed as a whole number of km/h, and any integer can be typed. Values from 6 to 25 are accepted; all other values are rejected.<br>
+*Một xe scooter điện cho thuê cho phép người dùng đặt tốc độ tối đa dạng số km/h nguyên, và gõ được mọi số nguyên. Giá trị từ 6 đến 25 được chấp nhận; mọi giá trị khác bị từ chối.*
+
+Tests with the values 6, 7, 15, 25 and 30 have been executed.<br>
+*Các test với giá trị 6, 7, 15, 25 và 30 đã được thực thi.*
+
+What 3-value boundary value coverage do these tests achieve?<br>
+*Các test này đạt 3-value boundary value coverage bao nhiêu?*
+
+a) 38%<br>
+*38%*
+
+b) 50%<br>
+*50%*
+
+c) 60%<br>
+*60%*
+
+d) 75%<br>
+*75%*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: a** · K3 · FL-4.2.2
+
+Partitions: ≤ 5 · 6–25 · ≥ 26; boundary values: 5, 6, 25, 26 (syllabus 4.2.2).<br>
+*Partition: ≤ 5 · 6–25 · ≥ 26; boundary value: 5, 6, 25, 26 (syllabus 4.2.2).*
+
+3-value: 5 {4, 5, 6} · 6 {5, 6, 7} · 25 {24, 25, 26} · 26 {25, 26, 27} → without duplicates {4, 5, 6, 7, 24, 25, 26, 27} = 8 coverage items.<br>
+*3-value: 5 {4, 5, 6} · 6 {5, 6, 7} · 25 {24, 25, 26} · 26 {25, 26, 27} → bỏ trùng {4, 5, 6, 7, 24, 25, 26, 27} = 8 coverage item.*
+
+Covered: 6, 7, 25 (15 and 30 are not coverage items) → 3 / 8 = **38 %**.<br>
+*Đã chạm: 6, 7, 25 (15 và 30 không phải coverage item) → 3 / 8 = **38 %**.*
+
+b) is wrong: 2 / 4 = 50 % is 2-value coverage (6 and 25 out of 4 boundaries).<br>
+*b) sai: 2 / 4 = 50 % là 2-value coverage (6 và 25 trên 4 biên).*
+
+c) is wrong: 3 / 5 = 60 % divides by the number of tests executed instead of the number of coverage items.<br>
+*c) sai: 3 / 5 = 60 % là chia cho số test đã chạy thay vì số coverage item.*
+
+d) is wrong: 3 / 4 = 75 % treats 7 as a boundary and uses the 2-value denominator.<br>
+*d) sai: 3 / 4 = 75 % là coi 7 là biên và dùng mẫu số của 2-value.*
+
+Nguồn: CTFL v4.0.1, mục 4.2.2
+</details>
+
+**Câu 10** · K3 · FL-4.2.3
+
+A company processes expense claims with the following decision table:<br>
+*Một công ty xử lý yêu cầu thanh toán chi phí theo decision table sau:*
 
 | | R1 | R2 | R3 | R4 |
 |---|---|---|---|---|
@@ -578,20 +855,47 @@ A company processes expense claims with the following decision table:
 | C3: Approved by the manager? | – | – | T | F |
 | A1: Action | Return to employee | Pay automatically | Pay | Send to manager for approval |
 
-Which of the following test cases has an INCORRECT expected result?
+Which of the following test cases has an INCORRECT expected result?<br>
+*Test case nào sau đây có kết quả mong đợi SAI?*
 
-a) Receipt attached, amount 200 EUR, not approved by the manager; expected: pay automatically
+a) Receipt attached, amount 200 EUR, not approved by the manager; expected: pay automatically<br>
+*Có đính kèm hóa đơn, số tiền 200 EUR, chưa được quản lý duyệt; mong đợi: thanh toán tự động (pay automatically)*
 
-b) No receipt, amount 50 EUR, approved by the manager; expected: pay automatically
+b) No receipt, amount 50 EUR, approved by the manager; expected: pay automatically<br>
+*Không có hóa đơn, số tiền 50 EUR, đã được quản lý duyệt; mong đợi: thanh toán tự động (pay automatically)*
 
-c) Receipt attached, amount 350 EUR, approved by the manager; expected: pay
+c) Receipt attached, amount 350 EUR, approved by the manager; expected: pay<br>
+*Có đính kèm hóa đơn, số tiền 350 EUR, đã được quản lý duyệt; mong đợi: thanh toán (pay)*
 
-d) Receipt attached, amount 201 EUR, not approved by the manager; expected: send to manager for approval
+d) Receipt attached, amount 201 EUR, not approved by the manager; expected: send to manager for approval<br>
+*Có đính kèm hóa đơn, số tiền 201 EUR, chưa được quản lý duyệt; mong đợi: gửi quản lý duyệt (send to manager for approval)*
 
-Select ONE option.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: b** · K3 · FL-4.2.3
+
+b) no receipt → C1 = F → R1; the correct action is "Return to employee", so the expected result "pay automatically" is **incorrect** (syllabus 4.2.3).<br>
+*b) không có hóa đơn → C1 = F → R1, hành động đúng là "Return to employee"; kết quả mong đợi "pay automatically" là **sai** (syllabus 4.2.3).*
+
+a) is wrong (the expected result is correct): 200 EUR satisfies "≤ 200" → R2, C3 is irrelevant → pay automatically.<br>
+*a) sai (kết quả đúng): 200 EUR thỏa "≤ 200" → R2, C3 không ảnh hưởng → pay automatically.*
+
+c) is wrong (the expected result is correct): 350 EUR, approved → R3 → pay.<br>
+*c) sai (kết quả đúng): 350 EUR, đã duyệt → R3 → pay.*
+
+d) is wrong (the expected result is correct): 201 EUR, not approved → R4 → send to manager for approval.<br>
+*d) sai (kết quả đúng): 201 EUR, chưa duyệt → R4 → send to manager for approval.*
+
+Tip: place each test in a column first, then compare the column's action with the expected result; read values exactly on the boundary (200, 201) carefully.<br>
+*Mẹo: xếp từng test vào cột trước, rồi so hành động của cột với kết quả mong đợi; đọc kỹ các giá trị đúng biên (200, 201).*
+
+Nguồn: CTFL v4.0.1, mục 4.2.3
+</details>
+
+<details><summary>Bảng đáp án / Answer key</summary>
 
 | Câu | Đáp án | LO |
 |---|---|---|
@@ -605,85 +909,6 @@ Select ONE option.
 | 8 | d | FL-4.5.3 |
 | 9 | a | FL-4.2.2 |
 | 10 | b | FL-4.2.3 |
-
-**Câu 1: b** (syllabus 4.3.1)
-
-- Câu lệnh thực thi được: 1, 2, 3, 4, 6, 7, 9 → 7 (diễn giải: `endif` không đếm).
-- T1 (30, false): 30 < 12 sai nên bỏ dòng 4; isMember sai nên bỏ dòng 7 → chạy 1, 2, 3, 6, 9 → 5 / 7 = **71 %**.
-- a) sai: 5 / 9 = 56 % là đếm hai dòng `endif` vào mẫu số như câu lệnh thực thi được.
-- c) sai: 7 / 9 = 78 % là đếm `endif` vào cả tử số lẫn mẫu số.
-- d) sai: chạy qua dòng `if` không có nghĩa là đã chạy câu lệnh bên trong khối `then`.
-- Thêm: một test duy nhất age = 8, isMember = true đã đủ 100 % statement coverage; muốn 100 % branch thì cần cả nhánh false, ví dụ thêm chính T1.
-
-**Câu 2: c** (syllabus 4.3.2)
-
-- Branch = cạnh của control flow graph: 1→2, 2→3, 3→4, 4→5, 4→2, 5→2, 2→6 → 7 branch.
-- Path đã chạy phủ 1→2, 2→3, 3→4, 4→5, 5→2, 2→6 → 6 / 7 = **86 %**; thiếu 4→2.
-- a) sai: 3 / 7 = 43 % là chỉ đếm conditional branch đã chạy (2→3, 4→5, 2→6) ở tử số nhưng chia cho tổng branch.
-- b) sai: 3 / 4 = 75 % là chỉ xét kết quả quyết định (2T, 2F, 4T trên 4 kết quả); syllabus tính cả unconditional branch.
-- d) sai: 100 % là phủ node (mọi node đã đi qua), không phải phủ branch.
-
-**Câu 3: b** (syllabus 4.3.3)
-
-- Vì sao đúng: chỉ làm black-box thì không đo được code coverage thực tế; white-box coverage cho số đo khách quan và thông tin để thêm test.
-- a) sai: đây là điểm **yếu** của white-box: requirement không được cài thì không có code để phủ (defect of omission).
-- c) sai: test độc lập với cách cài đặt là đặc điểm của black-box (4.1); test white-box phụ thuộc thiết kế.
-- d) sai: white-box chỉ tạo được sau khi có design hoặc code (4.1).
-
-**Câu 4: c** (syllabus 4.4.1)
-
-- Vì sao đúng: biến đếm không được khởi tạo lại là lỗi về **data** (incorrect initialization).
-- a) sai: sai ký hiệu tiền là lỗi **output** (wrong format).
-- b) sai: thiếu trường hợp năm nhuận là lỗi **logic** (missing cases).
-- d) sai: hai module trao đổi tham số khác đơn vị là lỗi **interfaces** (parameter mismatch).
-
-**Câu 5: b, d** (syllabus 4.4.2)
-
-- b), d) đúng: exploratory hiệu quả hơn khi tester có kinh nghiệm, kiến thức nghiệp vụ và kỹ năng như phân tích, tò mò, sáng tạo.
-- a) sai: trong exploratory, test được thiết kế, chạy và đánh giá cùng lúc, không viết trước test procedure chi tiết.
-- c) sai: syllabus đề cao kinh nghiệm; không biết ứng dụng tương tự không phải lợi thế.
-- e) sai: session-based dùng test charter chứa test objective để dẫn hướng session; bỏ objective làm session mất định hướng.
-
-**Câu 6: d** (syllabus 4.4.3)
-
-- Vì sao đúng: khi không có test case chi tiết, checklist-based testing cho hướng dẫn và một mức nhất quán cho việc test.
-- a) sai: checklist (nhất là mức cao) dẫn tới khác biệt giữa các lần test, nên khả năng lặp lại **thấp hơn**.
-- b) sai: đo code coverage khách quan là giá trị của white-box (4.3.3).
-- c) sai: mục checklist giảm hiệu quả dần theo thời gian vì dev học được cách tránh lỗi; không có kỹ thuật nào bảo đảm tìm hết defect.
-
-**Câu 7: a** (syllabus 4.5.2)
-
-- Tiêu chí 1 có dạng Given/When/Then → scenario-oriented.
-- Tiêu chí 2 là bảng ánh xạ input-output → rule-oriented.
-- Tiêu chí 3 là danh sách gạch đầu dòng các quy tắc → rule-oriented.
-- b) sai: bảng input-output không mô tả kịch bản, nó là rule-oriented.
-- c) sai: đảo ngược tiêu chí 1 và 3.
-- d) sai: "process-oriented" không phải dạng acceptance criteria trong syllabus.
-
-**Câu 8: d** (syllabus 4.5.3)
-
-- Vì sao đúng: test gắn trực tiếp với cả ba AC, có precondition, input, postcondition rõ ràng: lớp còn 3 ngày (trong cửa sổ đặt chỗ của AC1), từ 19 lên đúng 20 người (giới hạn của AC2), thành viên từ 2 lên đúng 3 lượt đặt (giới hạn của AC3).
-- a) sai: theo AC2, lớp đủ 20 người thì không xác nhận thêm, thành viên được vào danh sách chờ; kết quả mong đợi mâu thuẫn với AC.
-- b) sai: theo AC3, thành viên đang giữ 3 lượt đặt thì không được đặt thêm; kết quả mong đợi mâu thuẫn với AC.
-- c) sai: thanh toán phí hội viên nằm ngoài story; test ATDD không vượt ra ngoài story.
-- Mẹo: kiểm từng phương án bằng hai câu hỏi "gắn với AC nào?" và "kết quả mong đợi có đúng với AC đó không?".
-
-**Câu 9: a** (ôn tổng, syllabus 4.2.2)
-
-- Partition: ≤ 5 · 6–25 · ≥ 26; boundary value: 5, 6, 25, 26.
-- 3-value: 5 {4, 5, 6} · 6 {5, 6, 7} · 25 {24, 25, 26} · 26 {25, 26, 27} → bỏ trùng {4, 5, 6, 7, 24, 25, 26, 27} = 8 coverage item.
-- Đã chạm: 6, 7, 25 (15 và 30 không phải coverage item) → 3 / 8 = **38 %**.
-- b) sai: 2 / 4 = 50 % là 2-value coverage (6 và 25 trên 4 biên).
-- c) sai: 3 / 5 = 60 % là chia cho số test đã chạy thay vì số coverage item.
-- d) sai: 3 / 4 = 75 % là coi 7 là biên và dùng mẫu số của 2-value.
-
-**Câu 10: b** (ôn tổng, syllabus 4.2.3)
-
-- b) không có hóa đơn → C1 = F → R1, hành động đúng là "Return to employee"; kết quả mong đợi "pay automatically" là **sai**.
-- a) sai (kết quả đúng): 200 EUR thỏa "≤ 200" → R2, C3 không ảnh hưởng → pay automatically.
-- c) sai (kết quả đúng): 350 EUR, đã duyệt → R3 → pay.
-- d) sai (kết quả đúng): 201 EUR, chưa duyệt → R4 → send to manager for approval.
-- Mẹo: xếp từng test vào cột trước, rồi so hành động của cột với kết quả mong đợi; giá trị đúng biên (200, 201) là chỗ đề hay gài.
 
 </details>
 

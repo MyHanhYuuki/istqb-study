@@ -2,8 +2,11 @@
 
 Giáo án buổi 1: làm quen cách ra đề ISTQB, rồi học testing là gì, vì sao cần test, error / defect / failure và 7 nguyên tắc kiểm thử.
 
-- **Learning objective**: FL-1.1.1 → FL-1.3.1 (6 LO: K1 2 · K2 4)
-- **Thời lượng**: ≈ 115 phút
+- **Chứng chỉ**: CTFL v4.0.1
+- **Chương**: 1
+- **LO**: FL-1.1.1 → FL-1.3.1 (6 LO: K1 2 · K2 4)
+- **Loại**: lý thuyết
+- **Thời gian**: ≈ 115 phút
 - **Số câu trong đề**: chương 1 có 8 câu (K1 2 · K2 6); trong đề mẫu A–D, nhóm LO hôm nay chiếm 3 câu mỗi đề (câu 1–3), riêng FL-1.3.1 có ở cả 4 đề
 - **Chuẩn bị**: [lý thuyết chương 1](../ly-thuyet/ch01-nen-tang-kiem-thu.md) · [mẹo làm bài](../kinh-nghiem/meo-lam-bai.md) · [lỗi hay sai](../kinh-nghiem/loi-hay-sai.md) · giấy nháp, đồng hồ bấm giờ
 
@@ -272,174 +275,448 @@ Nguồn: Syllabus CTFL v4.0.1, mục 1.1, 1.1.1, 1.3; đề mẫu C câu 1, D c�
 
 10 câu (K1 3 · K2 7), bấm 12 phút. Ghi đáp án ra nháp rồi mới mở phần đáp án.
 
-**Câu 1**
+**Câu 1** · K1 · FL-1.1.1
 
-Which of the following statements about software testing is correct?
+Which of the following statements about software testing is correct?<br>
+*Phát biểu nào sau đây về kiểm thử phần mềm là đúng?*
 
-a) Testing consists of running the software and checking the test results, while all other activities belong to development
+a) Testing consists of running the software and checking the test results, while all other activities belong to development<br>
+*Testing gồm việc chạy phần mềm và kiểm tra kết quả test, còn mọi hoạt động khác thuộc về phát triển*
 
-b) Testing focuses entirely on verification, i.e., checking whether the system meets the specified requirements
+b) Testing focuses entirely on verification, i.e., checking whether the system meets the specified requirements<br>
+*Testing tập trung hoàn toàn vào verification, tức kiểm tra hệ thống có đáp ứng các requirement đã đặc tả hay không*
 
-c) Testing also involves validation, i.e., checking whether the system meets the needs of users and other stakeholders in its operational environment
+c) Testing also involves validation, i.e., checking whether the system meets the needs of users and other stakeholders in its operational environment<br>
+*Testing còn bao gồm validation, tức kiểm tra hệ thống có đáp ứng nhu cầu của người dùng và các stakeholder khác trong môi trường vận hành hay không*
 
-d) Testing is a purely technical activity that does not need to be planned, estimated or monitored
+d) Testing is a purely technical activity that does not need to be planned, estimated or monitored<br>
+*Testing là một hoạt động thuần kỹ thuật, không cần lập kế hoạch, ước lượng hay giám sát*
 
-Select ONE option.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-**Câu 2**
+<details><summary>Đáp án / Answer</summary>
 
-The test objectives for a new library lending system will depend on its context.
+**Đáp án: c** · K1 · FL-1.1.1
 
-Which TWO of the following are part of the context that can make the test objectives vary?
+c) is correct: syllabus 1.1 says testing involves verification but also validation, that is, checking whether the system meets the needs of users and stakeholders in its operational environment.<br>
+*c) đúng: syllabus 1.1 nói testing có verification nhưng cũng có validation, tức kiểm hệ thống có đáp ứng nhu cầu của user và stakeholder trong môi trường vận hành.*
 
-a) The test level
+a) is wrong: syllabus 1.1 calls "testing is only running tests" a misconception; testing includes many other activities and must be aligned with the SDLC.<br>
+*a) sai: syllabus 1.1 gọi "testing chỉ là chạy test" là quan niệm sai; testing còn nhiều hoạt động khác và phải khớp với SDLC.*
 
-b) The naming convention used for test case identifiers
+b) is wrong: "testing focuses entirely on verification" is another misconception named in syllabus 1.1.<br>
+*b) sai: "testing chỉ tập trung vào verification" cũng là quan niệm sai được syllabus 1.1 nêu.*
 
-c) The order in which the test cases were written
+d) is wrong: testing must be planned, managed, estimated, monitored and controlled (syllabus 1.1, chapter 5).<br>
+*d) sai: testing phải được lập kế hoạch, quản lý, ước lượng, giám sát và kiểm soát (syllabus 1.1, chương 5).*
 
-d) The time to market of the product
+Nguồn: CTFL v4.0.1, mục 1.1.1
+</details>
 
-e) The number of pages of the user manual
+**Câu 2** · K1 · FL-1.1.1
 
-Select TWO options.
+The test objectives for a new library lending system will depend on its context.<br>
+*Các test objective của một hệ thống cho mượn sách thư viện mới sẽ phụ thuộc vào bối cảnh (context) của nó.*
 
-**Câu 3**
+Which TWO of the following are part of the context that can make the test objectives vary?<br>
+*HAI điều nào sau đây thuộc bối cảnh có thể làm test objective thay đổi?*
 
-A tester of a ferry reservation system reported a failure: return trips were booked one day too late. A developer reproduced the failure, found the defect and fixed it.
+a) The test level<br>
+*Test level*
 
-Which of the following is the BEST next step?
+b) The naming convention used for test case identifiers<br>
+*Quy ước đặt tên dùng cho mã định danh test case*
 
-a) The developer closes the defect report, because checking the fix is part of debugging
+c) The order in which the test cases were written<br>
+*Thứ tự các test case được viết ra*
 
-b) The tester who reported the failure performs confirmation testing of the fix
+d) The time to market of the product<br>
+*Time to market của sản phẩm*
 
-c) Regression testing is skipped, because the developer has already confirmed that the fix works
+e) The number of pages of the user manual<br>
+*Số trang của tài liệu hướng dẫn sử dụng*
 
-d) No further testing is needed, because the defect has been diagnosed and removed
+Select TWO options.<br>
+*Chọn HAI đáp án.*
 
-Select ONE option.
+<details><summary>Đáp án / Answer</summary>
 
-**Câu 4**
+**Đáp án: a, d** · K1 · FL-1.1.1
 
-The test manager of a solar panel monitoring platform states: "Testing makes our product better."
+a) and d) are correct: syllabus 1.1.1 names the context that makes test objectives vary: the work product being tested, the test level, risks, the SDLC, and business factors such as corporate structure, competitive considerations and time to market.<br>
+*a) và d) đúng: syllabus 1.1.1 nêu bối cảnh làm test objective thay đổi gồm work product được test, test level, risk, SDLC và yếu tố kinh doanh như cơ cấu công ty, cạnh tranh, time to market.*
 
-Which of the following BEST explains how testing contributes to a higher quality of the test object?
+b) is wrong: the naming convention for test cases is not a context factor named in 1.1.1.<br>
+*b) sai: quy ước đặt tên test case không phải yếu tố bối cảnh nêu trong 1.1.1.*
 
-a) Testers correct the defects they find, so the quality of the code improves directly
+c) is wrong: the order in which test cases were written does not affect the test objectives.<br>
+*c) sai: thứ tự viết test case không ảnh hưởng tới mục tiêu test.*
 
-b) Testing proves that the test object fulfills all of its requirements
+e) is wrong: the number of pages of the user manual is not in the list of context factors.<br>
+*e) sai: số trang tài liệu hướng dẫn không thuộc danh sách bối cảnh.*
 
-c) Testing replaces the need for quality assurance activities in the project
+Nguồn: CTFL v4.0.1, mục 1.1.1
+</details>
 
-d) Testing detects defects cost-effectively, and when these defects are removed by debugging, the quality improves indirectly
+**Câu 3** · K2 · FL-1.1.2
 
-Select ONE option.
+A tester of a ferry reservation system reported a failure: return trips were booked one day too late. A developer reproduced the failure, found the defect and fixed it.<br>
+*Một tester của hệ thống đặt vé phà đã báo một failure: chuyến về bị đặt trễ một ngày. Một developer đã tái hiện failure, tìm ra defect và sửa nó.*
 
-**Câu 5**
+Which of the following is the BEST next step?<br>
+*Bước tiếp theo nào sau đây là TỐT NHẤT?*
 
-In the project for a public library's lending system, who is responsible for quality assurance (QA)?
+a) The developer closes the defect report, because checking the fix is part of debugging<br>
+*Developer đóng defect report, vì kiểm tra bản sửa là một phần của debugging*
 
-a) Everyone working on the project
+b) The tester who reported the failure performs confirmation testing of the fix<br>
+*Tester đã báo failure thực hiện confirmation testing cho bản sửa*
 
-b) Only the test team, because testing is the main form of QA
+c) Regression testing is skipped, because the developer has already confirmed that the fix works<br>
+*Bỏ qua regression testing, vì developer đã xác nhận bản sửa hoạt động*
 
-c) Only the QA department, because QA focuses on the test process
+d) No further testing is needed, because the defect has been diagnosed and removed<br>
+*Không cần test thêm, vì defect đã được chẩn đoán và loại bỏ*
 
-d) Only the product owner, because QA decides whether the product is released
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-Select ONE option.
+<details><summary>Đáp án / Answer</summary>
 
-**Câu 6**
+**Đáp án: b** · K2 · FL-1.1.2
 
-Root cause analysis of the defects in a veterinary clinic's billing system shows that many of them come from the same requirements template. The template has no field for the unit (mg or ml) of a medicine dose, and authors often forget to state the unit.
+b) is correct: after debugging fixes the defect, confirmation testing checks whether the fix resolved the problem; syllabus 1.1.2 says it is preferably done by the same person who performed the initial test.<br>
+*b) đúng: sau khi debugging sửa defect, confirmation testing kiểm tra bản sửa đã giải quyết vấn đề; syllabus 1.1.2 nói tốt nhất do chính người đã chạy test ban đầu làm.*
 
-Which action addresses the root cause of these defects?
+a) is wrong: debugging consists of reproduction, diagnosis and fixing; checking the fix is confirmation testing, a test activity.<br>
+*a) sai: debugging gồm tái hiện, chẩn đoán, sửa; kiểm tra bản sửa là confirmation testing, một hoạt động test.*
 
-a) Fixing each dose calculation defect found in the code
+c) is wrong: regression testing may still be needed to check whether the fix causes failures elsewhere (1.1.2, 2.2.3); the developer's own check does not replace confirmation testing.<br>
+*c) sai: regression testing có thể vẫn cần để kiểm bản sửa có gây failure ở phần khác không (1.1.2, 2.2.3); developer tự thấy sửa xong không thay được confirmation testing.*
 
-b) Adding test cases for every combination of dose and unit
+d) is wrong: for the same reasons as a) and c).<br>
+*d) sai: cùng lý do với a) và c).*
 
-c) Changing the template so that the unit of each dose is a mandatory field
+Nguồn: CTFL v4.0.1, mục 1.1.2
+</details>
 
-d) Raising the severity of all failures related to medicine doses
+**Câu 4** · K2 · FL-1.2.1
 
-Select ONE option.
+The test manager of a solar panel monitoring platform states: "Testing makes our product better."<br>
+*Test manager của một nền tảng giám sát pin mặt trời nói: "Testing làm sản phẩm của chúng ta tốt hơn."*
 
-**Câu 7**
+Which of the following BEST explains how testing contributes to a higher quality of the test object?<br>
+*Điều nào sau đây giải thích ĐÚNG NHẤT cách testing góp phần nâng cao chất lượng của test object?*
 
-Which of the following describes a defect that has NOT resulted in a failure?
+a) Testers correct the defects they find, so the quality of the code improves directly<br>
+*Tester sửa các defect họ tìm thấy, nên chất lượng code được cải thiện trực tiếp*
 
-a) A cooking app displays wrong calorie values for all desserts
+b) Testing proves that the test object fulfills all of its requirements<br>
+*Testing chứng minh rằng test object đáp ứng mọi requirement của nó*
 
-b) The code of a recipe app contains a wrong conversion factor for a unit that no recipe currently uses
+c) Testing replaces the need for quality assurance activities in the project<br>
+*Testing thay thế nhu cầu có các hoạt động quality assurance trong dự án*
 
-c) A developer misunderstood how the recipe app should round ingredient quantities
+d) Testing detects defects cost-effectively, and when these defects are removed by debugging, the quality improves indirectly<br>
+*Testing phát hiện defect một cách hiệu quả về chi phí, và khi các defect này được loại bỏ bằng debugging thì chất lượng được cải thiện gián tiếp*
 
-d) Users stop using the recipe app because they prefer a competitor's app
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-Select ONE option.
+<details><summary>Đáp án / Answer</summary>
 
-**Câu 8**
+**Đáp án: d** · K2 · FL-1.2.1
 
-Consider the following observations from a marathon registration project:
+d) is correct: syllabus 1.2.1 says testing is a cost-effective means of detecting defects; the defects are removed by debugging (a non-testing activity), so testing contributes **indirectly** to a higher quality of the test object.<br>
+*d) đúng: syllabus 1.2.1 nói testing là cách phát hiện defect hiệu quả về chi phí; defect được loại bỏ bằng debugging (không phải hoạt động test), nên testing góp phần **gián tiếp** nâng chất lượng test object.*
 
-1. Two modules caused most of the failures reported last season
-2. The team cannot test every combination of runner category, distance, age group and discount code
-3. All specified requirements were tested and all defects found were fixed, but most runners cannot register as a relay team, which is what they need
-4. No defects were found in the payment step, but the team cannot conclude that the payment step is free of defects
+a) is wrong: fixing defects is debugging, not testing.<br>
+*a) sai: sửa defect là debugging, không phải việc của testing.*
 
-And the following testing principles:
+b) is wrong: testing cannot prove that the test object is fully correct (principle 1, syllabus 1.3).<br>
+*b) sai: testing không chứng minh được test object đúng hoàn toàn (nguyên tắc 1, syllabus 1.3).*
 
-A. Exhaustive testing is impossible
-B. Testing shows the presence, not the absence of defects
-C. Defects cluster together
-D. Absence-of-defects fallacy
+c) is wrong: testing is a form of QC; it does not replace QA (1.2.2).<br>
+*c) sai: testing là một dạng QC, không thay thế QA (1.2.2).*
 
-Which of the following BEST matches the observations with the principles?
+Nguồn: CTFL v4.0.1, mục 1.2.1
+</details>
 
-a) 1A, 2C, 3B, 4D
+**Câu 5** · K1 · FL-1.2.2
 
-b) 1C, 2B, 3D, 4A
+In the project for a public library's lending system, who is responsible for quality assurance (QA)?<br>
+*Trong dự án hệ thống cho mượn sách của một thư viện công cộng, ai chịu trách nhiệm về quality assurance (QA)?*
 
-c) 1C, 2A, 3B, 4D
+a) Everyone working on the project<br>
+*Mọi người làm việc trong dự án*
 
-d) 1C, 2A, 3D, 4B
+b) Only the test team, because testing is the main form of QA<br>
+*Chỉ nhóm test, vì testing là dạng chính của QA*
 
-Select ONE option.
+c) Only the QA department, because QA focuses on the test process<br>
+*Chỉ phòng QA, vì QA tập trung vào quy trình test*
 
-**Câu 9**
+d) Only the product owner, because QA decides whether the product is released<br>
+*Chỉ product owner, vì QA quyết định sản phẩm có được phát hành hay không*
 
-During backlog refinement, a tester notices that a user story for a podcast subscription service does not say what happens to downloaded episodes when a subscription is cancelled. The gap is fixed before design and coding start.
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
 
-Which testing principle does this BEST illustrate, and why?
+<details><summary>Đáp án / Answer</summary>
 
-a) Early testing saves time and money, because the gap would otherwise have led to defects in the design, code and tests derived from the story
+**Đáp án: a** · K1 · FL-1.2.2
 
-b) Defects cluster together, because subscription handling is always the most defect-prone area
+a) is correct: syllabus 1.2.2 says QA applies to both the development process and the test process and is the responsibility of everyone on the project.<br>
+*a) đúng: syllabus 1.2.2 nói QA áp dụng cho cả quy trình phát triển lẫn quy trình test và là trách nhiệm của mọi người trong dự án.*
 
-c) Testing shows the presence of defects, because the refinement proves that the story is now correct
+b) is wrong: testing is a major form of quality control, not QA; QA is not only the test team's job either.<br>
+*b) sai: testing là một dạng chính của quality control, không phải QA; QA cũng không chỉ là việc của đội test.*
 
-d) Tests wear out, because the story had already been reviewed several times before
+c) is wrong: QA focuses on processes in general (both development and testing) and does not belong to one department.<br>
+*c) sai: QA tập trung vào quy trình nói chung (cả dev và test), và không thuộc riêng một phòng ban.*
 
-Select ONE option.
+d) is wrong: the syllabus does not assign QA to the product owner alone; the release decision is not the definition of QA either.<br>
+*d) sai: syllabus không giao QA cho riêng product owner; quyết định release cũng không phải định nghĩa của QA.*
 
-**Câu 10**
+Nguồn: CTFL v4.0.1, mục 1.2.2
+</details>
 
-Which of the following statements about the principle "tests wear out" is correct?
+**Câu 6** · K2 · FL-1.2.3
 
-a) Test cases wear out when the requirements change, so they must be rewritten after each change request
+Root cause analysis of the defects in a veterinary clinic's billing system shows that many of them come from the same requirements template. The template has no field for the unit (mg or ml) of a medicine dose, and authors often forget to state the unit.<br>
+*Root cause analysis các defect trong hệ thống tính tiền của một phòng khám thú y cho thấy nhiều defect bắt nguồn từ cùng một mẫu requirement. Mẫu này không có trường đơn vị (mg hay ml) cho liều thuốc, và người viết thường quên ghi đơn vị.*
 
-b) The principle applies only to manual tests, because automated tests always find new defects
+Which action addresses the root cause of these defects?<br>
+*Hành động nào xử lý root cause của các defect này?*
 
-c) Repeating the same tests can still be beneficial in some cases, for example in automated regression testing
+a) Fixing each dose calculation defect found in the code<br>
+*Sửa từng defect tính liều tìm thấy trong code*
 
-d) To overcome the effect, the same tests should be executed more frequently
+b) Adding test cases for every combination of dose and unit<br>
+*Thêm test case cho mọi tổ hợp liều và đơn vị*
 
-Select ONE option.
+c) Changing the template so that the unit of each dose is a mandatory field<br>
+*Sửa mẫu để đơn vị của mỗi liều là trường bắt buộc*
 
-<details>
-<summary>Đáp án và giải thích</summary>
+d) Raising the severity of all failures related to medicine doses<br>
+*Nâng severity của mọi failure liên quan tới liều thuốc*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: c** · K2 · FL-1.2.3
+
+c) is correct: a root cause is the fundamental reason for the problem, for example the situation that leads to an error (1.2.3); here the template lacks a unit field, so authors forget the unit (error), which creates defects in the specification. Fixing the template addresses the root cause and helps prevent similar defects.<br>
+*c) đúng: root cause là lý do nền tảng dẫn tới vấn đề, vd tình huống dẫn tới error (1.2.3); ở đây mẫu tài liệu thiếu trường đơn vị khiến người viết quên ghi đơn vị (error), sinh defect trong đặc tả. Sửa mẫu là xử lý root cause, giúp ngăn defect tương tự.*
+
+a) is wrong: fixing each defect only removes the existing defects; it does not prevent new ones.<br>
+*a) sai: sửa từng defect chỉ loại bỏ defect đã có, không ngăn defect mới.*
+
+b) is wrong: more tests help find defects; they do not address what creates them.<br>
+*b) sai: thêm test giúp tìm defect, không xử lý nguyên nhân sinh ra defect.*
+
+d) is wrong: changing the severity has no effect on the cause.<br>
+*d) sai: đổi severity không tác động gì tới nguyên nhân.*
+
+Nguồn: CTFL v4.0.1, mục 1.2.3
+</details>
+
+**Câu 7** · K2 · FL-1.2.3
+
+Which of the following describes a defect that has NOT resulted in a failure?<br>
+*Điều nào sau đây mô tả một defect CHƯA gây ra failure?*
+
+a) A cooking app displays wrong calorie values for all desserts<br>
+*Một app nấu ăn hiển thị sai giá trị calo của mọi món tráng miệng*
+
+b) The code of a recipe app contains a wrong conversion factor for a unit that no recipe currently uses<br>
+*Code của một app công thức nấu ăn chứa hệ số quy đổi sai cho một đơn vị mà hiện chưa công thức nào dùng*
+
+c) A developer misunderstood how the recipe app should round ingredient quantities<br>
+*Một developer hiểu sai cách app công thức nấu ăn phải làm tròn định lượng nguyên liệu*
+
+d) Users stop using the recipe app because they prefer a competitor's app<br>
+*Người dùng ngừng dùng app công thức nấu ăn vì họ thích app của đối thủ hơn*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: b** · K2 · FL-1.2.3
+
+b) is correct: a wrong conversion factor in the code is a defect; since no recipe uses that unit, the defect has not been executed and has not caused a failure. Syllabus 1.2.3: some defects cause failures only in specific circumstances, and some never cause failures.<br>
+*b) đúng: hệ số quy đổi sai nằm trong code là defect; vì chưa công thức nào dùng đơn vị đó nên defect chưa được thực thi, chưa gây failure. Syllabus 1.2.3: có defect chỉ gây failure trong điều kiện cụ thể, có defect không bao giờ gây failure.*
+
+a) is wrong: showing wrong values while running is a failure.<br>
+*a) sai: hiển thị sai giá trị khi chạy là failure.*
+
+c) is wrong: a misunderstanding is an error (a human action), not a defect.<br>
+*c) sai: hiểu sai là error (hành động của con người), không phải defect.*
+
+d) is wrong: users leaving because they prefer another app is neither a defect nor a failure.<br>
+*d) sai: người dùng bỏ đi vì thích app khác không phải defect hay failure.*
+
+Nguồn: CTFL v4.0.1, mục 1.2.3
+</details>
+
+**Câu 8** · K2 · FL-1.3.1
+
+Consider the following observations from a marathon registration project:<br>
+*Xét các quan sát sau từ một dự án đăng ký chạy marathon:*
+
+1. Two modules caused most of the failures reported last season<br>
+   *Hai module gây ra phần lớn failure được báo trong mùa trước*
+
+2. The team cannot test every combination of runner category, distance, age group and discount code<br>
+   *Nhóm không thể test mọi tổ hợp của hạng vận động viên, cự ly, nhóm tuổi và mã giảm giá*
+
+3. All specified requirements were tested and all defects found were fixed, but most runners cannot register as a relay team, which is what they need<br>
+   *Mọi requirement đã đặc tả đều đã được test và mọi defect tìm thấy đều đã được sửa, nhưng phần lớn vận động viên không đăng ký được theo đội tiếp sức, đúng thứ họ cần*
+
+4. No defects were found in the payment step, but the team cannot conclude that the payment step is free of defects<br>
+   *Không tìm thấy defect nào ở bước thanh toán, nhưng nhóm không thể kết luận rằng bước thanh toán không có defect*
+
+And the following testing principles:<br>
+*Và các nguyên tắc kiểm thử sau:*
+
+A. Exhaustive testing is impossible<br>
+*A. Exhaustive testing is impossible*
+
+B. Testing shows the presence, not the absence of defects<br>
+*B. Testing shows the presence, not the absence of defects*
+
+C. Defects cluster together<br>
+*C. Defects cluster together*
+
+D. Absence-of-defects fallacy<br>
+*D. Absence-of-defects fallacy*
+
+Which of the following BEST matches the observations with the principles?<br>
+*Phương án nào sau đây ghép các quan sát với các nguyên tắc ĐÚNG NHẤT?*
+
+a) 1A, 2C, 3B, 4D<br>
+*1A, 2C, 3B, 4D*
+
+b) 1C, 2B, 3D, 4A<br>
+*1C, 2B, 3D, 4A*
+
+c) 1C, 2A, 3B, 4D<br>
+*1C, 2A, 3B, 4D*
+
+d) 1C, 2A, 3D, 4B<br>
+*1C, 2A, 3D, 4B*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: d** · K2 · FL-1.3.1
+
+1 → C: a few modules causing most failures is "defects cluster together".<br>
+*1 → C: một số ít module gây phần lớn failure là defects cluster together.*
+
+2 → A: not being able to test every combination is "exhaustive testing is impossible".<br>
+*2 → A: không thể test mọi tổ hợp là exhaustive testing is impossible.*
+
+3 → D: testing all requirements and fixing all defects while still not meeting the real need is the absence-of-defects fallacy.<br>
+*3 → D: test hết yêu cầu, sửa hết defect mà vẫn không đáp ứng nhu cầu thật là absence-of-defects fallacy.*
+
+4 → B: finding no defects does not prove there are no defects.<br>
+*4 → B: không tìm thấy defect không chứng minh được là không có defect.*
+
+a), b), c) are wrong because they mismatch at least two pairs; the main trap is swapping principles 1 and 7 (c) or 1 and 2 (b). Syllabus 1.3.<br>
+*a), b), c) sai vì ghép nhầm ít nhất hai cặp; bẫy chính là đổi chỗ nguyên tắc 1 và 7 (c) hoặc 1 và 2 (b). Syllabus 1.3.*
+
+Nguồn: CTFL v4.0.1, mục 1.3
+</details>
+
+**Câu 9** · K2 · FL-1.3.1
+
+During backlog refinement, a tester notices that a user story for a podcast subscription service does not say what happens to downloaded episodes when a subscription is cancelled. The gap is fixed before design and coding start.<br>
+*Trong backlog refinement, một tester nhận thấy user story của một dịch vụ đăng ký podcast không nói các tập đã tải về sẽ ra sao khi hủy đăng ký. Thiếu sót này được khắc phục trước khi bắt đầu thiết kế và viết code.*
+
+Which testing principle does this BEST illustrate, and why?<br>
+*Tình huống này minh họa ĐÚNG NHẤT nguyên tắc kiểm thử nào, và vì sao?*
+
+a) Early testing saves time and money, because the gap would otherwise have led to defects in the design, code and tests derived from the story<br>
+*Test sớm tiết kiệm thời gian và tiền bạc, vì nếu không thì thiếu sót này đã dẫn tới defect trong design, code và test lấy từ story*
+
+b) Defects cluster together, because subscription handling is always the most defect-prone area<br>
+*Defect tập trung thành cụm, vì phần xử lý đăng ký luôn là vùng nhiều defect nhất*
+
+c) Testing shows the presence of defects, because the refinement proves that the story is now correct<br>
+*Testing cho thấy sự hiện diện của defect, vì buổi refinement chứng minh story nay đã đúng*
+
+d) Tests wear out, because the story had already been reviewed several times before<br>
+*Test bị mòn, vì story đã được review nhiều lần trước đó*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: a** · K2 · FL-1.3.1
+
+a) is correct: finding the gap in the user story itself is early testing; a defect removed early does not cause defects in derived work products (design, code, tests), which saves time and money (syllabus 1.3, principle 3).<br>
+*a) đúng: phát hiện thiếu sót ngay ở user story là early testing; defect loại bỏ sớm không sinh defect ở work product phái sinh (design, code, test), nên tiết kiệm thời gian và chi phí (syllabus 1.3, nguyên tắc 3).*
+
+b) is wrong: the scenario says nothing about defects concentrating in a few components, and "always" is an exaggeration.<br>
+*b) sai: tình huống không nói về việc defect tập trung ở vài component, và "always" là phóng đại.*
+
+c) is wrong: testing cannot prove that the story is now fully correct (principle 1).<br>
+*c) sai: testing không chứng minh được story đã đúng hoàn toàn (nguyên tắc 1).*
+
+d) is wrong: "tests wear out" is about repeating the same tests many times; the scenario has no such detail.<br>
+*d) sai: tests wear out nói về việc lặp lại cùng test nhiều lần; tình huống không có chi tiết đó.*
+
+Nguồn: CTFL v4.0.1, mục 1.3
+</details>
+
+**Câu 10** · K2 · FL-1.3.1
+
+Which of the following statements about the principle "tests wear out" is correct?<br>
+*Phát biểu nào sau đây về nguyên tắc "tests wear out" là đúng?*
+
+a) Test cases wear out when the requirements change, so they must be rewritten after each change request<br>
+*Test case bị mòn khi requirement thay đổi, nên phải viết lại sau mỗi yêu cầu thay đổi*
+
+b) The principle applies only to manual tests, because automated tests always find new defects<br>
+*Nguyên tắc này chỉ áp dụng cho test thủ công, vì automated test luôn tìm được defect mới*
+
+c) Repeating the same tests can still be beneficial in some cases, for example in automated regression testing<br>
+*Lặp lại cùng các test vẫn có thể có lợi trong một số trường hợp, ví dụ trong automated regression testing*
+
+d) To overcome the effect, the same tests should be executed more frequently<br>
+*Để khắc phục hiệu ứng này, nên thực thi cùng các test thường xuyên hơn*
+
+Select ONE option.<br>
+*Chọn MỘT đáp án.*
+
+<details><summary>Đáp án / Answer</summary>
+
+**Đáp án: c** · K2 · FL-1.3.1
+
+c) is correct: syllabus 1.3 (principle 5) says repeating the same tests becomes less effective at finding new defects, but in some cases repeating them can be beneficial, for example automated regression testing.<br>
+*c) đúng: syllabus 1.3 (nguyên tắc 5) nói lặp lại cùng test thì kém hiệu quả dần trong việc tìm defect mới, nhưng trong một số trường hợp lặp lại vẫn có lợi, vd automated regression testing.*
+
+a) is wrong: the principle is about tests repeated many times, not about tests outdated by changed requirements.<br>
+*a) sai: nguyên tắc nói về test lặp lại nhiều lần, không phải test lỗi thời vì đổi requirement.*
+
+b) is wrong: the principle applies to all repeated tests; automated tests do not "always" find new defects.<br>
+*b) sai: nguyên tắc áp dụng cho mọi test lặp lại; test tự động không "luôn" tìm được defect mới.*
+
+d) is wrong: the remedy is to modify tests and test data and write new tests; running the same tests more often does not help.<br>
+*d) sai: cách khắc phục là sửa test, sửa test data và viết test mới; chạy cùng test nhiều hơn không giúp gì.*
+
+Nguồn: CTFL v4.0.1, mục 1.3
+</details>
+
+<details><summary>Bảng đáp án / Answer key</summary>
 
 | Câu | Đáp án | LO |
 |---|---|---|
@@ -453,77 +730,6 @@ Select ONE option.
 | 8 | d | FL-1.3.1 (K2) |
 | 9 | a | FL-1.3.1 (K2) |
 | 10 | c | FL-1.3.1 (K2) |
-
-**Câu 1: c**
-
-- Vì sao đúng: syllabus 1.1 nói testing có verification nhưng cũng có validation, tức kiểm hệ thống có đáp ứng nhu cầu của user và stakeholder trong môi trường vận hành.
-- a) sai: syllabus 1.1 gọi "testing chỉ là chạy test" là quan niệm sai; testing còn nhiều hoạt động khác và phải khớp với SDLC.
-- b) sai: "testing chỉ tập trung vào verification" cũng là quan niệm sai được syllabus 1.1 nêu.
-- d) sai: testing phải được lập kế hoạch, quản lý, ước lượng, giám sát và kiểm soát (syllabus 1.1, chương 5).
-
-**Câu 2: a, d**
-
-- Vì sao đúng: syllabus 1.1.1 nêu bối cảnh làm test objective thay đổi gồm work product được test, test level, risk, SDLC và yếu tố kinh doanh như cơ cấu công ty, cạnh tranh, time to market.
-- b) sai: quy ước đặt tên test case không phải yếu tố bối cảnh nêu trong 1.1.1.
-- c) sai: thứ tự viết test case không ảnh hưởng tới mục tiêu test.
-- e) sai: số trang tài liệu hướng dẫn không thuộc danh sách bối cảnh.
-
-**Câu 3: b**
-
-- Vì sao đúng: sau khi debugging sửa defect, confirmation testing kiểm tra bản sửa đã giải quyết vấn đề; syllabus 1.1.2 nói tốt nhất do chính người đã chạy test ban đầu làm.
-- a) sai: debugging gồm tái hiện, chẩn đoán, sửa; kiểm tra bản sửa là confirmation testing, một hoạt động test.
-- c) sai: regression testing có thể vẫn cần để kiểm bản sửa có gây failure ở phần khác không (1.1.2, 2.2.3); developer tự thấy sửa xong không thay được confirmation testing.
-- d) sai: cùng lý do với a) và c).
-
-**Câu 4: d**
-
-- Vì sao đúng: syllabus 1.2.1 nói testing là cách phát hiện defect hiệu quả về chi phí; defect được loại bỏ bằng debugging (không phải hoạt động test), nên testing góp phần **gián tiếp** nâng chất lượng test object.
-- a) sai: sửa defect là debugging, không phải việc của testing.
-- b) sai: testing không chứng minh được test object đúng hoàn toàn (nguyên tắc 1, syllabus 1.3).
-- c) sai: testing là một dạng QC, không thay thế QA (1.2.2).
-
-**Câu 5: a**
-
-- Vì sao đúng: syllabus 1.2.2 nói QA áp dụng cho cả quy trình phát triển lẫn quy trình test và là trách nhiệm của mọi người trong dự án.
-- b) sai: testing là một dạng chính của quality control, không phải QA; QA cũng không chỉ là việc của đội test.
-- c) sai: QA tập trung vào quy trình nói chung (cả dev và test), và không thuộc riêng một phòng ban.
-- d) sai: syllabus không giao QA cho riêng product owner; quyết định release cũng không phải định nghĩa của QA.
-
-**Câu 6: c**
-
-- Vì sao đúng: root cause là lý do nền tảng dẫn tới vấn đề, vd tình huống dẫn tới error (1.2.3); ở đây mẫu tài liệu thiếu trường đơn vị khiến người viết quên ghi đơn vị (error), sinh defect trong đặc tả. Sửa mẫu là xử lý root cause, giúp ngăn defect tương tự.
-- a) sai: sửa từng defect chỉ loại bỏ defect đã có, không ngăn defect mới.
-- b) sai: thêm test giúp tìm defect, không xử lý nguyên nhân sinh ra defect.
-- d) sai: đổi severity không tác động gì tới nguyên nhân.
-
-**Câu 7: b**
-
-- Vì sao đúng: hệ số quy đổi sai nằm trong code là defect; vì chưa công thức nào dùng đơn vị đó nên defect chưa được thực thi, chưa gây failure. Syllabus 1.2.3: có defect chỉ gây failure trong điều kiện cụ thể, có defect không bao giờ gây failure.
-- a) sai: hiển thị sai giá trị khi chạy là failure.
-- c) sai: hiểu sai là error (hành động của con người), không phải defect.
-- d) sai: người dùng bỏ đi vì thích app khác không phải defect hay failure.
-
-**Câu 8: d**
-
-- 1 → C: một số ít module gây phần lớn failure là defects cluster together.
-- 2 → A: không thể test mọi tổ hợp là exhaustive testing is impossible.
-- 3 → D: test hết yêu cầu, sửa hết defect mà vẫn không đáp ứng nhu cầu thật là absence-of-defects fallacy.
-- 4 → B: không tìm thấy defect không chứng minh được là không có defect.
-- a), b), c) sai vì ghép nhầm ít nhất hai cặp; bẫy chính là đổi chỗ nguyên tắc 1 và 7 (c) hoặc 1 và 2 (b). Syllabus 1.3.
-
-**Câu 9: a**
-
-- Vì sao đúng: phát hiện thiếu sót ngay ở user story là early testing; defect loại bỏ sớm không sinh defect ở work product phái sinh (design, code, test), nên tiết kiệm thời gian và chi phí (syllabus 1.3, nguyên tắc 3).
-- b) sai: tình huống không nói về việc defect tập trung ở vài component, và "always" là phóng đại.
-- c) sai: testing không chứng minh được story đã đúng hoàn toàn (nguyên tắc 1).
-- d) sai: tests wear out nói về việc lặp lại cùng test nhiều lần; tình huống không có chi tiết đó.
-
-**Câu 10: c**
-
-- Vì sao đúng: syllabus 1.3 (nguyên tắc 5) nói lặp lại cùng test thì kém hiệu quả dần trong việc tìm defect mới, nhưng trong một số trường hợp lặp lại vẫn có lợi, vd automated regression testing.
-- a) sai: nguyên tắc nói về test lặp lại nhiều lần, không phải test lỗi thời vì đổi requirement.
-- b) sai: nguyên tắc áp dụng cho mọi test lặp lại; test tự động không "luôn" tìm được defect mới.
-- d) sai: cách khắc phục là sửa test, sửa test data và viết test mới; chạy cùng test nhiều hơn không giúp gì.
 
 </details>
 

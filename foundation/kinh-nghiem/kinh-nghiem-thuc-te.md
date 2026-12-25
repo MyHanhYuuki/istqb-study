@@ -2,14 +2,14 @@
 
 So sánh cách các khái niệm của syllabus xuất hiện ở dự án thật với cách đề thi hỏi, để không mang thói quen dự án vào bài thi.
 
-- **Nhãn chung**: mọi cột "Thực tế" là **kinh nghiệm (không phải đáp án thi)**
+- **Nhãn chung**: mọi cột "Thực tế" là **kinh nghiệm thực tế (không phải nội dung syllabus)**
 - **Cột "Khi thi"**: luôn theo syllabus CTFL v4.0.1, ghi mục để đối chiếu
 - **Nguyên tắc**: thực tế làm khác cũng không sao, nhưng khi chọn đáp án thì chọn theo syllabus
 - **Liên quan**: [lỗi hay sai](loi-hay-sai.md) · [lý thuyết theo chương](../ly-thuyet/README.md)
 
 ## Từ ngữ ở dự án khác từ ngữ của syllabus
 
-Kinh nghiệm (không phải đáp án thi): các từ dưới đây hay dùng ở công ty, nhưng trong đề phải quy về thuật ngữ syllabus.
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** các từ dưới đây hay dùng ở công ty, nhưng trong đề phải quy về thuật ngữ syllabus.
 
 | Ở dự án hay nói | Trong đề / syllabus | Ghi chú |
 |---|---|---|
@@ -98,4 +98,4 @@ Kinh nghiệm (không phải đáp án thi): các từ dưới đây hay dùng �
 2. Chọn lựa chọn dùng **đúng chữ** của syllabus, kể cả khi nghe lý thuyết.
 3. Ghi câu đó vào [sổ tay lỗi sai](../so-tay-loi-sai.md) với lý do "thói quen dự án".
 
-Kinh nghiệm (không phải đáp án thi): người có nhiều năm đi làm hay mất điểm ở Ch1, Ch2, Ch5 vì trả lời theo thói quen; người mới thì hay mất điểm ở K3 Ch4 vì thiếu luyện tính.
+> **Kinh nghiệm thực tế (không phải nội dung syllabus):** người có nhiều năm đi làm hay mất điểm ở Ch1, Ch2, Ch5 vì trả lời theo thói quen; người mới thì hay mất điểm ở K3 Ch4 vì thiếu luyện tính.
