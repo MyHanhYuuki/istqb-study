@@ -428,7 +428,7 @@ b) Keep a small hold-out test set, use k-fold cross-validation on the rest, test
 c) Use k-fold cross-validation on the whole dataset and treat the average as an unbiased estimate<br>
 *c) Dùng k-fold cross-validation trên toàn bộ dataset và coi giá trị trung bình là ước lượng không thiên lệch*
 
-d) Split the data into three equal parts so that the datasets stay equivalent and no risk of underfitting remains<br>
+d) Split the data into three equal parts so that the datasets always stay equivalent and no risk of underfitting remains<br>
 *d) Chia dữ liệu thành ba phần bằng nhau để các tập luôn tương đương và không còn rủi ro underfitting nào*
 
 Select ONE option.<br>

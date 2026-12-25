@@ -434,7 +434,7 @@ a) Hybrid: prepare the private data on-premises, use the cloud for heavy computi
 b) Local hosting on smartphones, which removes the need for dedicated training hardware<br>
 *b) Host local trên smartphone, nhờ đó không cần phần cứng huấn luyện chuyên dụng*
 
-c) A public cloud for each step, because it gives the most privacy<br>
+c) A public cloud for each step, giving the most privacy<br>
 *c) Public cloud cho từng bước, vì nó riêng tư nhất*
 
 d) A purely local approach on personal computers, which the syllabus recommends for large-scale models<br>
@@ -470,30 +470,30 @@ A data scientist needs fine control over the layers and mathematical operations 
 a) A higher-level API, because it offers the most customization options<br>
 *a) API mức cao, vì nó cho nhiều lựa chọn tùy biến nhất*
 
-b) A lower-level API, because it gives more control over model building<br>
-*b) API mức thấp, vì nó cho nhiều quyền kiểm soát hơn khi xây model*
+b) A deployment-only tool, because model building is done outside frameworks<br>
+*b) Công cụ chỉ để triển khai, vì việc xây model làm bên ngoài framework*
 
 c) A framework specialized in speech recognition, because neural networks are mainly used for audio<br>
 *c) Framework chuyên về nhận dạng giọng nói, vì neural network chủ yếu dùng cho âm thanh*
 
-d) A deployment-only tool, because model building is done outside frameworks<br>
-*d) Công cụ chỉ để triển khai, vì việc xây model làm bên ngoài framework*
+d) A lower-level API, because it gives more control over model building<br>
+*d) API mức thấp, vì nó cho nhiều quyền kiểm soát hơn khi xây model*
 
 Select ONE option.<br>
 *Chọn MỘT đáp án.*
 
 <details><summary>Đáp án / Answer</summary>
 
-**Đáp án: b** · K2 · AI-1.1.7
+**Đáp án: d** · K2 · AI-1.1.7
 
-b) is correct: lower-level APIs give developers more control but require more coding expertise.<br>
-*b) đúng: API mức thấp cho nhiều kiểm soát hơn nhưng đòi hỏi kỹ năng code cao hơn.*
+d) is correct: lower-level APIs give developers more control but require more coding expertise.<br>
+*d) đúng: API mức thấp cho nhiều kiểm soát hơn nhưng đòi hỏi kỹ năng code cao hơn.*
 
 a) is wrong: higher-level APIs simplify model creation but offer fewer customization options.<br>
 *a) sai: API mức cao giúp tạo model đơn giản hơn nhưng ít tùy biến hơn.*
 
-c) and d) are wrong: model building is a core framework function and neural networks are not limited to audio.<br>
-*c) và d) sai: xây model là chức năng cốt lõi của framework và neural network không chỉ dùng cho âm thanh.*
+b) and c) are wrong: model building is a core framework function and neural networks are not limited to audio.<br>
+*b) và c) sai: xây model là chức năng cốt lõi của framework và neural network không chỉ dùng cho âm thanh.*
 
 Nguồn: CT-AI v2.0, mục 1.1.7
 </details>
@@ -509,7 +509,7 @@ a) It applies the same testing requirements to every AI-based system regardless 
 b) It replaces technical standards such as ISO/IEC TR 29119-11, which are no longer needed<br>
 *b) Nó thay thế các tiêu chuẩn kỹ thuật như ISO/IEC TR 29119-11, nên chúng không còn cần thiết*
 
-c) It is a soft law instrument that gives guidance but no penalties<br>
+c) It is a soft law instrument giving guidance without penalties<br>
 *c) Nó là công cụ soft law chỉ đưa hướng dẫn, không có chế tài*
 
 d) It classifies systems by risk and requires rigorous testing for high-risk ones<br>
