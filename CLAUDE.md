@@ -10,6 +10,7 @@ Quy ước cho AI khi làm việc trong repo này.
 
 - Mọi kiến thức, con số, định nghĩa phải lấy từ nguồn chính thức của ISTQB (syllabus của chứng chỉ đang học, glossary, Exam Structure Tables, đề mẫu) và ghi learning objective. Chưa kiểm được thì nói rõ, không viết theo trí nhớ.
 - Không commit file PDF, không chép nguyên văn syllabus hay đề mẫu.
+- Đề và câu luyện: đáp án đúng không được hệ thống là phương án dài nhất hay ngắn nhất (mỗi loại tối đa khoảng 30%, tối thiểu khoảng 10%), từ tuyệt đối không dồn vào phương án sai; chi tiết ở `.claude/agents/istqb-coach.md` mục nguyên tắc.
 - Hỏi người học trước mỗi `git commit` và `git push`. Tác giả commit: `MyHanhYuuki <87911349+MyHanhYuuki@users.noreply.github.com>`, không thêm dòng `Co-Authored-By`.
 - Commit message: loại tiếng Anh + mô tả tiếng Việt, có phần thân trước / sau / vì sao.
 - Không ghi đường dẫn máy, tên người dùng máy, email thật vào file.
