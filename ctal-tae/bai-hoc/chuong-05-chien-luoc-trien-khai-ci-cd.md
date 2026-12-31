@@ -352,27 +352,27 @@ A regression suite takes five hours. The team wants a clear picture of SUT quali
 a) Add the full suite to the build phase as a quality gate for every commit<br>
 *a) Đưa toàn bộ suite vào build phase làm quality gate cho mọi commit*
 
-b) Run the suite periodically as a nightly regression in a pipeline<br>
-*b) Chạy suite định kỳ dạng nightly regression trong pipeline*
+b) Convert the suite into configuration tests<br>
+*b) Chuyển suite thành configuration test*
 
 c) Run the suite manually once per release<br>
 *c) Chạy tay suite mỗi release một lần*
 
-d) Convert the suite into configuration tests<br>
-*d) Chuyển suite thành configuration test*
+d) Run the suite periodically as a nightly regression in a pipeline<br>
+*d) Chạy suite định kỳ dạng nightly regression trong pipeline*
 
 Select ONE option.<br>
 *Chọn MỘT đáp án.*
 
 <details><summary>Đáp án / Answer</summary>
 
-**Đáp án: b** · K3 · TAE-5.1.1
+**Đáp án: d** · K3 · TAE-5.1.1
 
-b) is correct: pipelines can run longer suites periodically, such as a nightly regression, so the team sees SUT quality in the morning.<br>
-*b) đúng: pipeline có thể chạy định kỳ các suite dài, như nightly regression, để sáng ra đội thấy chất lượng SUT.*
+d) is correct: pipelines can run longer suites periodically, such as a nightly regression, so the team sees SUT quality in the morning.<br>
+*d) đúng: pipeline có thể chạy định kỳ các suite dài, như nightly regression, để sáng ra đội thấy chất lượng SUT.*
 
-a) would slow every build; c) loses the unattended benefit; d) configuration tests check TAF file paths, not SUT regression.<br>
-*a) làm chậm mọi build; c) mất lợi ích chạy không cần người trông; d) configuration test kiểm đường dẫn file của TAF, không phải regression của SUT.*
+a) would slow every build; c) loses the unattended benefit; b) configuration tests check TAF file paths, not SUT regression.<br>
+*a) làm chậm mọi build; c) mất lợi ích chạy không cần người trông; b) configuration test kiểm đường dẫn file của TAF, không phải regression của SUT.*
 
 Nguồn: CTAL-TAE v2.0, mục 5.1.1
 </details>

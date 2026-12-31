@@ -256,27 +256,27 @@ Which activity BEST fits the build environment?<br>
 a) Running black-box system integration tests against a release candidate<br>
 *a) Chạy black-box system integration test trên một release candidate*
 
-b) Running component tests and static analysis on a CI/CD agent without deployment<br>
-*b) Chạy component test và static analysis trên CI/CD agent mà không deploy*
+b) Running load tests on an environment that closely resembles production<br>
+*b) Chạy load test trên môi trường gần giống production nhất*
 
 c) Running A/B tests while real users interact with the deployed system in real time<br>
 *c) Chạy A/B test khi người dùng thật đang dùng hệ thống đã deploy theo thời gian thực*
 
-d) Running load tests on an environment that closely resembles production<br>
-*d) Chạy load test trên môi trường gần giống production nhất*
+d) Running component tests and static analysis on a CI/CD agent without deployment<br>
+*d) Chạy component test và static analysis trên CI/CD agent mà không deploy*
 
 Select ONE option.<br>
 *Chọn MỘT đáp án.*
 
 <details><summary>Đáp án / Answer</summary>
 
-**Đáp án: b** · K2 · TAE-2.1.2
+**Đáp án: d** · K2 · TAE-2.1.2
 
-b) is correct: low-level tests and static analysis are performed in the build environment without deploying to other environments.<br>
-*b) đúng: test mức thấp và static analysis chạy ở build environment mà không deploy sang môi trường khác.*
+d) is correct: low-level tests and static analysis are performed in the build environment without deploying to other environments.<br>
+*d) đúng: test mức thấp và static analysis chạy ở build environment mà không deploy sang môi trường khác.*
 
-a) integration environment; c) production; d) preproduction.<br>
-*a) integration environment; c) production; d) preproduction.*
+a) integration environment; c) production; b) preproduction.<br>
+*a) integration environment; c) production; b) preproduction.*
 
 Nguồn: CTAL-TAE v2.0, mục 2.1.2
 </details>
@@ -350,8 +350,8 @@ b) Tool Y, because it meets the high- and medium-priority requirements<br>
 c) Tool Z, because it meets the CI/CD and test data requirements<br>
 *c) Tool Z, vì đáp ứng yêu cầu CI/CD và test data*
 
-d) No tool can be proposed, because none meets every requirement<br>
-*d) Không đề xuất được tool nào, vì không tool nào đáp ứng mọi yêu cầu*
+d) No tool can be proposed, because each tool misses at least one requirement<br>
+*d) Không đề xuất được tool nào, vì tool nào cũng thiếu ít nhất một yêu cầu*
 
 Select ONE option.<br>
 *Chọn MỘT đáp án.*

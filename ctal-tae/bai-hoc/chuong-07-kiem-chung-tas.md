@@ -141,27 +141,27 @@ A TAS will be installed on six CI agents serving different SUTs. The test manage
 a) Install the TAS on each agent by hand, following a written checklist<br>
 *a) Cài TAS bằng tay trên từng agent, theo checklist viết sẵn*
 
-b) Install the TAS with automated installation scripts or by copying from a repository<br>
-*b) Cài TAS bằng script cài đặt tự động hoặc copy từ repository*
+b) Skip verification, because the tool vendor has already tested the components of the TAS in its lab<br>
+*b) Bỏ kiểm chứng, vì nhà cung cấp tool đã test các component của TAS trong phòng lab của họ*
 
 c) Let each team upgrade the TAS whenever a new version appears<br>
 *c) Để mỗi đội nâng cấp TAS bất cứ khi nào có version mới*
 
-d) Skip verification, because the tool vendor has already tested every component of the TAS in its lab<br>
-*d) Bỏ kiểm chứng, vì nhà cung cấp tool đã test mọi component của TAS trong phòng lab của họ*
+d) Install the TAS with automated installation scripts or by copying from a repository<br>
+*d) Cài TAS bằng script cài đặt tự động hoặc copy từ repository*
 
 Select ONE option.<br>
 *Chọn MỘT đáp án.*
 
 <details><summary>Đáp án / Answer</summary>
 
-**Đáp án: b** · K3 · TAE-7.1.1
+**Đáp án: d** · K3 · TAE-7.1.1
 
-b) is correct: automated installation or copying from a repository can guarantee the same TAS version and configuration across SUTs.<br>
-*b) đúng: cài tự động hoặc copy từ repository bảo đảm cùng version và cấu hình TAS trên các SUT.*
+d) is correct: automated installation or copying from a repository can guarantee the same TAS version and configuration across SUTs.<br>
+*d) đúng: cài tự động hoặc copy từ repository bảo đảm cùng version và cấu hình TAS trên các SUT.*
 
-a) manual placement can still differ between agents; c) leads to different versions; d) the TAS and its components still require verification.<br>
-*a) đặt file bằng tay vẫn có thể khác nhau giữa các agent; c) dẫn tới version khác nhau; d) TAS và component của nó vẫn cần kiểm chứng.*
+a) manual placement can still differ between agents; c) leads to different versions; b) the TAS and its components still require verification.<br>
+*a) đặt file bằng tay vẫn có thể khác nhau giữa các agent; c) dẫn tới version khác nhau; b) TAS và component của nó vẫn cần kiểm chứng.*
 
 Nguồn: CTAL-TAE v2.0, mục 7.1.1
 </details>
@@ -306,11 +306,11 @@ Which statement about static analysis of test automation code is consistent with
 a) It is unnecessary, because test automation code is not deployed with the software<br>
 *a) Không cần, vì code test automation không deploy cùng phần mềm*
 
-b) It can detect security violations such as a plaintext password in a test script<br>
-*b) Có thể phát hiện vi phạm bảo mật như mật khẩu plaintext trong test script*
+b) It replaces the need to run the automated tests<br>
+*b) Thay thế việc chạy automated test*
 
-c) It replaces the need to run the automated tests<br>
-*c) Thay thế việc chạy automated test*
+c) It can detect security violations such as a plaintext password in a test script<br>
+*c) Có thể phát hiện vi phạm bảo mật như mật khẩu plaintext trong test script*
 
 d) It works for the programming language of the SUT but not for test automation languages<br>
 *d) Làm được với ngôn ngữ lập trình của SUT nhưng không với ngôn ngữ của automation*
@@ -320,13 +320,13 @@ Select ONE option.<br>
 
 <details><summary>Đáp án / Answer</summary>
 
-**Đáp án: b** · K2 · TAE-7.1.4
+**Đáp án: c** · K2 · TAE-7.1.4
 
-b) is correct: static analysis tools can analyze test automation code for security violations, such as a plaintext password.<br>
-*b) đúng: tool static analysis có thể phân tích code automation để tìm vi phạm bảo mật như mật khẩu plaintext.*
+c) is correct: static analysis tools can analyze test automation code for security violations, such as a plaintext password.<br>
+*c) đúng: tool static analysis có thể phân tích code automation để tìm vi phạm bảo mật như mật khẩu plaintext.*
 
-a) the syllabus says vulnerabilities remain even if the code is not deployed; c) is not stated; d) tools support many languages, including those of test automation.<br>
-*a) syllabus nói vẫn có lỗ hổng dù code không deploy; c) không có trong syllabus; d) tool hỗ trợ nhiều ngôn ngữ, kể cả ngôn ngữ của automation.*
+a) the syllabus says vulnerabilities remain even if the code is not deployed; b) is not stated; d) tools support many languages, including those of test automation.<br>
+*a) syllabus nói vẫn có lỗ hổng dù code không deploy; b) không có trong syllabus; d) tool hỗ trợ nhiều ngôn ngữ, kể cả ngôn ngữ của automation.*
 
 Nguồn: CTAL-TAE v2.0, mục 7.1.4
 </details>
