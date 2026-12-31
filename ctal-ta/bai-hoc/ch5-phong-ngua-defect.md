@@ -456,21 +456,21 @@ a) Structural coverage analysis, raising the coverage of the old modules to 85% 
 b) Defect arrival pattern analysis, comparing the defects found with the Rayleigh model<br>
 *Defect arrival pattern analysis, so sánh defect tìm được với mô hình Rayleigh*
 
-c) Test gap analysis, focusing additional tests on the 3 changed modules not yet tested<br>
-*Test gap analysis, tập trung test thêm vào 3 module đã sửa chưa được test*
-
-d) DDP analysis, calculating the escaped defects of the previous release<br>
+c) DDP analysis, calculating the escaped defects of the previous release<br>
 *DDP analysis, tính escaped defect của bản phát hành trước*
+
+d) Test gap analysis, focusing additional tests on the 3 changed modules not yet tested<br>
+*Test gap analysis, tập trung test thêm vào 3 module đã sửa chưa được test*
 
 Select ONE option.<br>
 *Chọn MỘT đáp án.*
 
 <details><summary>Đáp án / Answer</summary>
 
-**Đáp án: c** · K4 · TA-5.3.1
+**Đáp án: d** · K4 · TA-5.3.1
 
-c) is correct: test gap analysis assesses whether recent code changes were exercised and focuses effort on new changes that have not been tested, instead of all low-coverage areas such as old code tested in earlier releases.<br>
-*c) đúng: test gap analysis đánh giá thay đổi code gần đây đã được chạy chưa và dồn công vào thay đổi mới chưa test, thay vì mọi vùng coverage thấp như code cũ đã test ở bản trước.*
+d) is correct: test gap analysis assesses whether recent code changes were exercised and focuses effort on new changes that have not been tested, instead of all low-coverage areas such as old code tested in earlier releases.<br>
+*d) đúng: test gap analysis đánh giá thay đổi code gần đây đã được chạy chưa và dồn công vào thay đổi mới chưa test, thay vì mọi vùng coverage thấp như code cũ đã test ở bản trước.*
 
 a) the syllabus explicitly contrasts test gap analysis with targeting all low-coverage areas such as unchanged old code.<br>
 *a) syllabus đối chiếu rõ test gap analysis với việc nhắm mọi vùng coverage thấp như code cũ không đổi.*
@@ -478,8 +478,8 @@ a) the syllabus explicitly contrasts test gap analysis with targeting all low-co
 b) no data on defect counts over time is given.<br>
 *b) không có số liệu defect theo thời gian.*
 
-d) escaped defects of the previous release do not show which changes in this release are untested.<br>
-*d) escaped defect của bản trước không cho biết thay đổi nào của bản này chưa được test.*
+c) escaped defects of the previous release do not show which changes in this release are untested.<br>
+*c) escaped defect của bản trước không cho biết thay đổi nào của bản này chưa được test.*
 
 Nguồn: CTAL-TA v4.0, mục 5.3.1
 </details>
@@ -492,24 +492,24 @@ Why does defect classification support root cause analysis when there are many d
 a) Because it replaces root cause analysis with statistics, so no expert analysis is needed<br>
 *Vì nó thay root cause analysis bằng thống kê, nên không cần chuyên gia phân tích*
 
-b) Because it allows root cause analysis to be performed per defect type instead of per defect<br>
-*Vì nó cho phép làm root cause analysis theo loại defect thay vì theo từng defect*
+b) Because it ranks defects by severity so that only the critical defects need to be analyzed by experts<br>
+*Vì nó xếp defect theo severity để chỉ các defect critical cần chuyên gia phân tích*
 
 c) Because it is only needed for defects found in production<br>
 *Vì nó chỉ cần cho defect tìm thấy ở production*
 
-d) Because it ranks defects by severity so that only the critical defects need to be analyzed by experts<br>
-*Vì nó xếp defect theo severity để chỉ các defect critical cần chuyên gia phân tích*
+d) Because it allows root cause analysis to be performed per defect type instead of per defect<br>
+*Vì nó cho phép làm root cause analysis theo loại defect thay vì theo từng defect*
 
 Select ONE option.<br>
 *Chọn MỘT đáp án.*
 
 <details><summary>Đáp án / Answer</summary>
 
-**Đáp án: b** · K2 · TA-5.3.2
+**Đáp án: d** · K2 · TA-5.3.2
 
-b) is correct: planning preventive actions for each defect is inefficient; classifying defects and performing RCA for the defect types occurring addresses this. Classification bridges quantitative defect statistics and qualitative RCA.<br>
-*b) đúng: lập kế hoạch phòng ngừa cho từng defect là kém hiệu quả; phân loại defect rồi làm RCA cho các loại defect xuất hiện giải quyết vấn đề này. Phân loại là cầu nối giữa thống kê định lượng và RCA định tính.*
+d) is correct: planning preventive actions for each defect is inefficient; classifying defects and performing RCA for the defect types occurring addresses this. Classification bridges quantitative defect statistics and qualitative RCA.<br>
+*d) đúng: lập kế hoạch phòng ngừa cho từng defect là kém hiệu quả; phân loại defect rồi làm RCA cho các loại defect xuất hiện giải quyết vấn đề này. Phân loại là cầu nối giữa thống kê định lượng và RCA định tính.*
 
 a) classification bridges statistics and RCA; it does not replace RCA.<br>
 *a) phân loại là cầu nối giữa thống kê và RCA, không thay thế RCA.*
@@ -517,8 +517,8 @@ a) classification bridges statistics and RCA; it does not replace RCA.<br>
 c) defects should be classified uniformly throughout the entire SDLC, from early testing to production.<br>
 *c) defect nên được phân loại đồng nhất suốt SDLC, từ test sớm tới production.*
 
-d) severity-based classification is only one of several methods, and the syllabus does not limit RCA to critical defects.<br>
-*d) phân loại theo severity chỉ là một trong nhiều phương pháp, và syllabus không giới hạn RCA ở defect critical.*
+b) severity-based classification is only one of several methods, and the syllabus does not limit RCA to critical defects.<br>
+*b) phân loại theo severity chỉ là một trong nhiều phương pháp, và syllabus không giới hạn RCA ở defect critical.*
 
 Nguồn: CTAL-TA v4.0, mục 5.3.2
 </details>

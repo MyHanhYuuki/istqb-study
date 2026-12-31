@@ -140,11 +140,11 @@ Tình huống (tự đặt): hệ thống đặt vé xe khách. Bản sửa lỗ
 Which of the following is a factor that the test analyst helps to estimate when determining the risk level of a product risk?<br>
 *Điều nào sau đây là yếu tố mà test analyst giúp ước lượng khi xác định risk level của một product risk?*
 
-a) The number of test cases already written for the feature<br>
-*Số test case đã viết cho tính năng*
-
-b) The quality of the test basis for the affected feature<br>
+a) The quality of the test basis for the affected feature<br>
 *Chất lượng test basis của tính năng bị ảnh hưởng*
+
+b) The number of test cases already written for the feature<br>
+*Số test case đã viết cho tính năng*
 
 c) The experience level of the developers assigned to the next sprint<br>
 *Mức kinh nghiệm của các developer được giao cho sprint tới*
@@ -157,13 +157,13 @@ Select ONE option.<br>
 
 <details><summary>Đáp án / Answer</summary>
 
-**Đáp án: b** · K2 · TA-2.1.1
+**Đáp án: a** · K2 · TA-2.1.1
 
-b) is correct: the quality of the test basis is one of the factors listed in 2.1, together with frequency of use and criticality, business criticality, damage, and legal or safety needs.<br>
-*b) đúng: chất lượng test basis là một yếu tố nêu ở 2.1, cùng tần suất dùng và độ quan trọng, mục tiêu kinh doanh, thiệt hại, yêu cầu pháp lý hay an toàn.*
+a) is correct: the quality of the test basis is one of the factors listed in 2.1, together with frequency of use and criticality, business criticality, damage, and legal or safety needs.<br>
+*a) đúng: chất lượng test basis là một yếu tố nêu ở 2.1, cùng tần suất dùng và độ quan trọng, mục tiêu kinh doanh, thiệt hại, yêu cầu pháp lý hay an toàn.*
 
-a) the number of test cases written says nothing about likelihood or impact.<br>
-*a) số test case đã viết không nói gì về khả năng xảy ra hay tác động.*
+b) the number of test cases written says nothing about likelihood or impact.<br>
+*b) số test case đã viết không nói gì về khả năng xảy ra hay tác động.*
 
 c) developer experience is not among the factors the syllabus lists for the TA's contribution to product risk assessment.<br>
 *c) kinh nghiệm developer không nằm trong các yếu tố syllabus liệt kê cho phần TA đóng góp vào product risk assessment.*
