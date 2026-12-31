@@ -358,8 +358,8 @@ An acceptance criterion states an accuracy target with a margin of error and a c
 a) The confidence level drops, so the result is less certain<br>
 *a) Confidence level giảm, nên kết quả kém chắc chắn hơn*
 
-b) The margin of error grows, so the result is less precise<br>
-*b) Margin of error tăng, nên kết quả kém chính xác hơn*
+b) The margin of error grows larger, so the result becomes less precise<br>
+*b) Margin of error tăng lên, nên kết quả kém chính xác hơn*
 
 c) The margin of error decreases, so the result becomes more precise<br>
 *c) Margin of error giảm, nên kết quả chính xác hơn*
@@ -421,14 +421,14 @@ Nguồn: CT-AI v2.0, mục 6.1.4, 6.1.5, 3.4.3
 An ML-based route planner returned a travel time T for a trip from A to B, and this source test case passed. Testers want to derive a follow-up test case using a valid metamorphic relation. Which follow-up test case and expected result is correct?<br>
 *Một hệ lập tuyến đường dựa trên ML trả về thời gian di chuyển T cho chuyến đi từ A tới B, và source test case này đã pass. Tester muốn tạo một follow-up test case bằng một metamorphic relation hợp lệ. Follow-up test case và expected result nào là đúng?*
 
-a) Plan the reverse trip from B to A; the travel time must be exactly T<br>
-*a) Lập chuyến ngược từ B về A; thời gian phải đúng bằng T*
+a) Close one road segment, then plan A to B again; the travel time must not be less than T<br>
+*a) Đóng một đoạn đường rồi lập lại tuyến A tới B; thời gian không được nhỏ hơn T*
 
 b) Add an intermediate stop C to the trip; the travel time must be less than T<br>
 *b) Thêm điểm dừng trung gian C vào chuyến; thời gian phải nhỏ hơn T*
 
-c) Close one road segment, then plan A to B again; the travel time must not be less than T<br>
-*c) Đóng một đoạn đường rồi lập lại tuyến A tới B; thời gian không được nhỏ hơn T*
+c) Plan the reverse trip from B to A; the travel time must be exactly T<br>
+*c) Lập chuyến ngược từ B về A; thời gian phải đúng bằng T*
 
 d) Plan the same trip at a different time of day with different traffic; the travel time must be exactly T<br>
 *d) Lập cùng chuyến vào giờ khác trong ngày với giao thông khác; thời gian phải đúng bằng T*
@@ -438,13 +438,13 @@ Select ONE option.<br>
 
 <details><summary>Đáp án / Answer</summary>
 
-**Đáp án: c** · K3 · AI-6.1.5
+**Đáp án: a** · K3 · AI-6.1.5
 
-c) is correct: removing an option from the road network cannot make the best route faster, so the follow-up output must relate to the source output in a defined direction (monotonicity).<br>
-*c) đúng: bỏ bớt một lựa chọn khỏi mạng đường không thể làm tuyến tốt nhất nhanh hơn, nên output của follow-up phải liên hệ với output của source theo một hướng xác định (monotonicity).*
+a) is correct: removing an option from the road network cannot make the best route faster, so the follow-up output must relate to the source output in a defined direction (monotonicity).<br>
+*a) đúng: bỏ bớt một lựa chọn khỏi mạng đường không thể làm tuyến tốt nhất nhanh hơn, nên output của follow-up phải liên hệ với output của source theo một hướng xác định (monotonicity).*
 
-a) is not a valid relation: one-way streets or turn restrictions can make the reverse trip differ.<br>
-*a) không phải quan hệ hợp lệ: đường một chiều hoặc cấm rẽ có thể làm chuyến ngược khác đi.*
+c) is not a valid relation: one-way streets or turn restrictions can make the reverse trip differ.<br>
+*c) không phải quan hệ hợp lệ: đường một chiều hoặc cấm rẽ có thể làm chuyến ngược khác đi.*
 
 b) states the wrong direction: an extra stop cannot reduce the travel time.<br>
 *b) sai hướng: thêm điểm dừng không thể làm giảm thời gian.*

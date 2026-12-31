@@ -265,8 +265,8 @@ Which acceptance criterion is the BEST example for the quality characteristic "t
 a) The recommendation engine adapts its suggestions within one session after the user changes preferences<br>
 *a) Hệ gợi ý điều chỉnh gợi ý trong cùng phiên sau khi người dùng đổi sở thích*
 
-b) An operator can stop the warehouse robot within 0.5 seconds after it leaves its permitted area<br>
-*b) Operator dừng được robot kho trong 0,5 giây sau khi nó rời khu vực cho phép*
+b) An operator can stop the warehouse robot within 0.5 seconds after it leaves its permitted working area<br>
+*b) Operator dừng được robot kho trong 0,5 giây sau khi nó rời khu vực làm việc cho phép*
 
 c) The model keeps 95% accuracy when 10% of the input images are blurred<br>
 *c) Model giữ accuracy 95 % khi 10 % ảnh đầu vào bị mờ*

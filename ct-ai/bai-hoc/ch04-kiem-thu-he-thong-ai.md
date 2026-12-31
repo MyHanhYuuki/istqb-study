@@ -236,7 +236,7 @@ Tình huống: chuỗi nhà thuốc sắp phát hành chatbot GenAI trả lời 
 A traffic sign recognition model based on a DNN has fixed weights and biases after development. A new version is produced by retraining. How should the new version be treated from a testing perspective?<br>
 *Một model nhận diện biển báo dựa trên DNN có weight và bias cố định sau khi phát triển. Một phiên bản mới được tạo ra bằng cách huấn luyện lại. Về mặt kiểm thử, phiên bản mới nên được xem như thế nào?*
 
-a) As an adaptive system, so its test cases have to be prepared after deployment<br>
+a) As an adaptive system, so its test cases have to be prepared after it is deployed<br>
 *a) Như một hệ adaptive, nên test case phải chuẩn bị sau khi triển khai*
 
 b) As a new system, for which a fresh round of testing is typically required<br>
@@ -395,21 +395,21 @@ a) Deploy the assistant, then let a blue team analyze the failures in production
 b) Create datasets from the answers, then analyze the failures to understand threats<br>
 *b) Tạo dataset từ các câu trả lời, rồi phân tích failure để hiểu threat*
 
-c) Analyze the failures to understand threats, then create datasets from them to support mitigations<br>
-*c) Phân tích failure để hiểu threat, rồi tạo dataset từ đó để hỗ trợ giảm thiểu*
+c) Replace the red team with a benchmark suite, because benchmarks already cover such failures fully<br>
+*c) Thay red team bằng một benchmark suite, vì benchmark đã phủ đủ các failure như vậy*
 
-d) Replace the red team with a benchmark suite, because benchmarks already cover such failures fully<br>
-*d) Thay red team bằng một benchmark suite, vì benchmark đã phủ đủ các failure như vậy*
+d) Analyze the failures to understand threats, then create datasets from them to support mitigations<br>
+*d) Phân tích failure để hiểu threat, rồi tạo dataset từ đó để hỗ trợ giảm thiểu*
 
 Select ONE option.<br>
 *Chọn MỘT đáp án.*
 
 <details><summary>Đáp án / Answer</summary>
 
-**Đáp án: c** · K3 · AI-4.2.2
+**Đáp án: d** · K3 · AI-4.2.2
 
-c) is correct: after prompting to identify vulnerabilities, the approach continues with analyzing failures to understand threats and then creating datasets from these threats to support mitigations and improvements.<br>
-*c) đúng: sau bước prompt để tìm lỗ hổng, cách làm tiếp tục với phân tích failure để hiểu threat rồi tạo dataset từ các threat đó để hỗ trợ giảm thiểu và cải tiến.*
+d) is correct: after prompting to identify vulnerabilities, the approach continues with analyzing failures to understand threats and then creating datasets from these threats to support mitigations and improvements.<br>
+*d) đúng: sau bước prompt để tìm lỗ hổng, cách làm tiếp tục với phân tích failure để hiểu threat rồi tạo dataset từ các threat đó để hỗ trợ giảm thiểu và cải tiến.*
 
 a) is wrong: red teaming is most effective before deployment; blue teaming is ongoing defensive monitoring.<br>
 *a) sai: red teaming hiệu quả nhất trước triển khai; blue teaming là giám sát phòng thủ liên tục.*
@@ -417,8 +417,8 @@ a) is wrong: red teaming is most effective before deployment; blue teaming is on
 b) reverses the order of the last two steps.<br>
 *b) đảo thứ tự hai bước cuối.*
 
-d) is wrong: red teaming complements static approaches such as benchmarking.<br>
-*d) sai: red teaming bổ sung cho cách tĩnh như benchmark.*
+c) is wrong: red teaming complements static approaches such as benchmarking.<br>
+*c) sai: red teaming bổ sung cho cách tĩnh như benchmark.*
 
 Nguồn: CT-AI v2.0, mục 4.2.2
 </details>

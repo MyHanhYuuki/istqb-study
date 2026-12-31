@@ -378,27 +378,27 @@ A dataset records the points awarded to each driver in a race. The rules state t
 a) A range constraint applied to each driver's points<br>
 *a) Một range constraint áp cho điểm của từng tay đua*
 
-b) A sum constraint applied to the points of all drivers in the race<br>
-*b) Một sum constraint áp cho điểm của mọi tay đua trong chặng*
+b) An outlier constraint that identifies drivers with unusually high points in each race and season<br>
+*b) Một outlier constraint tìm các tay đua có điểm cao bất thường trong mỗi chặng và mùa giải*
 
 c) A greater than constraint comparing points with the race number<br>
 *c) Một greater than constraint so điểm với số thứ tự chặng*
 
-d) An outlier constraint that identifies drivers with unusually high points in each race and season<br>
-*d) Một outlier constraint tìm các tay đua có điểm cao bất thường trong mỗi chặng và mùa giải*
+d) A sum constraint applied to the points of all drivers in the race<br>
+*d) Một sum constraint áp cho điểm của mọi tay đua trong chặng*
 
 Select ONE option.<br>
 *Chọn MỘT đáp án.*
 
 <details><summary>Đáp án / Answer</summary>
 
-**Đáp án: b** · K3 · AI-5.1.5
+**Đáp án: d** · K3 · AI-5.1.5
 
-b) is correct: a sum constraint tests that the sum of all values equals, exceeds or does not exceed a specified value; the syllabus uses this Formula 1 example.<br>
-*b) đúng: sum constraint kiểm tổng mọi giá trị bằng, vượt hoặc không vượt một giá trị định trước; syllabus dùng ví dụ Formula 1 này.*
+d) is correct: a sum constraint tests that the sum of all values equals, exceeds or does not exceed a specified value; the syllabus uses this Formula 1 example.<br>
+*d) đúng: sum constraint kiểm tổng mọi giá trị bằng, vượt hoặc không vượt một giá trị định trước; syllabus dùng ví dụ Formula 1 này.*
 
-a) checks single values, not the total. c) compares two attributes, which is not the rule. d) finds statistical outliers, not a limit on the total.<br>
-*a) kiểm từng giá trị, không kiểm tổng. c) so hai thuộc tính, không phải luật này. d) tìm outlier thống kê, không phải giới hạn tổng.*
+a) checks single values, not the total. c) compares two attributes, which is not the rule. b) finds statistical outliers, not a limit on the total.<br>
+*a) kiểm từng giá trị, không kiểm tổng. c) so hai thuộc tính, không phải luật này. b) tìm outlier thống kê, không phải giới hạn tổng.*
 
 Nguồn: CT-AI v2.0, mục 5.1.5
 </details>
