@@ -2,7 +2,7 @@
 
 Bộ ôn thi Certified Tester Advanced Level Test Automation Engineering (CTAL-TAE v2.0): thông tin đề, bài học 8 chương có câu luyện, đề thi thử, thẻ ghi nhớ và lộ trình theo learning objective.
 
-- **Trạng thái**: có bài học 8 chương (52 câu luyện), đề thi thử 01 (40 câu, 66 điểm), 48 thẻ ghi nhớ
+- **Trạng thái**: có bài học 8 chương (52 câu luyện), 2 đề thi thử (01, 02; mỗi đề 40 câu, 66 điểm), 48 thẻ ghi nhớ
 - **Thông tin đề**: 40 câu, 90 phút, đỗ khi đạt 43/66 điểm ([chi tiết và nguồn](00-thong-tin-ky-thi.md))
 - **Phạm vi**: 8 chương, 29 learning objective
 - **Người hướng dẫn**: agent `istqb-coach` ([`.claude/agents/istqb-coach.md`](../.claude/agents/istqb-coach.md))
@@ -37,6 +37,7 @@ Bộ ôn thi Certified Tester Advanced Level Test Automation Engineering (CTAL-T
 | [chuong-07-kiem-chung-tas.md](bai-hoc/chuong-07-kiem-chung-tas.md) | 7 | TAE-7.1.1 – 7.1.4 | 6 | 160 phút |
 | [chuong-08-cai-tien-lien-tuc.md](bai-hoc/chuong-08-cai-tien-lien-tuc.md) | 8 | TAE-8.1.1 – 8.1.4 | 7 | 240 phút |
 | [de-01.md](de-thi-thu/de-01.md) · [đáp án](de-thi-thu/de-01-dap-an.md) | 1–8 | cả 29 LO | 40 câu, 66 điểm | 90 phút + 30 phút chữa |
+| [de-02.md](de-thi-thu/de-02.md) · [đáp án](de-thi-thu/de-02-dap-an.md) | 1–8 | cả 29 LO | 40 câu, 66 điểm | 90 phút + 30 phút chữa |
 | [the-ghi-nho.md](on-tap-nhanh/the-ghi-nho.md) | 1–8 | cả 29 LO | 48 thẻ | 40 phút một lượt |
 
 ## Lộ trình học đề xuất
@@ -54,7 +55,7 @@ Mười buổi, mỗi bài học một buổi; chương nhiều điểm (8, 3, 2
 | 7 | [Chương 7](bai-hoc/chuong-07-kiem-chung-tas.md): kiểm chứng môi trường, suite, kết quả bất ngờ, static analysis | 160 phút | 8 |
 | 8 | [Chương 8](bai-hoc/chuong-08-cai-tien-lien-tuc.md): test histogram, schema validation, cải tiến TAS, tái cấu trúc | 240 phút | 13 |
 | 9 | [Đề thi thử 01](de-thi-thu/de-01.md), bấm 90 phút, chấm theo bảng điểm từng chương | 120 phút | 66 |
-| 10 | Ôn chương dưới 65 % ở buổi 9, [thẻ ghi nhớ](on-tap-nhanh/the-ghi-nho.md), [sổ tay lỗi sai](so-tay-loi-sai.md), rồi làm Sample Exam v2.4 chính thức | 180 phút | 66 |
+| 10 | Ôn chương dưới 65 % ở buổi 9, [thẻ ghi nhớ](on-tap-nhanh/the-ghi-nho.md), [sổ tay lỗi sai](so-tay-loi-sai.md), làm [đề thi thử 02](de-thi-thu/de-02.md), rồi Sample Exam v2.4 chính thức | 270 phút | 66 |
 
 - **Tổng thời lượng theo syllabus**: 1170 phút cho 8 chương; syllabus ghi khóa học được công nhận tối thiểu 21 giờ (chênh lệch ghi ở [thông tin kỳ thi](00-thong-tin-ky-thi.md)).
 - **Mốc 65 % theo chương** là mốc riêng của repo để chọn chương cần ôn lại, không phải quy định của ISTQB.
