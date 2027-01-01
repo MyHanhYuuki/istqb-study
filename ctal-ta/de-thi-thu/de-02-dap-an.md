@@ -590,8 +590,8 @@ Nguồn: CTAL-TA v4.0, mục 3.4.2
 
 **Đáp án: a**
 
-a) checklist items should be clear, specific, unambiguous and measurable, and written as questions answerable with 'yes', 'no' or 'not applicable'. "Works well on devices" is vague and not measurable, and the item is an instruction, not a question. A possible rewrite: "Are all price fields visible on a 360-pixel-wide screen?"<br>
-*a) checklist item cần rõ ràng, cụ thể, không mơ hồ, đo được, và viết dạng câu hỏi trả lời được 'có', 'không' hoặc 'không áp dụng'. "Chạy tốt trên các thiết bị" mơ hồ, không đo được, và item là câu mệnh lệnh chứ không phải câu hỏi. Có thể viết lại: "Mọi trường giá có hiển thị đủ trên màn hình rộng 360 pixel không?"*
+a) checklist items should be clear, specific, unambiguous and measurable, and written as questions answerable with 'yes', 'no' or 'not applicable'. "Work well on all devices" is vague and not measurable, even though it is phrased as a question. A possible rewrite: "Are all price fields visible on a 360-pixel-wide screen?"<br>
+*a) checklist item cần rõ ràng, cụ thể, không mơ hồ, đo được, và viết dạng câu hỏi trả lời được 'có', 'không' hoặc 'không áp dụng'. "Chạy tốt trên mọi thiết bị" mơ hồ, không đo được, dù đã viết dạng câu hỏi. Có thể viết lại: "Mọi trường giá có hiển thị đủ trên màn hình rộng 360 pixel không?"*
 
 b) a specific yes/no question about a concrete result that can be checked.<br>
 *b) câu hỏi có/không cụ thể về một kết quả kiểm được.*
