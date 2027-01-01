@@ -104,8 +104,8 @@ Nguồn: CTAL-TAE v2.0, mục 1.2.2
 c) is correct: observability means interfaces that give insight into the SUT so that test cases can determine whether actual results equal expected results.<br>
 *c) đúng: observability là interface cho thấy bên trong SUT để test case xác định kết quả thực tế có bằng kết quả mong đợi không.*
 
-a) controllability means interfaces to perform actions on the SUT; the endpoint only returns state; b) architecture transparency concerns clear documentation of components and interfaces, which the scenario does not mention; d) deployment variables are parameters set before deployment, not an interface that reports state.<br>
-*a) controllability là interface để thực hiện hành động trên SUT; endpoint này chỉ trả về trạng thái; b) architecture transparency nói về tài liệu kiến trúc rõ ràng, điều tình huống không nhắc tới; d) deployment variable là tham số đặt trước khi deploy, không phải interface báo trạng thái.*
+a) controllability means interfaces to perform actions on the SUT; the endpoint only returns state, it performs no action between steps; b) architecture transparency concerns clear documentation of components and interfaces; being documented is not what the endpoint adds for the tests; d) deployment variables are parameters set before deployment, not an interface that reports state.<br>
+*a) controllability là interface để thực hiện hành động trên SUT; endpoint này chỉ trả về trạng thái, không thực hiện hành động nào giữa các bước; b) architecture transparency nói về tài liệu kiến trúc rõ ràng; việc có tài liệu không phải điều endpoint mang lại cho test; d) deployment variable là tham số đặt trước khi deploy, không phải interface báo trạng thái.*
 
 Nguồn: CTAL-TAE v2.0, mục 2.1.1
 
@@ -113,8 +113,8 @@ Nguồn: CTAL-TAE v2.0, mục 2.1.1
 
 **Đáp án: a**
 
-a) is correct: the integration environment is the first environment where monitoring should be present to investigate defects and failures efficiently.<br>
-*a) đúng: integration environment là môi trường đầu tiên nên có monitoring để điều tra defect và failure hiệu quả.*
+a) is correct: a fully integrated release candidate tested by fully automated black-box suites describes the integration environment, the first environment where monitoring should be present to investigate defects and failures efficiently.<br>
+*a) đúng: release candidate đã tích hợp đầy đủ, được test bằng bộ black-box tự động hoàn toàn, là mô tả của integration environment, môi trường đầu tiên nên có monitoring để điều tra defect và failure hiệu quả.*
 
 b) the integration environment has no white-box testing, only black-box testing; c) this describes the preproduction environment; d) low-level tests and static analysis without deployment belong to the build environment.<br>
 *b) integration environment không có white-box testing, chỉ có black-box testing; c) đây là mô tả của preproduction environment; d) test mức thấp và static analysis không cần deploy thuộc về build environment.*
@@ -137,11 +137,11 @@ Nguồn: CTAL-TAE v2.0, mục 2.1.2
 
 **Đáp án: d**
 
-d) is correct: it addresses all three findings: different kinds of applications need different automation, unreachable cases need emulation methods, and the investigation is recommended in collaboration with other stakeholders.<br>
-*d) đúng: giải quyết cả ba dữ kiện: mỗi loại ứng dụng cần automation khác nhau, trường hợp không với tới cần cách giả lập, và việc khảo sát nên làm cùng các stakeholder khác.*
+d) is correct: it addresses all three findings: different kinds of applications (web, mobile, API) need different automation, unreachable cases need emulation methods, and the investigation is recommended in collaboration with other stakeholders.<br>
+*d) đúng: giải quyết cả ba dữ kiện: mỗi loại ứng dụng (web, mobile, API) cần automation khác nhau, trường hợp không với tới cần cách giả lập, và việc khảo sát nên làm cùng các stakeholder khác.*
 
-a) covering web, mobile and API is right, but unreachable cases should be emulated, not dropped; b) emulating the fraud service is right, but different kinds of applications need different kinds of automation, so one UI tool does not fit; c) covering the technologies is right, but the investigation is recommended together with other stakeholders to find as many risks as possible.<br>
-*a) bao phủ web, mobile và API là đúng, nhưng trường hợp không với tới được nên được giả lập chứ không bỏ; b) giả lập dịch vụ chống gian lận là đúng, nhưng mỗi loại ứng dụng cần kiểu automation khác nhau, nên một tool UI không phù hợp; c) bao phủ các công nghệ là đúng, nhưng syllabus khuyến nghị khảo sát cùng các stakeholder khác để tìm được nhiều rủi ro nhất.*
+a) covering web, mobile and API is right, but unreachable cases should be emulated, not dropped; b) involving other stakeholders and emulating the fraud service are right, but different kinds of applications need different kinds of automation, so testing the REST services only through the screens leaves the API part uncovered; c) covering the technologies is right, but the investigation is recommended together with other stakeholders to find as many risks as possible.<br>
+*a) bao phủ web, mobile và API là đúng, nhưng trường hợp không với tới được nên được giả lập chứ không bỏ; b) khảo sát cùng stakeholder khác và giả lập dịch vụ chống gian lận là đúng, nhưng mỗi loại ứng dụng cần kiểu automation khác nhau, nên chỉ test REST service qua màn hình thì phần API không được bao phủ; c) bao phủ các công nghệ là đúng, nhưng syllabus khuyến nghị khảo sát cùng các stakeholder khác để tìm được nhiều rủi ro nhất.*
 
 Nguồn: CTAL-TAE v2.0, mục 2.2.1
 
@@ -249,8 +249,8 @@ Nguồn: CTAL-TAE v2.0, mục 4.1.1
 
 **Đáp án: b**
 
-b) is correct: automatic updates of harnesses and agents and version changes on devices are mitigated by adequate power supplies, proper network connections and proper device configuration plans.<br>
-*b) đúng: rủi ro tự cập nhật của harness, agent và đổi version trên thiết bị được giảm bằng nguồn điện đầy đủ, kết nối mạng ổn định và kế hoạch cấu hình thiết bị phù hợp.*
+b) is correct: automatic updates of harnesses and agents and version changes on devices are mitigated by adequate power supplies, proper network connections and proper device configuration plans. That such a plan controls the updates is an inference: section 4.2.1 names the plans as the mitigation but does not list their contents.<br>
+*b) đúng: rủi ro tự cập nhật của harness, agent và đổi version trên thiết bị được giảm bằng nguồn điện đầy đủ, kết nối mạng ổn định và kế hoạch cấu hình thiết bị phù hợp. Việc kế hoạch này kiểm soát cập nhật là suy ra: mục 4.2.1 nêu kế hoạch cấu hình thiết bị là cách giảm thiểu nhưng không liệt kê nội dung của nó.*
 
 a) power supplies address the batteries, but packaging the testware does not address the uncontrolled updates; c) more logging helps investigation but prevents none of the observed risks; d) the risks are indeed not strictly tied to automation, but TAEs still need to ensure all conditions are met for reliable quality gates.<br>
 *a) cấp nguồn xử lý được chuyện pin, nhưng đóng gói testware không xử lý được các bản cập nhật ngoài kiểm soát; c) log nhiều hơn giúp điều tra nhưng không ngăn được rủi ro nào đã thấy; d) đúng là các rủi ro này không gắn chặt với automation, nhưng TAE vẫn phải bảo đảm mọi điều kiện để quality gate đáng tin cậy.*
@@ -276,8 +276,8 @@ Nguồn: CTAL-TAE v2.0, mục 4.3.1
 b) is correct: an agreed branching structure and strategy, with branches for features, releases and defect fixes, helps in understanding branch contents.<br>
 *b) đúng: chiến lược phân nhánh đã thống nhất, với nhánh riêng cho tính năng, release và sửa defect, giúp hiểu nội dung từng nhánh.*
 
-a) a single shared branch keeps the contents unclear, which is the problem described; c) a common naming convention is a clean code point; personal conventions reduce maintainability; d) static analyzers are recommended to ensure high quality of the test automation code.<br>
-*a) một nhánh chung khiến nội dung khó hiểu, chính là vấn đề đang gặp; c) quy ước đặt tên chung là một điểm clean code; quy ước riêng làm giảm maintainability; d) syllabus khuyến nghị dùng static analyzer để bảo đảm chất lượng code test automation.*
+a) a single shared branch keeps the contents unclear, which is the problem described, whatever it does for merge conflicts; c) a common naming convention is a clean code point; personal conventions reduce maintainability; d) static analyzers are recommended to ensure high quality of the test automation code, whether or not it is deployed.<br>
+*a) một nhánh chung khiến nội dung khó hiểu, chính là vấn đề đang gặp, dù nó có giảm xung đột merge hay không; c) quy ước đặt tên chung là một điểm clean code; quy ước riêng làm giảm maintainability; d) syllabus khuyến nghị dùng static analyzer để bảo đảm chất lượng code test automation, dù code đó có được deploy hay không.*
 
 Nguồn: CTAL-TAE v2.0, mục 4.3.1
 
@@ -302,8 +302,8 @@ Nguồn: CTAL-TAE v2.0, mục 5.1.1, 5.1.2
 d) is correct: tests in the deployment phase can fail and roll back the deployment, but a rerun needs a redeployment.<br>
 *d) đúng: test trong phase deploy có thể làm deploy fail và rollback, nhưng muốn chạy lại phải deploy lại.*
 
-a) in a separate pipeline the tests do not act as a quality gate, so they cannot roll back automatically; b) the build phase holds component and component integration tests, run before deployment; c) a nightly regression gives a morning picture of quality but does not gate a deployment.<br>
-*a) trong pipeline riêng, test không làm quality gate nên không tự rollback được; b) phase build chứa component test và component integration test, chạy trước khi deploy; c) nightly regression cho bức tranh chất lượng mỗi sáng nhưng không chặn việc deploy.*
+a) in a separate pipeline the tests do not act as a quality gate, so they cannot roll back automatically; b) the build phase holds component and component integration tests, run before deployment, so it cannot gate or roll back a deployment; c) a nightly regression gives a morning picture of quality but does not gate a deployment.<br>
+*a) trong pipeline riêng, test không làm quality gate nên không tự rollback được; b) phase build chứa component test và component integration test, chạy trước khi deploy, nên không chặn hay rollback được việc deploy; c) nightly regression cho bức tranh chất lượng mỗi sáng nhưng không chặn việc deploy.*
 
 Nguồn: CTAL-TAE v2.0, mục 5.1.1
 
@@ -323,11 +323,11 @@ Nguồn: CTAL-TAE v2.0, mục 5.1.2, 4.3.1
 
 **Đáp án: d**
 
-d) is correct: releasing the testware with the SUT under the same release version gives an exact match, usually via tags or branches in configuration management.<br>
-*d) đúng: phát hành testware cùng SUT với cùng version cho sự khớp chính xác, thường dùng tag hoặc branch trong configuration management.*
+d) is correct: releasing the testware with the SUT under the same release version gives an exact match, usually via tags or branches in configuration management; the support team then checks out the testware tagged 3.2.<br>
+*d) đúng: phát hành testware cùng SUT với cùng version cho sự khớp chính xác, thường dùng tag hoặc branch trong configuration management; đội hỗ trợ chỉ cần lấy testware có tag 3.2.*
 
-a) the newest testware targets 4.0 and may not match 3.2; b) a test data management system manages data, not the match between test cases and an SUT release; c) static analysis improves code quality but does not select the right version of the testware.<br>
-*a) testware mới nhất nhắm tới 4.0 và có thể không khớp 3.2; b) hệ thống quản lý test data quản lý dữ liệu, không quản lý sự khớp giữa test case và một release của SUT; c) static analysis cải thiện chất lượng code nhưng không chọn đúng version của testware.*
+a) the newest testware targets 4.0 and may not match 3.2, however many features it covers; b) a test data management system manages data, not the match between test cases and an SUT release; c) static analysis improves code quality but does not select the right version of the testware.<br>
+*a) testware mới nhất nhắm tới 4.0 và có thể không khớp 3.2, dù nó bao phủ bao nhiêu tính năng; b) hệ thống quản lý test data quản lý dữ liệu, không quản lý sự khớp giữa test case và một release của SUT; c) static analysis cải thiện chất lượng code nhưng không chọn đúng version của testware.*
 
 Nguồn: CTAL-TAE v2.0, mục 5.1.2, 7.1.4
 
@@ -361,11 +361,11 @@ Nguồn: CTAL-TAE v2.0, mục 5.1.3
 
 **Đáp án: a, d**
 
-a) is correct: when test cases have random elements, the random numbers or choices should be logged.<br>
-*a) đúng: khi test case có yếu tố ngẫu nhiên, phải log số hoặc lựa chọn ngẫu nhiên.*
+a) is correct: an unpredictable path means the test case has random elements, and then the random numbers or choices should be logged so that the run can be reproduced.<br>
+*a) đúng: đường đi không đoán trước nghĩa là test case có yếu tố ngẫu nhiên, khi đó phải log số hoặc lựa chọn ngẫu nhiên để tái hiện được lần chạy.*
 
-d) is correct: in reliability or stress testing with numerous cycles, a counter should be logged.<br>
-*d) đúng: trong reliability hoặc stress testing có nhiều chu kỳ, phải log một bộ đếm.*
+d) is correct: in reliability or stress testing with numerous cycles, a counter should be logged, which shows how far the run had got.<br>
+*d) đúng: trong reliability hoặc stress testing có nhiều chu kỳ, phải log một bộ đếm, cho biết lần chạy đã đi tới đâu.*
 
 b) color helps reading logs but neither reproduces the run nor counts cycles; c) screenshots are saved for root cause analysis of failures, not only for passes; e) dropping detail removes the information needed to reproduce the failure.<br>
 *b) màu sắc giúp đọc log nhưng không giúp tái hiện hay đếm chu kỳ; c) screenshot được lưu để phân tích nguyên nhân failure, không chỉ khi pass; e) bỏ bớt chi tiết làm mất thông tin cần để tái hiện failure.*
@@ -388,8 +388,8 @@ Nguồn: CTAL-TAE v2.0, mục 6.1.1, 7.1.3
 
 **Đáp án: c**
 
-c) is correct: when the environment is unavailable or partly available, many tests fail with seemingly real failures; the SUT logs reveal the outage at the time of the run.<br>
-*c) đúng: khi môi trường không sẵn sàng hoặc chỉ sẵn sàng một phần, nhiều test fail trông như failure thật; SUT log cho thấy sự cố tại thời điểm chạy.*
+c) is correct: when the environment is unavailable or partly available, many tests fail with seemingly real failures; the SUT logs reveal the outage at the time of the run. Rerunning the affected tests is an inference: section 6.1.2 only says the SUT logs show the environment outage; it does not prescribe the rerun.<br>
+*c) đúng: khi môi trường không sẵn sàng hoặc chỉ sẵn sàng một phần, nhiều test fail trông như failure thật; SUT log cho thấy sự cố tại thời điểm chạy. Chạy lại các test bị ảnh hưởng là suy ra: mục 6.1.2 chỉ nói dùng SUT log để thấy sự cố môi trường, không nói tới việc chạy lại.*
 
 a) logging defects with evidence is the right final step when the SUT state is wrong, but here the failures come from the environment; b) a TAS failure applies when the defect is not in the SUT, but nothing shows matching results or a TAS defect here; d) comparing with previous runs is a valid first step, but a new failure is not necessarily an SUT defect.<br>
 *a) log defect kèm bằng chứng là bước cuối đúng khi trạng thái SUT sai, nhưng ở đây failure đến từ môi trường; b) TAS failure dùng khi defect không nằm ở SUT, nhưng không có gì cho thấy kết quả trùng nhau hay TAS có defect; d) so với các lần chạy trước là bước đầu hợp lệ, nhưng failure mới không nhất thiết là defect của SUT.*
@@ -429,8 +429,8 @@ Nguồn: CTAL-TAE v2.0, mục 7.1.1
 b) is correct: repeatability in setup and teardown is achieved when building and rebuilding the TAS shows no discernible difference across environments; configuration management makes this dependable.<br>
 *b) đúng: tính lặp lại khi setup và teardown đạt được khi dựng và dựng lại TAS không có khác biệt đáng kể giữa các môi trường; configuration management giúp việc này đáng tin cậy.*
 
-a) static analysis of the SUT says nothing about how the TAS operates on each agent; c) hand-edited copies make differences between agents more likely; d) this assesses the SUT, not the repeatability of the TAS installation.<br>
-*a) static analysis code SUT không nói gì về cách TAS hoạt động trên từng agent; c) các bản sửa tay làm khác biệt giữa các agent dễ xảy ra hơn; d) việc này đánh giá SUT, không đánh giá tính lặp lại của việc cài TAS.*
+a) static analysis of the SUT finds code defects but says nothing about how the TAS operates on each agent; c) tuning each hand-edited copy to its agent is exactly what makes differences between agents likely; d) repeating it per agent still assesses the SUT, not the repeatability of the TAS installation.<br>
+*a) static analysis code SUT tìm defect trong code nhưng không nói gì về cách TAS hoạt động trên từng agent; c) sửa tay từng bản cho hợp với từng agent chính là điều làm khác biệt giữa các agent dễ xảy ra; d) lặp lại cho từng agent thì vẫn là đánh giá SUT, không đánh giá tính lặp lại của việc cài TAS.*
 
 Nguồn: CTAL-TAE v2.0, mục 7.1.1
 
@@ -462,8 +462,8 @@ Nguồn: CTAL-TAE v2.0, mục 7.1.2, 7.1.3
 
 **Đáp án: b**
 
-b) is correct: when a test passes unexpectedly, verify that all assertions are in place; missing assertions may produce inconclusive results.<br>
-*b) đúng: khi test pass bất ngờ, phải xác minh mọi assertion đều có; thiếu assertion có thể cho kết quả không kết luận được.*
+b) is correct: when a test passes unexpectedly, verify that all assertions are in place; missing assertions may produce inconclusive results. Section 7.1.3 links missing assertions to inconclusive results; using the check for this false pass is an application of 7.1.3, since a script that ends without any verification reports a pass it has not earned.<br>
+*b) đúng: khi test pass bất ngờ, phải xác minh mọi assertion đều có; thiếu assertion có thể cho kết quả không kết luận được. Mục 7.1.3 gắn việc thiếu assertion với kết quả inconclusive; dùng phép kiểm này cho một lần pass sai (false pass) như ở đây là vận dụng mục 7.1.3, vì script kết thúc mà không kiểm gì thì báo pass không có cơ sở.*
 
 a) monitoring resources gives clues for intermittent failures, not for a test that never checks anything; c) the network is one possible defect location, but the script shows no verification step at all; d) more browsers would still pass the same test without an assertion.<br>
 *a) theo dõi tài nguyên cho manh mối về failure chập chờn, không phải cho test không kiểm gì; c) mạng là một chỗ có thể có defect, nhưng script hoàn toàn không có bước kiểm; d) chạy trên nhiều browser thì test không có assertion vẫn pass.*
@@ -500,11 +500,11 @@ Nguồn: CTAL-TAE v2.0, mục 8.1.1
 
 **Đáp án: d**
 
-d) is correct: schema validation checks that mandatory response elements are present with the defined types, shortening the code and improving defect detection in the backend.<br>
-*d) đúng: schema validation kiểm các phần tử bắt buộc có mặt với đúng kiểu, giúp code ngắn hơn và phát hiện defect backend tốt hơn.*
+d) is correct: schema validation checks the whole response structure, including that mandatory response elements are present with the defined types, shortening the code and improving defect detection in the backend.<br>
+*d) đúng: schema validation kiểm toàn bộ cấu trúc response, gồm cả việc các phần tử bắt buộc có mặt với đúng kiểu, giúp code ngắn hơn và phát hiện defect backend tốt hơn.*
 
-a) individual assertions would work but make the code longer; schema validation makes them unnecessary; b) self-healing locators apply to UI test cases; c) a histogram finds fragile tests, but these tests passed and missed the defect.<br>
-*a) assertion riêng lẻ vẫn chạy được nhưng làm code dài hơn; schema validation khiến chúng không cần thiết; b) self-healing locator áp dụng cho UI test case; c) histogram tìm test dễ vỡ, nhưng các test này đều pass và bỏ sót defect.*
+a) individual assertions would work but make the code longer; schema validation makes them unnecessary; b) self-healing locators apply to UI test cases, not to response fields of an API; c) a histogram finds fragile tests, but these tests passed and missed the defect.<br>
+*a) assertion riêng lẻ vẫn chạy được nhưng làm code dài hơn; schema validation khiến chúng không cần thiết; b) self-healing locator áp dụng cho UI test case, không áp dụng cho trường trong response của API; c) histogram tìm test dễ vỡ, nhưng các test này đều pass và bỏ sót defect.*
 
 Nguồn: CTAL-TAE v2.0, mục 8.1.1
 
@@ -543,7 +543,7 @@ b) is correct: changes are made incrementally with a minimum viable product mind
 *b) đúng: thay đổi làm từng bước với tư duy minimum viable product, đo tác động qua lần chạy giới hạn, rồi mới làm đầy đủ, full regression là bước cuối.*
 
 a) changes should be incremental, and a full regression is the last verification step, not optional; c) a regression before the change cannot reveal side effects of the change; d) features should not be added in a bolt-on manner but analyzed and changed in the TAA.<br>
-*a) thay đổi nên làm từng bước, và full regression là bước kiểm cuối, không phải tùy chọn; c) regression trước khi đổi không thể lộ ra tác dụng phụ của thay đổi; d) không nên gắn tạm tính năng mà phải phân tích và thay đổi trong TAA.*
+*a) thay đổi nên làm từng bước, và full regression là bước kiểm cuối, không phải tùy chọn; c) regression trước khi đổi không thể lộ ra tác dụng phụ của thay đổi; d) không nên thêm tính năng kiểu bolt-on (gắn thêm) mà phải phân tích và thay đổi trong TAA.*
 
 Nguồn: CTAL-TAE v2.0, mục 8.1.3
 
