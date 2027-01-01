@@ -2,7 +2,7 @@
 
 Bộ ôn thi Certified Tester AI Testing (CT-AI v2.0): thông tin đề, bài học theo 7 chương, câu luyện song ngữ, đề thi thử tự soạn, thẻ ghi nhớ và lộ trình theo learning objective.
 
-- **Trạng thái**: đã có bài học 7 chương, 49 câu luyện, đề thi thử 01 (40 câu), 102 thẻ ghi nhớ
+- **Trạng thái**: đã có bài học 7 chương, 49 câu luyện, 2 đề thi thử (đề 01, đề 02, mỗi đề 40 câu), 102 thẻ ghi nhớ
 - **Thông tin đề**: 40 câu, 60 phút, đỗ khi đạt 29/44 điểm ([chi tiết và nguồn](00-thong-tin-ky-thi.md))
 - **Phạm vi**: 7 chương, 43 learning objective (K2 39 · K3 4)
 - **Người hướng dẫn**: agent `istqb-coach` ([`.claude/agents/istqb-coach.md`](../.claude/agents/istqb-coach.md))
@@ -14,7 +14,7 @@ Bộ ôn thi Certified Tester AI Testing (CT-AI v2.0): thông tin đề, bài h�
 |---|---|
 | [00-thong-tin-ky-thi.md](00-thong-tin-ky-thi.md) | Cấu trúc đề chính thức (số câu, điểm theo chương), nguồn |
 | [bai-hoc/](bai-hoc/README.md) | 7 bài học theo chương, phủ 43 LO, 49 câu luyện song ngữ có đáp án |
-| [de-thi-thu/](de-thi-thu/README.md) | Đề thi thử 01 (40 câu, 44 điểm) và đáp án; link đề mẫu chính thức v2.2 |
+| [de-thi-thu/](de-thi-thu/README.md) | 2 đề thi thử tự soạn (đề 01, đề 02; mỗi đề 40 câu, 44 điểm) và đáp án; link đề mẫu chính thức v2.2 |
 | [on-tap-nhanh/](on-tap-nhanh/README.md) | 102 thẻ ghi nhớ song ngữ theo chương |
 | [lo-trinh/](lo-trinh/README.md) | Checklist 43 learning objective |
 | [ke-hoach-on-thi.md](ke-hoach-on-thi.md) | Khung kế hoạch theo chương |
@@ -39,7 +39,7 @@ Chia theo điểm của từng chương trong đề (chương 3, 4, 6 nặng đi
 | 7 | Chương 6 phần 1: rủi ro model, tài liệu model, functional performance thống kê, adversarial (mục 6.1.1–6.1.4) | [ch06](bai-hoc/ch06-kiem-thu-model-ml.md) | 10 (cả chương) | 140 phút |
 | 8 | Chương 6 phần 2: metamorphic testing (K3), drift, overfitting / underfitting, A/B, back-to-back (mục 6.1.5–6.1.10) và câu luyện | [ch06](bai-hoc/ch06-kiem-thu-model-ml.md) | | 140 phút |
 | 9 | Ôn thẻ ghi nhớ 7 chương, rồi làm đề thi thử 01 bấm giờ 60 phút, chấm theo chương | [thẻ ghi nhớ](on-tap-nhanh/the-ghi-nho.md) · [đề 01](de-thi-thu/de-01.md) | 44 | 150 phút |
-| 10 | Học lại chương dưới 70 %, đọc sổ tay lỗi sai, làm Sample Exam v2.2 chính thức | [đề thi thử](de-thi-thu/README.md) | 44 | 150 phút |
+| 10 | Học lại chương dưới 70 %, đọc sổ tay lỗi sai, làm đề thi thử 02, rồi Sample Exam v2.2 chính thức | [đề thi thử](de-thi-thu/README.md) | 44 | 150 phút |
 
 - **Sau mỗi buổi**: ghi điểm câu luyện vào [tiến độ](tien-do.md), chép câu sai vào [sổ tay lỗi sai](so-tay-loi-sai.md), tick LO trong [checklist](lo-trinh/checklist-43-lo.md).
 - **Mục tiêu trước khi đăng ký thi**: vượt 29/44 ở đề 01 và ở Sample Exam v2.2; mốc an toàn chốt sau đề mẫu đầu tiên.
