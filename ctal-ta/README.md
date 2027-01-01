@@ -1,8 +1,8 @@
 # Ôn thi ISTQB CTAL-TA v4.0
 
-Bộ ôn thi Certified Tester Advanced Level Test Analyst (CTAL-TA v4.0): thông tin đề, năm bài học theo chương có câu luyện song ngữ, một đề thi thử 45 câu kèm đáp án, thẻ ghi nhớ và bảng công thức.
+Bộ ôn thi Certified Tester Advanced Level Test Analyst (CTAL-TA v4.0): thông tin đề, năm bài học theo chương có câu luyện song ngữ, hai đề thi thử 45 câu kèm đáp án, thẻ ghi nhớ và bảng công thức.
 
-- **Trạng thái**: đã có bài học 5 chương, đề thi thử 01, ôn tập nhanh
+- **Trạng thái**: đã có bài học 5 chương, đề thi thử 01 và 02, ôn tập nhanh
 - **Thông tin đề**: 45 câu, 78 điểm, đỗ khi đạt 51/78, 120 phút ([chi tiết và nguồn](00-thong-tin-ky-thi.md))
 - **Phạm vi**: 5 chương, 36 learning objective
 - **Người hướng dẫn**: agent `istqb-coach` ([`.claude/agents/istqb-coach.md`](../.claude/agents/istqb-coach.md))
@@ -13,7 +13,7 @@ Bộ ôn thi Certified Tester Advanced Level Test Analyst (CTAL-TA v4.0): thông
 |---|---|
 | [00-thong-tin-ky-thi.md](00-thong-tin-ky-thi.md) | Cấu trúc đề chính thức (số câu, điểm theo chương), nguồn |
 | [bai-hoc/](bai-hoc/README.md) | 5 bài lý thuyết theo chương, 38 câu luyện song ngữ có đáp án |
-| [de-thi-thu/](de-thi-thu/README.md) | Đề thi thử 01 (45 câu, 78 điểm) và đáp án; link đề mẫu chính thức |
+| [de-thi-thu/](de-thi-thu/README.md) | Đề thi thử 01 và 02 (mỗi đề 45 câu, 78 điểm) kèm đáp án; link đề mẫu chính thức |
 | [on-tap-nhanh/](on-tap-nhanh/README.md) | Thẻ ghi nhớ song ngữ, bảng công thức và kỹ thuật |
 | [lo-trinh/](lo-trinh/README.md) | Checklist 36 learning objective |
 | [ke-hoach-on-thi.md](ke-hoach-on-thi.md) | Khung kế hoạch theo chương |
@@ -38,7 +38,7 @@ Mười buổi, xếp theo trọng số điểm của đề; chương 3 chiếm 
 | 7 | Chương 5: DRE, PCE, model, review technique, DDP, RCA | 120 phút | [ch5](bai-hoc/ch5-phong-ngua-defect.md) |
 | 8 | Ôn nhanh: thẻ ghi nhớ, bảng công thức, sổ tay lỗi sai | 60 phút | [on-tap-nhanh](on-tap-nhanh/README.md) |
 | 9 | Thi thử đề 01, bấm giờ 120 phút, chấm theo chương | 150 phút | [đề 01](de-thi-thu/de-01.md) |
-| 10 | Đề mẫu chính thức Sample Exam v4.1, ôn lại chương dưới 65 % | 150 phút | [đề thi thử](de-thi-thu/README.md) |
+| 10 | Thi thử đề 02 hoặc đề mẫu chính thức Sample Exam v4.1, ôn lại chương dưới 65 % | 150 phút | [đề 02](de-thi-thu/de-02.md) · [đề thi thử](de-thi-thu/README.md) |
 
 - Mỗi buổi ghi điểm câu luyện vào [tiến độ](tien-do.md) và câu sai vào [sổ tay lỗi sai](so-tay-loi-sai.md).
 - Đánh dấu LO đã học trong [checklist 36 LO](lo-trinh/checklist-36-lo.md).
