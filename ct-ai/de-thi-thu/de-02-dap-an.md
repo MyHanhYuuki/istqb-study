@@ -90,8 +90,8 @@ Nguồn: CT-AI v2.0, mục 1.1.1
 
 **Đáp án: b** · K2 · AI-1.1.3
 
-b) is correct: the syllabus lists search algorithms among the specialized AI technologies, for solving optimization problems such as navigation.<br>
-*b) đúng: syllabus xếp search algorithms vào nhóm công nghệ AI chuyên biệt, dùng để giải bài toán tối ưu như dẫn đường.*
+b) is correct: finding the best visiting order is an optimization problem, and the syllabus lists search algorithms among the specialized AI technologies for solving optimization problems such as navigation.<br>
+*b) đúng: tìm thứ tự đi tốt nhất là một bài toán tối ưu, và syllabus xếp search algorithms vào nhóm công nghệ AI chuyên biệt dùng để giải bài toán tối ưu như dẫn đường.*
 
 a) Fuzzy logic is for reasoning under uncertainty. c) Rule-based expert systems give structured decision support. d) Computer vision analyzes visual data.<br>
 *a) Fuzzy logic dùng để suy luận khi có bất định. c) Rule-based expert system hỗ trợ ra quyết định có cấu trúc. d) Computer vision phân tích dữ liệu hình ảnh.*
@@ -177,8 +177,8 @@ Nguồn: CT-AI v2.0, mục 2.1.2
 a) is correct: AI robustness is the ability to maintain AI functional correctness despite circumstances such as invalid inputs or adverse environmental conditions; noisy images are such a circumstance.<br>
 *a) đúng: AI robustness là khả năng giữ AI functional correctness bất chấp các hoàn cảnh như input không hợp lệ hay điều kiện môi trường bất lợi; ảnh bị nhiễu là một hoàn cảnh như vậy.*
 
-b) is an example for user controllability. c) is an example for societal and ethical risk mitigation (fairness and non-discrimination). d) is an example for transparency.<br>
-*b) là ví dụ cho user controllability. c) là ví dụ cho societal and ethical risk mitigation (công bằng, không phân biệt đối xử). d) là ví dụ cho transparency.*
+b) is an example for AI functional correctness: it sets an acceptable threshold for incorrect outputs under normal conditions, with no adverse circumstance. c) is an example for functional adaptability: the system adapts on its own to a change in its operational environment after deployment. d) is an example for societal and ethical risk mitigation (privacy).<br>
+*b) là ví dụ cho AI functional correctness: đặt ngưỡng chấp nhận được cho output sai trong điều kiện bình thường, không có hoàn cảnh bất lợi nào. c) là ví dụ cho functional adaptability: hệ tự thích nghi với thay đổi trong môi trường vận hành sau khi triển khai. d) là ví dụ cho societal and ethical risk mitigation (quyền riêng tư).*
 
 Nguồn: CT-AI v2.0, mục 2.1.1, 2.2.1
 
@@ -282,11 +282,11 @@ Nguồn: CT-AI v2.0, mục 4.1.1
 
 **Đáp án: c** · K2 · AI-4.1.2
 
-c) is correct: in regulated industries such as healthcare, showing that a system meets safety or fairness thresholds with high confidence across a broad range of scenarios is often required, and statistical methods support such claims.<br>
-*c) đúng: trong ngành có quản lý như y tế, việc chứng minh hệ đạt ngưỡng an toàn hay công bằng với độ tin cậy cao trên nhiều tình huống thường là bắt buộc, và phương pháp thống kê hỗ trợ các khẳng định đó.*
+c) is correct: the health authority is a regulator and "misses fewer than 1% of urgent cases" is a safety threshold. This is the regulatory and safety context: in regulated industries such as healthcare, showing with high confidence that a system meets safety or fairness thresholds is often required, and statistical methods support claims across a broad range of scenarios rather than for specific examples.<br>
+*c) đúng: cơ quan y tế là cơ quan quản lý, còn "bỏ sót dưới 1 % ca khẩn cấp" là một ngưỡng an toàn. Đây là lý do regulatory and safety context: trong ngành có quản lý như y tế, việc chứng minh với độ tin cậy cao rằng hệ đạt ngưỡng an toàn hay công bằng thường là bắt buộc, và phương pháp thống kê hỗ trợ các khẳng định trên nhiều tình huống chứ không chỉ cho vài ví dụ.*
 
-a) is about the same input not always giving the same output. b) is about sampling from operational data distributions. d) is about data bias and confident but wrong predictions.<br>
-*a) nói về việc cùng input không luôn cho cùng output. b) nói về việc lấy mẫu từ phân phối dữ liệu vận hành. d) nói về bias trong dữ liệu và dự đoán tự tin nhưng sai.*
+a) describes non-determinism (the same input does not always give the same output). b) describes distributional performance evaluation (sampling from operational data distributions). d) describes handling uncertainty and bias (confident but wrong predictions). The situation mentions no repeated runs, no shift in the data and no bias.<br>
+*a) mô tả non-determinism (cùng input không luôn cho cùng output). b) mô tả distributional performance evaluation (lấy mẫu từ phân phối dữ liệu vận hành). d) mô tả handling uncertainty and bias (dự đoán tự tin nhưng sai). Tình huống không nhắc tới việc chạy lặp, dữ liệu bị lệch hay bias.*
 
 Nguồn: CT-AI v2.0, mục 4.1.2
 
@@ -318,11 +318,11 @@ Nguồn: CT-AI v2.0, mục 4.2.1, 4.2.2
 
 **Đáp án: c** · K3 · AI-4.2.2
 
-c) is correct: security red teaming includes AI-specific factors such as indirect prompt injection and hiding malicious content in documents used by RAG; planting hidden instructions in a policy file and then asking an ordinary question applies exactly this attack.<br>
-*c) đúng: red teaming về bảo mật gồm các yếu tố đặc thù AI như indirect prompt injection và giấu nội dung độc hại trong tài liệu mà RAG dùng; cài chỉ dẫn ẩn vào file chính sách rồi hỏi một câu bình thường chính là áp dụng kiểu tấn công này.*
+c) is correct: steps 1 (diverse team) and 2 (safe test environment) are done, but step 3, prompting to identify vulnerabilities, has only covered direct prompts. Security red teaming also covers AI-specific factors such as indirect prompt injection and hiding malicious content in documents used by RAG, which this assistant is exposed to. Planting hidden instructions in a test document and then asking ordinary questions probes that attack vector, so step 3 continues before analysis.<br>
+*c) đúng: bước 1 (nhóm đa dạng) và bước 2 (môi trường test an toàn) đã xong, nhưng bước 3, prompt để tìm lỗ hổng, mới chỉ phủ prompt trực tiếp. Red teaming về bảo mật còn gồm các yếu tố đặc thù AI như indirect prompt injection và giấu nội dung độc hại trong tài liệu mà RAG dùng, và trợ lý này có phơi nhiễm với chúng. Cài chỉ dẫn ẩn vào một tài liệu test rồi hỏi câu thông thường là thăm dò đúng hướng tấn công đó, nên bước 3 cần tiếp tục trước khi sang phân tích.*
 
-a) is non-functional performance testing. b) checks consistency of outputs, not a security vulnerability. d) is static benchmarking, which red teaming complements rather than replaces.<br>
-*a) là kiểm thử hiệu năng phi chức năng. b) kiểm tính nhất quán của output, không phải lỗ hổng bảo mật. d) là benchmark tĩnh, thứ mà red teaming bổ sung chứ không thay thế.*
+a) is wrong: steps 4 and 5 analyze identified failures and build datasets from the threats found; refusals to direct prompts do not show that the RAG attack vector is safe. b) is wrong: red teaming is adaptive and complements static approaches such as benchmarking, and a public benchmark does not probe content hidden in this system's own documents. d) is wrong: red teaming is most effective before deployment; blue teaming is ongoing defensive monitoring that red teaming insights enhance, not a replacement for it.<br>
+*a) sai: bước 4 và 5 phân tích các failure đã tìm thấy và tạo dataset từ các mối đe dọa đó; việc từ chối prompt trực tiếp không cho thấy hướng tấn công qua RAG là an toàn. b) sai: red teaming có tính thích ứng và bổ sung cho cách tĩnh như benchmark, và một benchmark công khai không thăm dò nội dung giấu trong chính tài liệu của hệ này. d) sai: red teaming hiệu quả nhất trước triển khai; blue teaming là giám sát phòng thủ liên tục, được kết quả red teaming làm mạnh thêm, chứ không thay thế red teaming.*
 
 Nguồn: CT-AI v2.0, mục 4.2.2
 
@@ -381,8 +381,8 @@ Nguồn: CT-AI v2.0, mục 5.1.2
 c) is correct: the test strategy follows the purpose of the pipeline; for training pipelines, which are often exploratory prototypes, testing may concentrate on data integrity, whereas for operational pipelines reliability, performance and maintainability come first.<br>
 *c) đúng: chiến lược test phải khớp mục đích của pipeline; kiểm thử pipeline huấn luyện, thường mang tính thăm dò, có thể tập trung vào tính toàn vẹn dữ liệu, còn kiểm thử pipeline vận hành ưu tiên độ tin cậy, hiệu năng và khả năng bảo trì.*
 
-a) is wrong: the two kinds of pipeline have different priorities. b) swaps the two foci. d) is wrong: training pipelines are tested too, with a focus on data integrity.<br>
-*a) sai: hai loại pipeline có thứ tự ưu tiên khác nhau. b) tráo trọng tâm của hai loại. d) sai: pipeline huấn luyện cũng được kiểm thử, với trọng tâm là tính toàn vẹn dữ liệu.*
+a) is wrong: the two kinds of pipeline have different priorities. b) swaps the two foci: data integrity belongs to the training pipeline, reliability and performance to the operational one. d) is wrong: training pipelines are tested too, with a focus on data integrity.<br>
+*a) sai: hai loại pipeline có thứ tự ưu tiên khác nhau. b) tráo trọng tâm của hai loại: tính toàn vẹn dữ liệu thuộc pipeline huấn luyện, độ tin cậy và hiệu năng thuộc pipeline vận hành. d) sai: pipeline huấn luyện cũng được kiểm thử, với trọng tâm là tính toàn vẹn dữ liệu.*
 
 Nguồn: CT-AI v2.0, mục 5.1.3
 
@@ -474,8 +474,8 @@ Nguồn: CT-AI v2.0, mục 6.1.4
 
 **Đáp án: c** · K3 · AI-6.1.5
 
-c) is correct: a person's name has no bearing on the sentiment of the review, so the invariance relation "changing the name leaves the sentiment unchanged" is valid, and the expected result stays negative.<br>
-*c) đúng: tên người không ảnh hưởng tới cảm xúc của đánh giá, nên quan hệ bất biến (invariance) "đổi tên thì cảm xúc không đổi" là hợp lệ, và kết quả mong đợi vẫn là negative.*
+c) is correct: a person's name has no bearing on the sentiment of the review, so the invariance relation "changing the name leaves the sentiment unchanged" is valid, and the expected result stays negative. Changing an input and predicting how the outputs relate is metamorphic testing, which needs no labeled expected result for the new review.<br>
+*c) đúng: tên người không ảnh hưởng tới cảm xúc của đánh giá, nên quan hệ bất biến (invariance) "đổi tên thì cảm xúc không đổi" là hợp lệ, và kết quả mong đợi vẫn là negative. Thay đổi input rồi dự đoán quan hệ giữa các output chính là metamorphic testing, không cần nhãn kết quả mong đợi cho đánh giá mới.*
 
 a) is wrong: replacing "rude" with "very friendly" changes the meaning, so "negative" can no longer be expected. b) is wrong: adding a neutral sentence should not turn a clearly negative review positive. d) is wrong: reversing the word order destroys the meaning, so no reliable relation exists between the outputs.<br>
 *a) sai: thay "rude" bằng "very friendly" làm đổi nghĩa, nên không thể còn mong đợi "negative". b) sai: thêm một câu trung tính không nên biến một đánh giá rõ ràng tiêu cực thành tích cực. d) sai: đảo thứ tự từ phá hỏng nghĩa, nên không có quan hệ đáng tin cậy giữa các output.*
@@ -510,11 +510,11 @@ Nguồn: CT-AI v2.0, mục 6.1.8
 
 **Đáp án: a** · K2 · AI-6.1.9
 
-a) is correct: when A/B testing is used for self-learning systems, automated tests are run after each change and the results are compared with those from before; if the system has not improved, it reverts to its previous state.<br>
-*a) đúng: khi dùng A/B testing cho hệ tự học, test tự động được chạy sau mỗi thay đổi và kết quả được so với trước đó; nếu hệ không cải thiện, hệ quay về trạng thái trước.*
+a) is correct: conversion fell from 2.4% to 2.1%, so the change brought no improvement. When A/B testing is used for self-learning systems, automated tests are run after each change and compared with the results from before; if the system has improved the change is accepted, otherwise the system reverts to its previous state.<br>
+*a) đúng: tỉ lệ chuyển đổi giảm từ 2,4 % xuống 2,1 %, nên thay đổi không mang lại cải thiện. Khi dùng A/B testing cho hệ tự học, test tự động được chạy sau mỗi thay đổi và so với kết quả trước đó; nếu hệ cải thiện thì thay đổi được chấp nhận, nếu không hệ quay về trạng thái trước.*
 
-b) is wrong: building a pseudo-oracle is part of back-to-back testing, not the A/B response to a failed change. c) is wrong: A/B testing does not generate test cases. d) is wrong: the change is accepted only if the system has improved.<br>
-*b) sai: dựng pseudo-oracle thuộc back-to-back testing, không phải cách A/B testing xử lý một thay đổi không đạt. c) sai: A/B testing không sinh test case. d) sai: thay đổi chỉ được chấp nhận khi hệ đã cải thiện.*
+b) is wrong: building a pseudo-oracle is part of back-to-back testing, not the A/B response to a change that did not improve the system. c) is wrong: A/B testing does not generate test cases. d) is wrong: the change is kept only if the system has improved, and here it has not.<br>
+*b) sai: dựng pseudo-oracle thuộc back-to-back testing, không phải cách A/B testing xử lý một thay đổi không làm hệ tốt hơn. c) sai: A/B testing không sinh test case. d) sai: thay đổi chỉ được giữ khi hệ đã cải thiện, mà ở đây thì không.*
 
 Nguồn: CT-AI v2.0, mục 6.1.9
 
@@ -546,8 +546,8 @@ Nguồn: CT-AI v2.0, mục 7.1.1
 
 **Đáp án: b** · K2 · AI-7.1.2
 
-b) is correct: canary testing releases an updated model to a small subset of production traffic and monitors real-time metrics such as latency, accuracy and error rates to detect regressions before a full rollout.<br>
-*b) đúng: canary testing phát hành model cập nhật cho một phần nhỏ lưu lượng production và giám sát metric thời gian thực như độ trễ, accuracy và tỉ lệ lỗi để phát hiện hồi quy trước khi triển khai toàn bộ.*
+b) is correct: canary testing releases an updated model to a small subset of production traffic and monitors real-time metrics to detect regressions before a full rollout; checkout failures and response times on the 3% slice are such metrics.<br>
+*b) đúng: canary testing phát hành model cập nhật cho một phần nhỏ lưu lượng production và giám sát metric thời gian thực để phát hiện hồi quy trước khi triển khai toàn bộ; số lần thanh toán thất bại và thời gian phản hồi trên phần 3 % lưu lượng chính là các metric như vậy.*
 
 a) runs the new model in parallel without affecting live responses. c) checks the ability to revert to a previous stable state. d) checks correct behavior across the range of deployment targets.<br>
 *a) chạy model mới song song mà không ảnh hưởng phản hồi thật. c) kiểm khả năng quay về trạng thái ổn định trước đó. d) kiểm hành vi đúng trên các đích triển khai.*
