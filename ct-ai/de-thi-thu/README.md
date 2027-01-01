@@ -12,10 +12,12 @@ Danh sách đề thi thử (đề mẫu chính thức, đề tự soạn), thứ
 | Đề | Nguồn | Câu hỏi | Đáp án |
 |---|---|---|---|
 | Đề 01 | Tự soạn (40 câu, 44 điểm: K2 36 · K3 4) | [de-01.md](de-01.md) | [de-01-dap-an.md](de-01-dap-an.md) |
+| Đề 02 | Tự soạn (40 câu, 44 điểm: K2 36 · K3 4), ưu tiên LO đề 01 chưa hỏi (AI-1.1.3, AI-1.1.8, AI-3.2.1) | [de-02.md](de-02.md) | [de-02-dap-an.md](de-02-dap-an.md) |
 | Sample Exam v2.2 | ISTQB | [tải](https://istqb.org/?sdm_process_download=1&download_id=9561) | [tải](https://istqb.org/?sdm_process_download=1&download_id=9564) |
 
 ## Thứ tự làm
 
 - Làm đề 01 sau khi học xong 7 bài, bấm giờ 60 phút, không mở bài học.
+- Làm đề 02 sau khi học lại các chương yếu ở đề 01, cùng điều kiện bấm giờ.
 - Chấm bằng bảng điểm theo chương trong file đáp án; chương dưới 70 % thì học lại trước khi làm đề mẫu chính thức.
 - Làm Sample Exam v2.2 cuối cùng, sát ngày thi.
