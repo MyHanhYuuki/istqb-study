@@ -120,8 +120,8 @@ Nguồn: CTAL-TA v4.0, mục 1.2.4
 d) is correct: a pseudo-oracle is an independently developed system that fulfills the same specification, and a legacy system is a typical example; it produces expected results for many inputs at low cost.<br>
 *d) đúng: pseudo-oracle là hệ thống phát triển độc lập đáp ứng cùng đặc tả, hệ thống cũ là ví dụ điển hình; nó sinh expected result cho nhiều input với chi phí thấp.*
 
-a) human oracles can be costly and scarce; a small sample does not solve the problem for thousands of accounts.<br>
-*a) human oracle có thể tốn kém và khan hiếm; một mẫu nhỏ không giải quyết được bài toán cho hàng nghìn tài khoản.*
+a) people who estimate results, even operators of the legacy system, are a human oracle: costly and scarce, and a small sample does not solve the problem for thousands of accounts. The legacy system itself, not its operators, is the cheap source of expected results.<br>
+*a) người ước tính kết quả, kể cả nhân viên vận hành hệ thống cũ, là human oracle: tốn kém và khan hiếm, và một mẫu nhỏ không giải quyết được bài toán cho hàng nghìn tài khoản. Chính hệ thống cũ, không phải người vận hành nó, mới là nguồn expected result rẻ.*
 
 b) assertions built into the test object usually verify only what the task needs to continue, not the full expected interest.<br>
 *b) assertion gắn trong test object thường chỉ kiểm những gì cần để tác vụ tiếp tục, không phải toàn bộ tiền lãi kỳ vọng.*
@@ -261,17 +261,17 @@ Nguồn: CTAL-TA v4.0, mục 2.2
 
 **Đáp án: c**
 
-c) is correct: not all automated tests fit into the cycle (9 hours of tests, 2-hour cycle), so regression tests must be selected; for automated tests the most reliable selection technique is tool-supported impact analysis, which selects the tests that interact with the modified configuration items.<br>
-*c) đúng: không chạy hết test tự động trong một cycle (9 giờ test, cycle 2 giờ), nên phải chọn regression test; với test tự động, kỹ thuật chọn đáng tin cậy nhất là impact analysis có tool hỗ trợ, chọn các test tương tác với configuration item bị sửa.*
+c) not all automated tests fit into the 2-hour cycle, so regression tests must be selected. For automated tests the most reliable technique is tool-supported impact analysis, which selects the tests that interact with the modified configuration items. The tool has no record for the manual tests, so they need another technique: the requirement traceability matrix shows the impact of the changed requirement, including the indirectly affected invoicing feature. Combining selection techniques gives a more comprehensive regression test suite.<br>
+*c) không chạy hết test tự động trong cycle 2 giờ, nên phải chọn regression test. Với test tự động, kỹ thuật chọn đáng tin cậy nhất là impact analysis có tool hỗ trợ, chọn các test tương tác với configuration item bị sửa. Tool không có bản ghi cho test thủ công, nên test thủ công cần kỹ thuật khác: requirement traceability matrix cho thấy tác động của requirement bị đổi, kể cả tính năng xuất hóa đơn bị ảnh hưởng gián tiếp. Kết hợp các kỹ thuật chọn cho bộ regression test đầy đủ hơn.*
 
-a) operational profiles give a quick overview after significant changes, but they do not target the three changed items.<br>
-*a) operational profile cho cái nhìn tổng quan nhanh sau thay đổi lớn, nhưng không nhắm vào ba item bị đổi.*
+a) operational profiles give a quick overview after a significant change; they do not target the changed routing rules or the indirectly affected invoicing feature.<br>
+*a) operational profile cho cái nhìn tổng quan nhanh sau thay đổi lớn; nó không nhắm vào quy tắc định tuyến bị đổi hay tính năng xuất hóa đơn bị ảnh hưởng gián tiếp.*
 
-b) results that arrive after the cycle ends do not support the decisions in that cycle; the scope must be reviewed with every cycle.<br>
-*b) kết quả về sau khi cycle kết thúc không giúp ra quyết định trong cycle đó; phạm vi phải được xem lại ở mỗi cycle.*
+b) the tool only registers the configuration items activated by the automated tests. Impact analysis works for manual tests only if the TA knows which manual tests touch the changed items, which is not the case here.<br>
+*b) tool chỉ ghi configuration item mà test tự động kích hoạt. Impact analysis chỉ dùng được cho test thủ công nếu TA biết test nào tương tác với item bị đổi, điều không có ở đây.*
 
-d) risk-based selection adjusts the suite when the risk register is updated after a change; ignoring the change misses the tests most likely to find failures.<br>
-*d) chọn theo risk điều chỉnh bộ test khi risk register được cập nhật sau thay đổi; bỏ qua thay đổi sẽ bỏ sót các test dễ tìm ra failure nhất.*
+d) risk-based selection relies on a risk register that is updated after the change; a register last updated two releases ago does not reflect the current change.<br>
+*d) chọn theo risk dựa vào risk register được cập nhật sau thay đổi; risk register cập nhật lần cuối từ hai bản phát hành trước không phản ánh thay đổi hiện tại.*
 
 Nguồn: CTAL-TA v4.0, mục 2.2
 
@@ -464,8 +464,8 @@ Nguồn: CTAL-TA v4.0, mục 3.2.3
 
 **Đáp án: c**
 
-c) is correct: the full table has 2 × 3 × 2 = 12 rules. Scores: R1 (Channel –) = 3, R2 = 1, R3 (Channel –) = 3, R4 (Channel –, Coupon –) = 3 × 2 = 6. Checksum 3 + 1 + 3 + 6 = 13 > 12, which indicates overlapping or additional rules; here R2 (Y, App, N) also lies inside R3 (Y, –, N).<br>
-*c) đúng: bảng đầy đủ có 2 × 3 × 2 = 12 rule. Điểm: R1 (Channel –) = 3, R2 = 1, R3 (Channel –) = 3, R4 (Channel –, Coupon –) = 3 × 2 = 6. Checksum 3 + 1 + 3 + 6 = 13 > 12, cho thấy có rule chồng lấn hoặc rule thừa; ở đây R2 (Y, App, N) nằm gọn trong R3 (Y, –, N).*
+c) is correct: the full table has 2 × 3 × 2 = 12 rules. Scores: R1 (Channel –) = 3, R2 = 1, R3 (Channel –) = 3, R4 (Channel –, Coupon –) = 3 × 2 = 6. Checksum 3 + 1 + 3 + 6 = 13 > 12, which indicates overlapping or additional rules (e.g., infeasible combinations); here R2 (Y, App, N) also lies inside R3 (Y, –, N).<br>
+*c) đúng: bảng đầy đủ có 2 × 3 × 2 = 12 rule. Điểm: R1 (Channel –) = 3, R2 = 1, R3 (Channel –) = 3, R4 (Channel –, Coupon –) = 3 × 2 = 6. Checksum 3 + 1 + 3 + 6 = 13 > 12, cho thấy có rule chồng lấn hoặc rule bổ sung (ví dụ tổ hợp infeasible); ở đây R2 (Y, App, N) nằm gọn trong R3 (Y, –, N).*
 
 a) the checksum is 13, not 11.<br>
 *a) checksum là 13, không phải 11.*
@@ -474,7 +474,7 @@ b) the checksum is 13, not 12; and even equal checksums would not guarantee equi
 *b) checksum là 13, không phải 12; và kể cả checksum bằng nhau cũng không bảo đảm tương đương.*
 
 d) a checksum higher than the original points to overlaps or extra rules; a lower one would point to an incomplete table.<br>
-*d) checksum cao hơn bảng gốc báo hiệu chồng lấn hoặc rule thừa; checksum thấp hơn mới báo hiệu bảng thiếu.*
+*d) checksum cao hơn bảng gốc báo hiệu chồng lấn hoặc rule bổ sung; checksum thấp hơn mới báo hiệu bảng thiếu.*
 
 Nguồn: CTAL-TA v4.0, mục 3.3.1
 
@@ -509,8 +509,8 @@ a) the empty set is a subset of any set, so the relation holds (for example, whe
 b) 9 flights that all appear in the source results satisfy the relation.<br>
 *b) 9 chuyến đều có trong kết quả gốc thì thỏa relation.*
 
-c) the set itself is a subset; it is valid if all 24 flights are direct.<br>
-*c) chính tập đó cũng là tập con; hợp lệ nếu cả 24 chuyến đều bay thẳng.*
+c) the set itself is a subset, and the order does not matter for a subset; it is valid if all 24 flights are direct.<br>
+*c) chính tập đó cũng là tập con, và thứ tự không quan trọng với tập con; hợp lệ nếu cả 24 chuyến đều bay thẳng.*
 
 Nguồn: CTAL-TA v4.0, mục 3.3.2
 
@@ -536,7 +536,7 @@ Nguồn: CTAL-TA v4.0, mục 3.3.2, 1.3.4
 
 **Đáp án: c**
 
-c) is correct: in the format "Explore [target] With [resources] To discover [information]", the target is the scheduled transfer feature, the resources are time zone and clock changes, and the information sought is the type of defect behind the risk (duplicate or missed executions).<br>
+c) is correct: in the format "Explore [target] With [resources] To discover [information]", the target is the scheduled transfer feature, the resources are time zone and clock changes, and the information sought is the type of defect behind the risk (duplicate or missed runs).<br>
 *c) đúng: theo định dạng "Explore [target] With [resources] To discover [information]", target là tính năng chuyển khoản hẹn giờ, resource là việc đổi múi giờ và đồng hồ, còn information cần tìm là loại defect gắn với risk (lệnh chạy trùng hoặc bị bỏ sót).*
 
 a) too general: it neither addresses the risk nor gives the session a focus.<br>
@@ -554,17 +554,17 @@ Nguồn: CTAL-TA v4.0, mục 3.4.1
 
 **Đáp án: b**
 
-b) is correct: revealing rounding defects in the tax totals is the motivation or mission of the session, so it belongs to the test objectives; organizational information covers items such as session duration, start date and time and the tester's name.<br>
-*b) đúng: tìm defect làm tròn trong tổng tiền thuế là động cơ hay mission của phiên test, nên thuộc test objectives; organizational information gồm các mục như thời lượng phiên, ngày giờ bắt đầu và tên tester.*
+b) adding information on what the system definitely cannot do helps lower the likelihood of false-positive results. Stating that the export excludes tax years before 2020 by design stops testers from reporting this intended behavior as an anomaly again.<br>
+*b) thêm thông tin về điều hệ thống chắc chắn không làm được giúp giảm khả năng báo kết quả false-positive. Ghi rõ file xuất loại các năm thuế trước 2020 theo thiết kế giúp tester không báo lại hành vi có chủ đích này thành anomaly.*
 
-a) entry criteria are preconditions that must be met before the session can start, such as a deployed build and unlocked accounts.<br>
-*a) entry criteria là precondition phải đạt trước khi phiên test bắt đầu, như build đã triển khai và tài khoản đã mở khóa.*
+a) historical information such as previously found compatibility defects helps target the session, but it does not prevent the rejected "missing data" reports.<br>
+*a) historical information như các defect tương thích tìm thấy trước đây giúp định hướng phiên test, nhưng không ngăn được các báo cáo "thiếu dữ liệu" đã bị bác.*
 
-c) limitations state what the product must never do.<br>
-*c) limitations nêu điều sản phẩm không bao giờ được làm.*
+c) prescribing test techniques constrains the flexibility of the TA and does nothing against false positives.<br>
+*c) quy định kỹ thuật test làm giảm sự linh hoạt của TA và không giúp gì cho việc giảm false positive.*
 
-d) historical information includes previously found defects such as compatibility defects.<br>
-*d) historical information gồm defect tìm thấy trước đây, như defect về tương thích.*
+d) re-testing anomalies that were already rejected as intended behavior repeats the false positives instead of preventing them.<br>
+*d) test lại các anomaly đã bị bác vì là hành vi có chủ đích chỉ lặp lại false positive thay vì ngăn chúng.*
 
 Nguồn: CTAL-TA v4.0, mục 3.4.1
 
@@ -590,17 +590,17 @@ Nguồn: CTAL-TA v4.0, mục 3.4.2
 
 **Đáp án: a**
 
-a) is correct: the guideline first determines the scope, objectives and format (2), then collects the information for the checklist items (3), whose definition includes priorities based on importance, impact and risk (4), and finally structures the checklist into logical groups such as user roles (1).<br>
-*a) đúng: hướng dẫn đi từ xác định scope, objective và định dạng (2), rồi thu thập thông tin để định nghĩa item (3), trong đó item được gán độ ưu tiên theo tầm quan trọng, tác động và risk (4), cuối cùng mới tổ chức checklist thành các nhóm logic như theo vai trò người dùng (1).*
+a) checklist items should be clear, specific, unambiguous and measurable, and written as questions answerable with 'yes', 'no' or 'not applicable'. "Works well on devices" is vague and not measurable, and the item is an instruction, not a question. A possible rewrite: "Are all price fields visible on a 360-pixel-wide screen?"<br>
+*a) checklist item cần rõ ràng, cụ thể, không mơ hồ, đo được, và viết dạng câu hỏi trả lời được 'có', 'không' hoặc 'không áp dụng'. "Chạy tốt trên các thiết bị" mơ hồ, không đo được, và item là câu mệnh lệnh chứ không phải câu hỏi. Có thể viết lại: "Mọi trường giá có hiển thị đủ trên màn hình rộng 360 pixel không?"*
 
-b) grouping the items (1) comes before the items have been defined.<br>
-*b) nhóm item (1) bị đặt trước khi item được định nghĩa.*
+b) a specific yes/no question about a concrete result that can be checked.<br>
+*b) câu hỏi có/không cụ thể về một kết quả kiểm được.*
 
-c) gathering information (3) cannot start before scope, objectives and format are set (2), because they influence depth and level of detail.<br>
-*c) thu thập thông tin (3) không thể bắt đầu trước khi xác định scope, objective và định dạng (2), vì chúng ảnh hưởng độ sâu và mức chi tiết.*
+c) a measurable yes/no question with a clear time limit.<br>
+*c) câu hỏi có/không đo được, có giới hạn thời gian rõ ràng.*
 
-d) grouping comes first, although it is the final step.<br>
-*d) nhóm item lên đầu, trong khi đó là bước cuối.*
+d) a specific and actionable yes/no question about one rule.<br>
+*d) câu hỏi có/không cụ thể, thực hiện được, về một quy tắc.*
 
 Nguồn: CTAL-TA v4.0, mục 3.4.2
 
@@ -632,8 +632,8 @@ Nguồn: CTAL-TA v4.0, mục 3.4.3
 c) is correct: the product risk concerns failures after unusual sequences of events in a stateful system, and 2-switch or higher coverage is indicated exactly for a high risk of failure due to unexpected event sequences; the test basis contains a state model, the testers know the technique, and an MBT tool can generate the tests, which addresses the effort for the growing number of N-switches.<br>
 *c) đúng: product risk là failure sau chuỗi event bất thường trong một hệ thống có trạng thái, và 2-switch coverage trở lên chính là mức dành cho risk cao về failure do chuỗi event không lường trước; test basis có state model, tester quen kỹ thuật, và tool MBT sinh được test, giải quyết công sức cho số N-switch tăng nhanh.*
 
-a) rule-based techniques target defects in logic and control flows of stateless rules; a minimized table also lowers rigor despite the high risk.<br>
-*a) kỹ thuật rule-based nhắm defect trong logic và luồng điều khiển của quy tắc không trạng thái; bảng rút gọn còn giảm độ chặt dù risk cao.*
+a) the technique and the tool fit, but 0-switch coverage equals valid transitions coverage: it exercises single transitions, not the sequences of three or more events behind the failures; a 2-switch covers three consecutive transitions.<br>
+*a) kỹ thuật và tool phù hợp, nhưng 0-switch coverage bằng valid transitions coverage: chỉ chạy từng transition riêng lẻ, không phủ chuỗi từ ba event trở lên gây ra failure; một 2-switch phủ ba transition liên tiếp.*
 
 b) the failures are caused by event sequences, not by combinations of configuration parameters.<br>
 *b) failure do chuỗi event gây ra, không phải do tổ hợp tham số cấu hình.*
@@ -746,8 +746,8 @@ a) sharing an environment without interference is coexistence testing.<br>
 b) interoperability tests are normally functional black-box tests, which is why they usually fall to the TA.<br>
 *b) interoperability test thường là test chức năng black-box, nên TA thường chịu trách nhiệm.*
 
-c) not all interactions may be documented; the TA may retrieve information from architecture and design documentation.<br>
-*c) không phải mọi tương tác đều được tài liệu hóa; TA có thể lấy thông tin từ tài liệu kiến trúc và thiết kế.*
+c) the conversion is part of the data exchange between the two systems; when an exchange involves a data transformation, interoperability testing must verify it, so it cannot be left to the component tests of one system.<br>
+*c) phép chuyển đổi là một phần của việc trao đổi dữ liệu giữa hai hệ thống; khi trao đổi có chuyển đổi dữ liệu, interoperability testing phải kiểm chứng nó, nên không thể phó mặc cho component test của một hệ thống.*
 
 Nguồn: CTAL-TA v4.0, mục 4.4
 
@@ -812,17 +812,17 @@ Nguồn: CTAL-TA v4.0, mục 3.3.1, 5.2.1
 
 **Đáp án: a**
 
-a) is correct: in perspective-based reading reviewers take different viewpoints and try to use the test basis to generate the work product they would derive from it, e.g., a tester drafting acceptance tests to see if all needed information is included.<br>
-*a) đúng: trong perspective-based reading, reviewer nhìn từ các góc khác nhau và thử dùng test basis để tạo work product họ sẽ sinh ra từ nó, ví dụ tester soạn nháp acceptance test để xem đã đủ thông tin cần thiết chưa.*
+a) in perspective-based reading the reviewer tries to use the test basis to generate the work product they would derive from it. A tester drafting acceptance tests needs a concrete expected result; without a deadline (for example, 24 hours before the appointment), no test can decide whether a cancellation is free or charged. The missing information surfaces as soon as the tester tries to write the tests.<br>
+*a) trong perspective-based reading, reviewer thử dùng test basis để tạo work product họ sẽ sinh ra từ nó. Tester soạn nháp acceptance test cần expected result cụ thể; không có mốc thời gian (ví dụ 24 giờ trước giờ khám) thì không test nào xác định được lần hủy là miễn phí hay bị tính phí. Thông tin còn thiếu lộ ra ngay khi tester thử viết test.*
 
-b) checklist-based reviewing evaluates the test basis against a predefined checklist.<br>
-*b) checklist-based reviewing đánh giá test basis theo một checklist định sẵn.*
+b) whether the fee is high enough is a business viewpoint and an opinion, not missing information needed for acceptance tests.<br>
+*b) phí có đủ cao không là góc nhìn kinh doanh và là ý kiến, không phải thông tin còn thiếu cho acceptance test.*
 
-c) scenario-based reviewing simulates usage with dry runs, typically along use cases or activity diagrams.<br>
-*c) scenario-based reviewing mô phỏng việc sử dụng bằng chạy thử trên giấy, thường theo use case hoặc activity diagram.*
+c) screen layout is a designer's concern; the acceptance tests for the cancellation rules can be drafted without it.<br>
+*c) bố cục màn hình là mối quan tâm của người thiết kế; acceptance test cho các quy tắc hủy vẫn soạn được mà không cần nó.*
 
-d) ad hoc reviewing gives reviewers little or no guidance.<br>
-*d) ad hoc reviewing cho reviewer rất ít hoặc không có hướng dẫn.*
+d) where a requirement is stored is a question of document structure; it does not stop the tester from deriving tests.<br>
+*d) requirement nằm ở tài liệu nào là chuyện cấu trúc tài liệu; nó không cản tester sinh test.*
 
 Nguồn: CTAL-TA v4.0, mục 5.2.2
 
